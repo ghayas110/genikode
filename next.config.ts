@@ -33,7 +33,13 @@ const nextConfig: NextConfig = {
       { source: "/portfolio/bliq", destination: "/work/digitalbank", statusCode: 301 },
       { source: "/portfolio/hhh", destination: "/work/welab", statusCode: 301 },
       { source: "/portfolio/:slug*", destination: "/work", statusCode: 301 },
-      { source: "/blog/:path*", destination: "/case-studies", statusCode: 301 },
+      // /blog is now the real blog (src/app/blog). Old WordPress /blog/* posts
+      // that don't match a new slug simply 404.
+      // Guides moved from /resources to /blog (Nov 2026). The website-cost guide
+      // was merged into the web-development-cost pillar post.
+      { source: "/resources", destination: "/blog", statusCode: 301 },
+      { source: "/resources/website-development-cost", destination: "/blog/web-development-cost", statusCode: 301 },
+      { source: "/resources/:slug", destination: "/blog/:slug", statusCode: 301 },
       // Common/old URLs that 404'd (/about is still in Google's index).
       { source: "/about", destination: "/agency", statusCode: 301 },
       { source: "/contact-us", destination: "/contact", statusCode: 301 },

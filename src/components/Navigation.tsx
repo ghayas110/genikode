@@ -29,6 +29,7 @@ export default function Navigation() {
           { name: "Services", href: "/services" },
           { name: "Work", href: "/work" },
           { name: "Agency", href: "/agency" },
+          { name: "Blog", href: "/blog" },
           { name: "Contact", href: "/contact" },
         ].map((item) => (
           <Link key={item.name} href={item.href} className="hover:text-zinc-400 transition-colors">
@@ -65,6 +66,7 @@ export default function Navigation() {
               { name: "Services", href: "/services" },
               { name: "Work", href: "/work" },
               { name: "Agency", href: "/agency" },
+              { name: "Blog", href: "/blog" },
               { name: "Contact", href: "/contact" },
             ].map((item) => (
             <Link

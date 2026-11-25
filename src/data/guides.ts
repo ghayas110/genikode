@@ -1,12 +1,12 @@
 import type { Guide } from "@/components/GuidePage";
 import { formatTierPrice, getPricing, HOURLY_RATE_RANGE } from "@/data/pricing";
 
-// Long-form SEO/GEO guides published under /resources/[slug].
+// Long-form SEO/GEO guides, published on the blog at /blog/[slug] (see src/data/blog).
+// The website-cost guide was replaced by the blog pillar post /blog/web-development-cost.
 // Prices are pulled from src/data/pricing.ts so guides never contradict the
 // Services page. Regional rate ranges are typical market ranges, labelled as such.
 
 const app = getPricing("mobile-app-development")!;
-const web = getPricing("website-development")!;
 const dev = getPricing("dedicated-developers")!;
 const tier = (p: typeof app, i: number) => formatTierPrice(p.tiers[i]);
 
@@ -134,104 +134,7 @@ export const guides: Guide[] = [
       { title: "Mobile app development services", href: "/mobile-app-development" },
       { title: "React Native development", href: "/react-native-development" },
       { title: "Services & pricing (USD)", href: "/services" },
-      { title: "How to outsource software development", href: "/resources/outsourcing-software-development" },
-    ],
-  },
-
-  // ───────────────────────────────────────────────────────── Website cost
-  {
-    slug: "website-development-cost",
-    metaTitle: "How Much Does a Website Cost in 2026?",
-    metaDescription: `What a website costs in 2026, in USD: starter sites ${tier(web, 0)}, business sites ${tier(web, 1)}, web apps ${tier(web, 2)}. Costs, timelines and hidden fees.`,
-    h1: "How much does a website cost in 2026?",
-    intro:
-      "Website prices range from a few dollars a month for a template to tens of thousands for a custom web application. This guide explains what you actually get at each price point, so you can choose the right option for your business and budget.",
-    shortAnswer: `A professionally built starter website typically costs ${tier(web, 0)} with an experienced offshore agency, a 5–15 page business website with a content management system ${tier(web, 1)}, and a custom web application ${tier(web, 2)}. Agencies in the US or UK typically charge several times more for the same scope. Ongoing costs — domain, hosting and maintenance — usually add $20–$300 per month.`,
-    published: PUBLISHED,
-    updated: PUBLISHED,
-    readMinutes: 8,
-    sections: [
-      {
-        id: "at-a-glance",
-        heading: "Website cost at a glance",
-        table: {
-          head: ["Website type", "What's included", "Cost (offshore agency)", "Typical timeline"],
-          rows: web.tiers.map((t) => [t.name, t.includes.join(", "), formatTierPrice(t), t.timeline ?? ""]),
-        },
-        after: ["These are typical ranges for a custom-designed, professionally built site — not a template you set up yourself."],
-      },
-      {
-        id: "builder-freelancer-agency",
-        heading: "Website builder vs. freelancer vs. agency",
-        paragraphs: ["There are three main ways to get a website. Each suits a different stage of business:"],
-        table: {
-          head: ["Option", "Typical cost", "Best for", "Trade-offs"],
-          rows: [
-            ["DIY website builder", "Roughly $15–$60 / month", "Very early businesses testing an idea", "Limited design and SEO control; you do the work"],
-            ["Freelancer", "Varies widely", "Small, well-defined sites", "Quality and availability depend on one person"],
-            ["Agency", `${tier(web, 0)} upwards`, "Businesses that need a reliable, growing website", "Higher upfront cost than DIY, but an experienced builder, a process and support"],
-          ],
-        },
-      },
-      {
-        id: "cost-drivers",
-        heading: "What drives the cost of a website?",
-        bullets: [
-          "Number of pages and unique templates.",
-          "Custom design versus adapting a template.",
-          "A content management system (CMS) so your team can edit pages without a developer.",
-          "E-commerce — products, checkout, payments and inventory.",
-          "Integrations with CRMs, booking tools, email marketing and analytics.",
-          "Performance and technical SEO — fast load times and clean structure help rankings.",
-          "Copywriting, photography and video, if you need them created.",
-          "Accounts, dashboards and other web-app features.",
-        ],
-      },
-      {
-        id: "ongoing-costs",
-        heading: "Ongoing website costs",
-        table: {
-          head: ["Cost", "Typical range"],
-          rows: [
-            ["Domain name", "$10 – $20 per year"],
-            ["Hosting", "Free tiers for small sites, up to $100+ per month for high traffic"],
-            ["Maintenance & updates", "From around $50 per month, or on demand"],
-            ["SEO & content", "Optional; ongoing retainers typically $300+ per month"],
-          ],
-        },
-      },
-      {
-        id: "performance-seo",
-        heading: "Why speed and SEO are worth paying for",
-        paragraphs: [
-          "A beautiful site that loads slowly or that search engines can't understand will struggle to bring in customers. Google uses page experience signals such as loading speed, and visitors leave slow pages quickly.",
-          "Modern frameworks like Next.js render pages on the server, so they load fast and are easy for search engines — and AI search tools — to read. Clean page structure, descriptive titles and structured data help your pages appear in search results and AI-generated answers.",
-        ],
-      },
-      {
-        id: "accurate-quote",
-        heading: "How to get an accurate website quote",
-        bullets: [
-          "A list of the pages you need (a simple sitemap).",
-          "Two or three websites you like, and what you like about them.",
-          "Any features beyond content pages — booking, payments, member areas, integrations.",
-          "Whether your text and images are ready, or need to be created.",
-          "Your deadline and budget range.",
-        ],
-        after: ["With this, any good agency can give you a fixed quote quickly. Genikode offers a free consultation and sends a fixed USD quote with milestones."],
-      },
-    ],
-    faqs: [
-      { question: "How much does a small business website cost?", answer: `A professionally built small business website typically costs ${tier(web, 0)} for up to five pages, or ${tier(web, 1)} for a larger site with a CMS.` },
-      { question: "How long does it take to build a website?", answer: `A starter website usually takes ${web.tiers[0].timeline}, a business website ${web.tiers[1].timeline}, and a custom web application ${web.tiers[2].timeline}.` },
-      { question: "Is a website builder good enough?", answer: "For testing an idea, yes. As your business grows, a custom-built site usually gives you better speed, SEO, design control and integrations." },
-      { question: "Do I need to pay for maintenance?", answer: "Not always, but websites need occasional updates for security, content and new features. Many businesses use an on-demand or small monthly arrangement." },
-      { question: "Will my website be SEO-friendly?", answer: "It should be. Ask for fast load times, clean page titles and descriptions, structured data and a sitemap as standard — all included in Genikode builds." },
-    ],
-    related: [
-      { title: "Web development services", href: "/web-development" },
-      { title: "Services & pricing (USD)", href: "/services" },
-      { title: "How much does an app cost?", href: "/resources/app-development-cost" },
+      { title: "How to outsource software development", href: "/blog/outsourcing-software-development" },
     ],
   },
 
@@ -347,7 +250,7 @@ export const guides: Guide[] = [
     related: [
       { title: "Hire dedicated developers", href: "/hire-developers" },
       { title: "Services & pricing (USD)", href: "/services" },
-      { title: "How much does an app cost?", href: "/resources/app-development-cost" },
+      { title: "How much does an app cost?", href: "/blog/app-development-cost" },
     ],
   },
 ];

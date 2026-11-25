@@ -2,7 +2,7 @@ import { MetadataRoute } from 'next';
 import { activeServiceSlugs } from '@/app/service/[slug]/data';
 import { projectsData } from '@/app/work/[slug]/data';
 import { OFFER_PATH, isOfferActive } from '@/app/offer/first-project/offer-config';
-import { guides } from '@/data/guides';
+import { posts } from '@/data/blog';
 import { industryPages } from '@/data/industryPages';
 
 // Regenerate hourly so time-limited entries (promos) drop without a redeploy.
@@ -94,8 +94,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
         { url: `${baseUrl}/hire-developers`, lastModified: currentDate, changeFrequency: 'monthly', priority: 0.9 },
         { url: `${baseUrl}/industries`, lastModified: currentDate, changeFrequency: 'monthly', priority: 0.7 },
         ...industryPages.map((p) => ({ url: `${baseUrl}/${p.slug}`, lastModified: currentDate, changeFrequency: 'monthly' as const, priority: 0.8 })),
-        { url: `${baseUrl}/resources`, lastModified: currentDate, changeFrequency: 'weekly', priority: 0.7 },
-        ...guides.map((g) => ({ url: `${baseUrl}/resources/${g.slug}`, lastModified: new Date(g.updated), changeFrequency: 'monthly' as const, priority: 0.8 })),
+        { url: `${baseUrl}/blog`, lastModified: currentDate, changeFrequency: 'weekly', priority: 0.8 },
+        ...posts.map((p) => ({ url: `${baseUrl}/blog/${p.slug}`, lastModified: new Date(p.updated), changeFrequency: 'monthly' as const, priority: p.slug === 'web-development-cost' ? 0.9 : 0.7 })),
     ];
 
     // Dynamic service detail pages

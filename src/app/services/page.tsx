@@ -142,8 +142,8 @@ export default function ServicesPage() {
           </div>
           <p className="mt-8 text-zinc-400">
             Want a deeper breakdown? Read our guides to{" "}
-            <Link href="/resources/app-development-cost" className="underline hover:text-white">app development cost</Link> and{" "}
-            <Link href="/resources/website-development-cost" className="underline hover:text-white">website cost</Link>.
+            <Link href="/blog/app-development-cost" className="underline hover:text-white">app development cost</Link> and{" "}
+            <Link href="/blog/web-development-cost" className="underline hover:text-white">web development cost</Link>, or browse the <Link href="/blog" className="underline hover:text-white">blog</Link>.
           </p>
         </section>
       </div>

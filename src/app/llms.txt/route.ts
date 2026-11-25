@@ -1,7 +1,7 @@
 // /llms.txt — plain-text summary for AI assistants and answer engines (GEO).
 // Built from the same data as the site, so prices and pages never drift.
 import { pricing, formatTierPrice } from "@/data/pricing";
-import { guides } from "@/data/guides";
+import { CATEGORIES, posts, PILLAR } from "@/data/blog";
 import { industryPages, hireDevelopersPage } from "@/data/industryPages";
 import { BASE_URL } from "@/data/site";
 
@@ -31,9 +31,15 @@ Full pricing: ${BASE_URL}/services
 ${industryPages.map((p) => `- [${p.serviceType}](${BASE_URL}/${p.slug}): ${p.metaDescription}`).join("\n")}
 - [${hireDevelopersPage.serviceType}](${BASE_URL}/${hireDevelopersPage.slug}): ${hireDevelopersPage.metaDescription}
 
-## Guides
+## Blog
 
-${guides.map((g) => `- [${g.h1}](${BASE_URL}/resources/${g.slug}): ${g.shortAnswer}`).join("\n")}
+All posts: ${BASE_URL}/blog
+
+${CATEGORIES.map((c) => `### ${c.name}\n\n${posts
+    .filter((p) => p.categoryId === c.id)
+    .sort((a, b) => (a.slug === PILLAR ? -1 : b.slug === PILLAR ? 1 : 0))
+    .map((p) => `- [${p.h1}](${BASE_URL}/blog/${p.slug}): ${p.shortAnswer}`)
+    .join("\n")}`).join("\n\n")}
 
 ## Company
 
