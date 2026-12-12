@@ -31,7 +31,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       url: `https://genikode.com/work/${slug}`,
       images: [
         {
-           url: project.image,
+           url: project.image ?? "/og-image.jpg",
            width: 1200,
            height: 630,
            alt: `${project.title} Case Study`
@@ -73,7 +73,7 @@ export default async function WorkPage({ params }: { params: Promise<{ slug: str
     genre: project.category,
     dateCreated: project.year,
     url: `https://genikode.com/work/${slug}`,
-    image: `https://genikode.com${project.image}`,
+    ...(project.image ? { image: new URL(project.image, "https://genikode.com").href } : {}),
     keywords: project.technology,
     creator: {
       "@type": "Organization",

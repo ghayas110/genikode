@@ -68,7 +68,7 @@ export const industryPages: AnswerPageData[] = [
       heading: "Venue systems we've built",
       items: [
         { title: "Sarah Palace — Banquet Hall Management", desc: "A booking and hall-management platform for a wedding and event venue.", href: "/work/sarah-palace" },
-        { title: "Skyline Ballroom — Ballroom & Catering", desc: "One system for event bookings, hall availability, menus, guest counts and kitchen coordination.", href: "/work/skyline-ballroom" },
+        { title: "Skylight Ballroom: ballroom and catering", desc: "One system for event bookings, hall availability, menus, guest counts and kitchen coordination.", href: "/work/skyline-ballroom" },
       ],
     },
     trust: { heading: "Why venues choose Genikode", points: sharedTrust },

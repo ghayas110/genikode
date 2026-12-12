@@ -4,11 +4,14 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { projectsData } from "@/app/work/[slug]/data";
 import CtaBand from "@/components/CtaBand";
+import TextCover from "@/components/TextCover";
 
 const baseUrl = "https://genikode.com";
 
 // Curated case-study order for the hub.
 const order = [
+  "cartonxpert",
+  "makkah-food-factory",
   "sarah-palace",
   "skyline-ballroom",
   "pos-system",
@@ -85,13 +88,17 @@ export default function CaseStudiesPage() {
               className="group border border-line bg-surface flex flex-col rounded-2xl overflow-hidden transition hover:-translate-y-1 hover:border-brand"
             >
               <div className="relative aspect-[16/10] w-full overflow-hidden bg-mist">
-                <Image
-                  src={study.image}
-                  alt={`${study.title}, ${study.category}`}
-                  fill
-                  className="object-cover transition-transform duration-700 group-hover:scale-105"
-                  sizes="(max-width: 768px) 100vw, 50vw"
-                />
+                {study.image ? (
+                  <Image
+                    src={study.image}
+                    alt={`${study.title}, ${study.category}`}
+                    fill
+                    className="object-cover transition-transform duration-700 group-hover:scale-105"
+                    sizes="(max-width: 768px) 100vw, 50vw"
+                  />
+                ) : (
+                  <TextCover text={study.cover} />
+                )}
               </div>
               <div className="p-8 flex flex-col flex-1">
                 <div className="flex items-center justify-between gap-4 mb-4">

@@ -1,51 +1,58 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
+import TextCover from "@/components/TextCover";
 
 interface Project {
   id: string;
   title: string;
   category: string;
-  image: string;
+  image?: string;
+  /** Which part of the screenshot stays visible. Defaults to the top centre. */
+  focus?: string;
+  /** Shown instead of an image for private systems. */
+  cover?: string;
   href: string;
 }
 
+// External links open the live product; /work links open a case study.
 const userProjects: Project[] = [
-  // Real, live 2026 client sites — links go straight to the deployed product.
   {
-    id: "dentalandcosmetics",
-    title: "Dental & Cosmetics Clinic",
-    category: "Healthcare / Clinic Website",
-    image: "/images/work/dentalandcosmetics.png",
-    href: "https://dentalandcosmetics.vercel.app",
+    id: "cartonxpert",
+    title: "CartonXpert",
+    category: "Factory Website & ERP",
+    image: "/images/work/cartonxpert.jpg",
+    href: "/work/cartonxpert",
   },
   {
-    id: "royaldental",
-    title: "Royal Dental & Aesthetic Clinic",
-    category: "Healthcare / Clinic Website",
-    image: "/images/work/royaldental.png",
-    href: "https://royaldentalandaestheticclinic.vercel.app",
+    id: "tapedges",
+    title: "TapEdges",
+    category: "NFC Smart Card Store & Portal",
+    image: "/images/work/tapedges.jpg",
+    focus: "object-left-top",
+    href: "https://tapedges.com",
   },
   {
-    id: "moosaministry",
-    title: "Moosa Ministry",
-    category: "Food & Restaurant Brand",
-    image: "/images/work/moosaministry.png",
-    href: "https://moosaministry.vercel.app",
+    id: "makkah-food-factory",
+    title: "Makkah Food Factory",
+    category: "Sales & Accounts System",
+    cover: "Quotations, invoices, ledgers and petty cash in one place.",
+    href: "/work/makkah-food-factory",
   },
   {
-    id: "alamantrust",
-    title: "Al-Aman Trust",
-    category: "Nonprofit / Trust Website",
-    image: "/images/work/alamantrust.png",
-    href: "https://alamantrustlltd.vercel.app",
+    id: "abdul-razzak-catering",
+    title: "Abdul Razzak Catering",
+    category: "Catering Website & Staff Portal",
+    image: "/images/work/abdul-razzak-catering.jpg",
+    focus: "object-left-top",
+    href: "https://abdulrazzakcatering.com",
   },
   {
-    id: "shariahcompliance",
-    title: "Shariah Compliance Solutions",
-    category: "Finance & Consulting Website",
-    image: "/images/work/shariahcompliance.png",
-    href: "https://shariahcompliancessolutions.vercel.app",
+    id: "faaslay",
+    title: "Faaslay",
+    category: "Clothing Store & Inventory",
+    image: "/images/work/faaslay.jpg",
+    href: "https://faaslay.com",
   },
   {
     id: "sarah-palace",
@@ -55,39 +62,32 @@ const userProjects: Project[] = [
     href: "/work/sarah-palace",
   },
   {
+    id: "arouse-enterprises",
+    title: "Arouse Enterprises",
+    category: "Construction & Interiors Website",
+    image: "/images/work/arouse-enterprises.jpg",
+    href: "https://arouseenterprises.com",
+  },
+  {
     id: "skyline-ballroom",
-    title: "Skyline Ballroom",
+    title: "Skylight Ballroom",
     category: "Ballroom & Catering Management",
-    image: "https://images.unsplash.com/photo-1519167758481-83f550bb49b3?q=80&w=1600&auto=format&fit=crop",
+    image: "/images/work/skylight-ballroom.jpg",
     href: "/work/skyline-ballroom",
   },
   {
-    id: "pos-system",
-    title: "Smart Mini Mart",
-    category: "Point of Sale System",
-    image: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?q=80&w=1600&auto=format&fit=crop",
-    href: "/work/pos-system",
+    id: "elite-super-mart",
+    title: "Elite Super Mart",
+    category: "Grocery Store, WhatsApp Orders",
+    image: "/images/work/elite-super-mart.jpg",
+    href: "https://elite-super-mart.vercel.app",
   },
   {
-    id: "textile-erp",
-    title: "AJ Textiles",
-    category: "Textile Industry ERP",
-    image: "https://images.unsplash.com/photo-1558769132-cb1aea458c5e?q=80&w=1600&auto=format&fit=crop",
-    href: "/work/textile-erp",
-  },
-  {
-    id: "clinic-management-system",
-    title: "MediClinic",
-    category: "Clinic Management System",
-    image: "https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?q=80&w=1600&auto=format&fit=crop",
-    href: "/work/clinic-management-system",
-  },
-  {
-    id: "restaurant-management-system",
-    title: "ServeOS",
-    category: "Restaurant Management System",
-    image: "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?q=80&w=1600&auto=format&fit=crop",
-    href: "/work/restaurant-management-system",
+    id: "alamantrust",
+    title: "Al-Aman Trust",
+    category: "Nonprofit / Trust Website",
+    image: "/images/work/alamantrust.png",
+    href: "https://alamantrustlltd.vercel.app",
   },
   {
     id: "digitalbank",
@@ -104,6 +104,13 @@ const userProjects: Project[] = [
     href: "/work/welab",
   },
   {
+    id: "shariahcompliance",
+    title: "Shariah Compliance Solutions",
+    category: "Finance & Consulting Website",
+    image: "/images/work/shariahcompliance.png",
+    href: "https://shariahcompliancessolutions.vercel.app",
+  },
+  {
     id: "papersdock",
     title: "Papersdock",
     category: "LMS Platform",
@@ -116,6 +123,63 @@ const userProjects: Project[] = [
     category: "Corporate Website",
     image: "/images/xpertva.jpg",
     href: "/work/xpertva",
+  },
+  {
+    id: "moosaministry",
+    title: "Moosa Ministry",
+    category: "Food & Restaurant Brand",
+    image: "/images/work/moosaministry.jpg",
+    href: "https://moosaministry.vercel.app",
+  },
+  {
+    id: "murtaza-kazmi",
+    title: "Dr Murtaza Kazmi",
+    category: "Doctor Website",
+    image: "/images/work/murtaza-kazmi.jpg",
+    focus: "object-left-top",
+    href: "https://murtuzakazmi.vercel.app",
+  },
+  {
+    id: "royaldental",
+    title: "Royal Dental & Aesthetic Clinic",
+    category: "Healthcare / Clinic Website",
+    image: "/images/work/royaldental.png",
+    href: "https://royaldentalandaestheticclinic.vercel.app",
+  },
+  {
+    id: "dentalandcosmetics",
+    title: "Dental & Cosmetics Clinic",
+    category: "Healthcare / Clinic Website",
+    image: "/images/work/dentalandcosmetics.png",
+    href: "https://dentalandcosmetics.vercel.app",
+  },
+  {
+    id: "textile-erp",
+    title: "AJ Textiles",
+    category: "Textile Industry ERP",
+    image: "https://images.unsplash.com/photo-1558769132-cb1aea458c5e?q=80&w=1600&auto=format&fit=crop",
+    href: "/work/textile-erp",
+  },
+  {
+    id: "pos-system",
+    title: "Smart Mini Mart",
+    category: "Point of Sale System",
+    image: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?q=80&w=1600&auto=format&fit=crop",
+    href: "/work/pos-system",
+  },
+  {
+    id: "clinic-management-system",
+    title: "MediClinic",
+    category: "Clinic Management System",
+    image: "https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?q=80&w=1600&auto=format&fit=crop",
+    href: "/work/clinic-management-system",
+  },
+  {
+    id: "restaurant-management-system",
+    title: "ServeOS",
+    category: "Restaurant Management System",
+    image: "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?q=80&w=1600&auto=format&fit=crop",
+    href: "/work/restaurant-management-system",
   },
 ];
 
@@ -130,7 +194,7 @@ export default function WorkList() {
         Websites, apps and software we&apos;ve built
       </h1>
       <p className="mt-5 max-w-2xl text-lg leading-relaxed text-body">
-        A selection of recent projects. The first five open the live website.
+        Choose &quot;Visit site&quot; to open a live client website, or &quot;Case study&quot; to see how a system works.
       </p>
 
       <ul className="mt-12 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
@@ -144,14 +208,18 @@ export default function WorkList() {
                 className="group block rounded-2xl"
               >
                 <span className="relative block aspect-[4/3] overflow-hidden rounded-2xl border border-line bg-brand-soft">
-                  <Image
-                    src={project.image}
-                    alt={`${project.title}, ${project.category}`}
-                    fill
-                    priority={i < 3}
-                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 400px"
-                    className={`${isMockup(project.image) ? "object-contain p-6" : "object-cover object-top"} transition-transform duration-500 ease-out group-hover:scale-[1.025]`}
-                  />
+                  {project.image ? (
+                    <Image
+                      src={project.image}
+                      alt={`${project.title}, ${project.category}`}
+                      fill
+                      priority={i < 3}
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 400px"
+                      className={`${isMockup(project.image) ? "object-contain p-6" : `object-cover ${project.focus ?? "object-top"}`} transition-transform duration-500 ease-out group-hover:scale-[1.025]`}
+                    />
+                  ) : (
+                    <TextCover text={project.cover ?? project.category} />
+                  )}
                 </span>
                 <span className="mt-4 flex items-start justify-between gap-4">
                   <span>

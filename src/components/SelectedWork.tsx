@@ -14,27 +14,45 @@ type Item = {
 
 const items: Item[] = [
   {
+    title: "CartonXpert",
+    category: "Factory website and ERP",
+    image: "/images/work/cartonxpert.jpg",
+    href: "https://cartonxpert.com",
+    span: "md:col-span-7",
+    fit: "object-cover object-center",
+  },
+  {
+    title: "TapEdges",
+    category: "NFC smart card store",
+    image: "/images/work/tapedges.jpg",
+    href: "https://tapedges.com",
+    span: "md:col-span-5",
+    fit: "object-cover object-left-top",
+  },
+  {
     title: "Al-Aman Trust",
     category: "Corporate website",
     image: "/images/work/alamantrust.png",
     href: "https://alamantrustlltd.vercel.app",
-    span: "md:col-span-7",
-    fit: "object-cover object-top",
+    span: "md:col-span-5",
+    fit: "object-cover object-left-top",
   },
   {
     title: "Shariah Compliance Solutions",
     category: "Finance and consulting website",
     image: "/images/work/shariahcompliance.png",
     href: "https://shariahcompliancessolutions.vercel.app",
-    span: "md:col-span-5",
+    span: "md:col-span-7",
     fit: "object-cover object-center",
   },
 ];
 
 // Text links only: the projects pictured in the hero are not repeated here.
 const more = [
-  { title: "Royal Dental", href: "https://royaldentalandaestheticclinic.vercel.app" },
-  { title: "Dental & Cosmetics Clinic", href: "https://dentalandcosmetics.vercel.app" },
+  { title: "Abdul Razzak Catering", href: "https://abdulrazzakcatering.com" },
+  { title: "Faaslay", href: "https://faaslay.com" },
+  { title: "Arouse Enterprises", href: "https://arouseenterprises.com" },
+  { title: "Elite Super Mart", href: "https://elite-super-mart.vercel.app" },
 ];
 
 const isExternal = (href: string) => href.startsWith("http");

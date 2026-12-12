@@ -1,5 +1,65 @@
 // Project Database
 export const projectsData: Record<string, any> = {
+    // Real clients added 2026-12. Facts come from the projects themselves: don't add
+    // outcomes or numbers unless the client has confirmed them.
+    cartonxpert: {
+        title: "CartonXpert",
+        category: "Factory Website & ERP",
+        image: "/images/work/cartonxpert.jpg",
+        focus: "object-bottom",
+        liveUrl: "https://cartonxpert.com",
+        technology: ["Next.js", "TypeScript", "MySQL", "Framer Motion"],
+        year: "2026",
+        productAbout:
+            "CartonXpert manufactures corrugated cartons, printed boxes, rolls and paper reels. We built its public website and the private staff portal behind it, so a quote request and the order that follows live in one system.",
+        sections: [
+            {
+                heading: "The website",
+                text: "Buyers can see the product range, browse past packaging projects by industry, and follow how an order is made. Every page leads to a quote form that asks for the details needed to price a carton.",
+            },
+            {
+                heading: "Quotes and production",
+                text: "Quote requests arrive in the portal as leads. Staff cost a carton, send the quotation, and turn it into a work order, with print-ready PDFs for the office, the factory floor and suppliers.",
+            },
+            {
+                heading: "Staff and payroll",
+                text: "Attendance is marked by exception: everyone is present unless the admin says otherwise. Overtime, advances, loans and monthly salary slips are then calculated from the same records.",
+            },
+            {
+                heading: "Accounts",
+                text: "Receivables, supplier bills, bank accounts, petty cash and monthly statements sit alongside the orders they belong to.",
+            },
+        ],
+    },
+    // Internal system with no public site. Never add screenshots showing real customers,
+    // rates or balances.
+    "makkah-food-factory": {
+        title: "Makkah Food Factory",
+        category: "Sales & Accounts System",
+        cover: "Quotations, invoices, ledgers and petty cash in one place.",
+        technology: ["Next.js", "TypeScript", "MySQL", "PWA"],
+        year: "2026",
+        productAbout:
+            "Makkah Food Factory is a food production and catering business. We built its sales and accounts system: quotations, invoices, menu rates, petty cash and a full set of books, installable on a phone like an app.",
+        sections: [
+            {
+                heading: "Quotations and invoices",
+                text: "Each dish can carry a retail and a wholesale rate. Choosing the quotation type fills in the right one, and an accepted quotation becomes an invoice without retyping.",
+            },
+            {
+                heading: "Proper books",
+                text: "Every receipt, payment and discount is posted as a double-entry voucher. Each customer and vendor has a ledger, and cash book, bank reports and trial balance all read from the same entries.",
+            },
+            {
+                heading: "The right access for each person",
+                text: "Owners, managers, accountants and viewers see different things. A manager can prepare quotations and enter petty cash without opening the ledgers.",
+            },
+            {
+                heading: "Printing",
+                text: "Quotations, invoices, vouchers, customer statements and outstanding balances all print on clean, branded pages.",
+            },
+        ],
+    },
     // Real client — Sarah Palace, a wedding & event banquet hall in Karachi
     // (sarahpalace.com). Photo is from the client's own site.
     "sarah-palace": {
@@ -21,14 +81,16 @@ export const projectsData: Record<string, any> = {
         solution:
             "We designed and built a fast Next.js website showcasing the halls, lawns, and gardens with real photography, an enquiry and availability flow, and a Node.js and PostgreSQL back office where the team manages bookings, dates, packages, and follow-ups from one dashboard.",
     },
+    // Real client. The slug keeps the old misspelling ("skyline") so existing links still work.
     "skyline-ballroom": {
-        title: "Skyline Ballroom",
+        title: "Skylight Ballroom",
         category: "Ballroom & Catering Management",
-        image: "https://images.unsplash.com/photo-1519167758481-83f550bb49b3?q=80&w=2400&auto=format&fit=crop",
-        technology: ["Next.js", "Node.js", "PostgreSQL"],
+        image: "/images/work/skylight-ballroom.jpg",
+        liveUrl: "https://www.skylightballroom.com",
+        technology: ["Next.js", "TypeScript", "MySQL"],
         year: "2025",
         productAbout:
-            "Skyline Ballroom is an event venue with an in-house catering operation. We built a combined ballroom and catering management system that handles event bookings, hall availability, menu and package selection, guest counts, and kitchen coordination in one platform.",
+            "Skylight Ballroom is an event venue with an in-house catering operation. We built a combined ballroom and catering management system that handles event bookings, hall availability, menu and package selection, guest counts, and kitchen coordination in one platform.",
         howWeStarted:
             "The venue was running two businesses at once — the ballroom and the catering — on separate, manual processes. Event details agreed with a client often didn't reach the kitchen cleanly, and availability was hard to keep straight across both.",
         mission:
@@ -38,7 +100,7 @@ export const projectsData: Record<string, any> = {
         challenges:
             "Modelling an event as a single booking that carries the hall, the date, the package, the guest count, and the catering menu together, and presenting it clearly to both the sales team and the kitchen.",
         solution:
-            "We built a Next.js management system with a Node.js and PostgreSQL backend where each event is one record — hall, date, package, guest count, and catering menu in one place. The sales team books and quotes, and the kitchen sees confirmed menus and headcounts for every upcoming event.",
+            "We built a Next.js management system with a MySQL backend where each event is one record — hall, date, package, guest count, and catering menu in one place. The sales team books and quotes, and the kitchen sees confirmed menus and headcounts for every upcoming event.",
     },
     // ⚠️ PLACEHOLDER PROJECT NAME ("ServeOS"). Rename to the real product/client.
     // Demo metrics were removed (2026-11) — only add metrics back with verified

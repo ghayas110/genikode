@@ -1,5 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
+import TextCover from "@/components/TextCover";
 import { projectsData } from "./data";
 
 const isMockup = (src: string) => src === "/images/bliq.png" || src === "/images/welab.png";
@@ -7,7 +9,7 @@ const isMockup = (src: string) => src === "/images/bliq.png" || src === "/images
 export default function ClientDetail({ slug }: { slug: string }) {
   const project = projectsData[slug] || projectsData["digitalbank"]; // Fallback
 
-  const story = [
+  const story: { heading: string; text: string }[] = project.sections ?? [
     { heading: "How we started", text: project.howWeStarted },
     { heading: "The mission", text: project.mission },
     { heading: "The client's problem", text: project.clientProblem },
@@ -30,18 +32,30 @@ export default function ClientDetail({ slug }: { slug: string }) {
             <h1 className="text-balance text-4xl font-semibold tracking-tight md:text-6xl">{project.title}</h1>
             <p className="mt-3 text-lg text-body md:text-xl">{project.category}</p>
           </div>
-          <Link href="/contact" className="btn btn-primary self-start lg:self-auto">Get a free quote</Link>
+          <div className="flex flex-wrap gap-3">
+            <Link href="/contact" className="btn btn-primary">Get a free quote</Link>
+            {project.liveUrl ? (
+              <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="btn btn-secondary">
+                Visit site
+                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              </a>
+            ) : null}
+          </div>
         </div>
 
         <div className="relative mt-8 aspect-[4/3] overflow-hidden rounded-2xl border border-line bg-brand-soft md:aspect-[2/1]">
-          <Image
-            src={project.image}
-            alt={`${project.title}, ${project.category}`}
-            fill
-            priority
-            sizes="(max-width: 1280px) 100vw, 1216px"
-            className={isMockup(project.image) ? "object-contain p-6 md:p-12" : "object-cover"}
-          />
+          {project.image ? (
+            <Image
+              src={project.image}
+              alt={`${project.title}, ${project.category}`}
+              fill
+              priority
+              sizes="(max-width: 1280px) 100vw, 1216px"
+              className={isMockup(project.image) ? "object-contain p-6 md:p-12" : `object-cover ${project.focus ?? "object-center"}`}
+            />
+          ) : (
+            <TextCover text={project.cover} large />
+          )}
         </div>
 
         <div className="mt-12 grid gap-12 md:mt-16 lg:grid-cols-12">
@@ -66,10 +80,12 @@ export default function ClientDetail({ slug }: { slug: string }) {
                   <p className="mt-3 max-w-[68ch] text-lg leading-relaxed text-body">{s.text}</p>
                 </section>
               ))}
-              <section className="rounded-2xl bg-brand-soft p-6 md:p-8">
-                <h2 className="text-xl font-semibold tracking-tight md:text-2xl">The solution</h2>
-                <p className="mt-3 max-w-[68ch] text-lg leading-relaxed text-ink">{project.solution}</p>
-              </section>
+              {project.solution ? (
+                <section className="rounded-2xl bg-brand-soft p-6 md:p-8">
+                  <h2 className="text-xl font-semibold tracking-tight md:text-2xl">The solution</h2>
+                  <p className="mt-3 max-w-[68ch] text-lg leading-relaxed text-ink">{project.solution}</p>
+                </section>
+              ) : null}
             </div>
           </div>
 
