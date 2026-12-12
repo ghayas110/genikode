@@ -32,6 +32,7 @@ const groups = [
       { name: "Blog", href: "/blog" },
       { name: "Software Costs", href: "/software-cost" },
       { name: "Privacy Policy", href: "/privacy-policy" },
+      { name: "Terms of Use", href: "/terms" },
     ],
   },
 ];
