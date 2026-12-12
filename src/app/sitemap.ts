@@ -13,8 +13,8 @@ export const revalidate = 3600;
 // ignore lastmod. Blog posts use their own `updated` date.
 const CHANGED = {
     home: new Date('2026-12-12'),
-    core: new Date('2026-11-11'),
-    services: new Date('2026-11-25'),
+    core: new Date('2026-12-12'),
+    services: new Date('2026-12-12'),
     blog: new Date('2026-11-25'),
     serviceDetail: new Date('2026-12-12'),
     work: new Date('2026-12-12'),

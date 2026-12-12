@@ -24,31 +24,30 @@ export default function CouponCard({ code, endIso }: { code: string; endIso: str
   }
 
   return (
-    <div className="relative mx-auto max-w-2xl rounded-[2rem] border border-dashed border-zinc-700 bg-zinc-900/40 p-8 md:p-10 text-center overflow-hidden">
-      <div className="absolute -inset-10 bg-gradient-to-r from-emerald-500/10 to-teal-500/10 blur-3xl -z-10" />
-      <p className="text-xs font-semibold uppercase tracking-widest text-zinc-400 mb-4">
+    <div className="relative mx-auto max-w-2xl rounded-2xl border border-dashed border-edge bg-mist p-8 md:p-10 text-center overflow-hidden">
+      <p className="text-sm font-semibold text-body mb-4">
         Your coupon code
       </p>
       <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-        <span className="font-mono text-3xl md:text-5xl font-bold tracking-wider select-all">
+        <span className="text-3xl md:text-5xl font-bold tracking-wider select-all">
           {code}
         </span>
         <button
           type="button"
           onClick={copy}
           aria-label={`Copy coupon code ${code}`}
-          className="inline-flex items-center gap-2 min-h-11 px-5 rounded-full border border-zinc-700 text-sm hover:border-zinc-400 transition-colors"
+          className="btn btn-secondary"
         >
-          {copied ? <Check className="w-4 h-4 text-emerald-400" /> : <Copy className="w-4 h-4" />}
+          {copied ? <Check className="w-4 h-4 text-brand" /> : <Copy className="w-4 h-4" />}
           {copied ? "Copied" : "Copy code"}
         </button>
       </div>
-      <p className="mt-5 text-zinc-400" aria-live="polite">
+      <p className="mt-5 text-body" aria-live="polite">
         10% off your first project
         {daysLeft !== null &&
           (daysLeft === 0
-            ? " — last day to confirm"
-            : ` — ${daysLeft} day${daysLeft === 1 ? "" : "s"} left to confirm`)}
+            ? ". Last day to confirm."
+            : `. ${daysLeft} day${daysLeft === 1 ? "" : "s"} left to confirm.`)}
       </p>
     </div>
   );

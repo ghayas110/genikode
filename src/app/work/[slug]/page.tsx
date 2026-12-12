@@ -4,6 +4,7 @@ import { projectsData } from "./data";
 import { trimDescription } from "@/data/site";
 import { industryPages } from "@/data/industryPages";
 import RelatedLinks from "@/components/RelatedLinks";
+import CtaBand from "@/components/CtaBand";
 
 // Pre-render every case study as static HTML (fast, reliably crawlable).
 export function generateStaticParams() {
@@ -85,6 +86,7 @@ export default async function WorkPage({ params }: { params: Promise<{ slug: str
     <>
       <ClientDetail slug={slug} />
       <RelatedLinks heading="More case studies" items={relatedTo(slug)} />
+      <CtaBand heading="Need a system like this?" />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(creativeWorkSchema) }}

@@ -1,6 +1,7 @@
 import AgencyHero from "@/components/AgencyHero";
 import AgencyTeam from "@/components/AgencyTeam";
 import AgencyVision from "@/components/AgencyVision";
+import CtaBand from "@/components/CtaBand";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -22,6 +23,7 @@ export default function AgencyPage() {
       <AgencyHero />
       <AgencyTeam />
       <AgencyVision />
+      <CtaBand />
     </main>
   );
 }

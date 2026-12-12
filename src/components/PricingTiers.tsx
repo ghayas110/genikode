@@ -20,11 +20,11 @@ export default function PricingTiers({
       {heading && (
         <div className="mb-8 flex flex-col md:flex-row md:items-end md:justify-between gap-3">
           <div>
-            <h3 className="text-2xl md:text-3xl font-bold tracking-tight">{heading}</h3>
-            <p className="text-zinc-400 mt-2 max-w-2xl">{pricing.summary}</p>
+            <h3 className="text-2xl md:text-3xl font-semibold tracking-tight">{heading}</h3>
+            <p className="text-body mt-2 max-w-2xl">{pricing.summary}</p>
           </div>
           {showLink && (
-            <Link href={pricing.href} className="inline-flex items-center gap-1 text-sm text-zinc-300 hover:text-white">
+            <Link href={pricing.href} className="inline-flex items-center gap-1 text-sm text-body hover:text-brand">
               Learn more <ArrowRight className="w-3.5 h-3.5" />
             </Link>
           )}
@@ -32,15 +32,15 @@ export default function PricingTiers({
       )}
       <div className={`grid grid-cols-1 ${cols} gap-4`}>
         {pricing.tiers.map((t) => (
-          <div key={t.name} className="flex flex-col rounded-3xl border border-zinc-800 bg-zinc-900/30 p-7">
-            <p className="text-sm font-semibold uppercase tracking-widest text-zinc-400">{t.name}</p>
-            <p className="mt-3 text-3xl font-bold tracking-tight">{formatTierPrice(t)}</p>
-            {t.timeline && <p className="mt-1 text-sm text-zinc-500">Typical timeline: {t.timeline}</p>}
-            <p className="mt-4 text-zinc-300 leading-relaxed">{t.bestFor}</p>
-            <ul className="mt-5 space-y-2.5 text-zinc-400">
+          <div key={t.name} className="flex flex-col rounded-2xl border border-line bg-mist p-7">
+            <p className="text-sm font-semibold text-body">{t.name}</p>
+            <p className="mt-3 text-3xl font-semibold tracking-tight">{formatTierPrice(t)}</p>
+            {t.timeline && <p className="mt-1 text-sm text-quiet">Typical timeline: {t.timeline}</p>}
+            <p className="mt-4 text-body leading-relaxed">{t.bestFor}</p>
+            <ul className="mt-5 space-y-2.5 text-body">
               {t.includes.map((item) => (
                 <li key={item} className="flex gap-2.5">
-                  <Check className="w-4 h-4 mt-1 shrink-0 text-emerald-400" />
+                  <Check className="w-4 h-4 mt-1 shrink-0 text-brand" />
                   <span>{item}</span>
                 </li>
               ))}

@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { projectsData } from "@/app/work/[slug]/data";
+import CtaBand from "@/components/CtaBand";
 
 const baseUrl = "https://genikode.com";
 
@@ -57,20 +58,20 @@ const collectionSchema = {
 
 export default function CaseStudiesPage() {
   return (
-    <main className="bg-black text-white">
+    <main>
       {/* Hero */}
-      <section className="px-6 md:px-8 pt-36 md:pt-44 pb-16 max-w-6xl mx-auto">
-        <nav aria-label="Breadcrumb" className="text-xs font-mono uppercase tracking-widest text-zinc-400 mb-10">
-          <Link href="/" className="hover:text-white transition-colors">Home</Link>
+      <section className="px-6 md:px-8 pt-10 md:pt-16 pb-16 max-w-6xl mx-auto">
+        <nav aria-label="Breadcrumb" className="text-sm text-quiet mb-10">
+          <Link href="/" className="hover:text-brand transition-colors">Home</Link>
           <span className="mx-2">/</span>
-          <span className="text-white">Case Studies</span>
+          <span className="text-ink">Case Studies</span>
         </nav>
-        <h1 className="text-4xl md:text-6xl font-bold tracking-tight mb-6 text-balance">
+        <h1 className="text-4xl md:text-6xl font-semibold tracking-tight mb-6 text-balance">
           Case studies: real products, real outcomes.
         </h1>
-        <p className="text-lg md:text-xl text-zinc-400 font-light leading-relaxed max-w-3xl">
+        <p className="text-lg md:text-xl text-body leading-relaxed max-w-3xl">
           A closer look at digital products Genikode has designed and engineered across fintech, healthcare,
-          education, aviation, and corporate web — for clients in Pakistan and around the world.
+          education, aviation, and corporate web, for clients in Pakistan and around the world.
         </p>
       </section>
 
@@ -81,12 +82,12 @@ export default function CaseStudiesPage() {
             <Link
               key={study.slug}
               href={`/work/${study.slug}`}
-              className="group glass flex flex-col rounded-3xl overflow-hidden hover:-translate-y-1"
+              className="group border border-line bg-surface flex flex-col rounded-2xl overflow-hidden transition hover:-translate-y-1 hover:border-brand"
             >
-              <div className="relative aspect-[16/10] w-full overflow-hidden bg-zinc-900">
+              <div className="relative aspect-[16/10] w-full overflow-hidden bg-mist">
                 <Image
                   src={study.image}
-                  alt={`${study.title} — ${study.category}`}
+                  alt={`${study.title}, ${study.category}`}
                   fill
                   className="object-cover transition-transform duration-700 group-hover:scale-105"
                   sizes="(max-width: 768px) 100vw, 50vw"
@@ -94,16 +95,16 @@ export default function CaseStudiesPage() {
               </div>
               <div className="p-8 flex flex-col flex-1">
                 <div className="flex items-center justify-between gap-4 mb-4">
-                  <span className="text-xs font-mono uppercase tracking-widest text-zinc-400">
+                  <span className="text-sm text-body">
                     {study.category}
                   </span>
-                  <span className="text-xs font-mono text-zinc-400">{study.year}</span>
+                  <span className="text-sm text-body">{study.year}</span>
                 </div>
-                <h2 className="text-2xl font-bold tracking-tight mb-3 flex items-center gap-2">
+                <h2 className="text-2xl font-semibold tracking-tight mb-3 flex items-center gap-2">
                   {study.title}
-                  <ArrowUpRight className="w-5 h-5 text-zinc-400 group-hover:text-white transition-colors" />
+                  <ArrowUpRight className="w-5 h-5 text-body group-hover:text-brand transition-colors" />
                 </h2>
-                <p className="text-sm md:text-base text-zinc-400 leading-relaxed line-clamp-3">
+                <p className="text-sm md:text-base text-body leading-relaxed line-clamp-3">
                   {study.productAbout}
                 </p>
               </div>
@@ -112,18 +113,7 @@ export default function CaseStudiesPage() {
         </div>
       </section>
 
-      {/* CTA */}
-      <section className="px-6 md:px-8 py-24 border-t border-zinc-800 text-center">
-        <h2 className="text-3xl md:text-5xl font-bold tracking-tight mb-6 text-balance">
-          Want to be our next case study?
-        </h2>
-        <p className="text-zinc-400 mb-10 max-w-2xl mx-auto">
-          Tell us about your product and get a clear, fixed quote from a studio trusted by clients worldwide.
-        </p>
-        <Link href="/contact" className="inline-flex items-center gap-2 bg-white text-black px-8 py-4 rounded-full font-bold hover:scale-105 transition-transform">
-          Start your project <ArrowUpRight className="w-4 h-4" />
-        </Link>
-      </section>
+      <CtaBand heading="Want to be our next case study?" />
 
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(collectionSchema) }} />
     </main>

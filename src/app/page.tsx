@@ -1,16 +1,12 @@
-import Hero from "@/components/Hero";
-import Intro from "@/components/Intro";
-import OurServices from "@/components/OurServices";
-import Tagline from "@/components/Tagline";
-import Contact from "@/components/Contact";
-import ProblemSolution from "@/components/ProblemSolution";
-import Services from "@/components/Services";
-import Portfolio from "@/components/Portfolio";
-import Trust from "@/components/Trust";
-import ContactOld from "@/components/ContactOld";
-import BookConsultation from "@/components/BookConsultation";
-import JsonLd from "@/components/JsonLd";
+import ContactPanel from "@/components/ContactPanel";
 import Faq from "@/components/Faq";
+import Founders from "@/components/Founders";
+import Hero from "@/components/Hero";
+import HowItWorks from "@/components/HowItWorks";
+import JsonLd from "@/components/JsonLd";
+import SelectedWork from "@/components/SelectedWork";
+import ServicesOverview from "@/components/ServicesOverview";
+import StartingPrices from "@/components/StartingPrices";
 import { homeFaqs } from "@/data/faqs";
 import { Metadata } from "next";
 
@@ -22,20 +18,16 @@ export const metadata: Metadata = {
 
 export default function Home() {
   return (
-    <main className="flex min-h-screen flex-col items-center justify-between bg-black text-white">
+    <main>
       <JsonLd />
       <Hero />
-      <Intro />
-      <OurServices />
-      <Tagline />
-   
-      <Portfolio />
-
-      <BookConsultation />
-
-      <Faq items={homeFaqs} eyebrow="Got questions?" />
-
-     <ContactOld/>
+      <StartingPrices />
+      <SelectedWork />
+      <ServicesOverview />
+      <Founders />
+      <HowItWorks />
+      <Faq items={homeFaqs} />
+      <ContactPanel />
     </main>
   );
 }

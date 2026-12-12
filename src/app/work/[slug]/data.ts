@@ -155,7 +155,7 @@ export const projectsData: Record<string, any> = {
     papersdock: {
         title: "Papersdock",
         category: "LMS Platform",
-        image: "/images/papersdock.png",
+        image: "/images/papersdock.jpg",
         technology: ["React", "Firebase", "TailwindCSS"],
         year: "2023",
         productAbout: "Papersdock is an innovative Learning Management System tailored for creative professionals and universities, emphasizing portfolio-based learning and peer reviews.",
@@ -168,7 +168,7 @@ export const projectsData: Record<string, any> = {
     xpertva: {
         title: "Xpertva",
         category: "Corporate Website",
-        image: "/images/xpertva.png",
+        image: "/images/xpertva.jpg",
         technology: ["Next.js", "Framer Motion", "Sanity CMS"],
         year: "2025",
         productAbout: "Xpertva is a premier corporate web presence for a global consulting agency, designed to project authority, innovation, and trust through enterprise-grade digital aesthetics.",

@@ -2,30 +2,25 @@ import Link from "next/link";
 
 export default function NotFound() {
   return (
-    <div className="min-h-screen bg-black text-white flex flex-col items-center justify-center px-4 text-center">
-      <h1 className="text-8xl md:text-9xl font-extrabold tracking-tighter text-zinc-800 mb-4">
-        404
-      </h1>
-      <h2 className="text-2xl md:text-4xl font-bold tracking-tight mb-4">
-        Page Not Found
-      </h2>
-      <p className="text-zinc-400 max-w-md mb-8">
-        The page you are looking for doesn't exist or has been moved to a new location.
+    <main className="flex min-h-[70dvh] flex-col items-center justify-center px-5 py-20 text-center">
+      <h1 className="mb-4 text-4xl font-semibold tracking-tight md:text-6xl">This page doesn&apos;t exist</h1>
+      <p className="text-body max-w-md mb-8">
+        It may have moved, or the link may be wrong. Try one of these instead.
       </p>
       <div className="flex flex-wrap justify-center gap-4">
         <Link
           href="/"
-          className="bg-white text-black px-6 py-3 rounded-full font-semibold hover:bg-zinc-200 transition-colors"
+          className="btn btn-primary"
         >
-          Return Home
+          Go to homepage
         </Link>
         <Link
           href="/work"
-          className="border border-zinc-700 px-6 py-3 rounded-full font-semibold hover:bg-zinc-900 transition-colors"
+          className="btn btn-secondary"
         >
-          View Our Work
+          See our work
         </Link>
       </div>
-    </div>
+    </main>
   );
 }

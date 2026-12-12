@@ -1,3 +1,4 @@
+import CtaBand from "@/components/CtaBand";
 import WorkList from "@/components/WorkList";
 
 import { Metadata } from "next";
@@ -19,6 +20,7 @@ export default function WorkPage() {
   return (
     <main>
       <WorkList />
+      <CtaBand heading="Want something like this for your business?" />
     </main>
   );
 }

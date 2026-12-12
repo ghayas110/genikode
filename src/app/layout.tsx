@@ -1,26 +1,21 @@
-import SmoothScroll from "@/components/SmoothScroll";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import Chatbot from "@/components/Chatbot";
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import Script from "next/script";
-import { Inter, JetBrains_Mono, Playfair_Display } from "next/font/google";
+import { Schibsted_Grotesk } from "next/font/google";
 import "./globals.css";
 
-const inter = Inter({
-  variable: "--font-sans",
+const schibsted = Schibsted_Grotesk({
+  variable: "--font-schibsted",
   subsets: ["latin"],
+  display: "swap",
 });
 
-const jetbrainsMono = JetBrains_Mono({
-  variable: "--font-mono",
-  subsets: ["latin"],
-});
-
-const playfairDisplay = Playfair_Display({
-  variable: "--font-serif",
-  subsets: ["latin"],
-});
+export const viewport: Viewport = {
+  themeColor: "#fafbfa",
+  colorScheme: "light",
+};
 
 export const metadata: Metadata = {
   title: {
@@ -78,10 +73,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body
-        className={`${inter.variable} ${jetbrainsMono.variable} ${playfairDisplay.variable} antialiased bg-black text-white`}
-      >
+    <html lang="en" className={schibsted.variable} data-scroll-behavior="smooth">
+      <body className="bg-paper text-ink antialiased">
         {/* Google tag (gtag.js) — loaded after hydration so it doesn't compete
             with the page becoming interactive (helps INP / performance). */}
         <Script
@@ -96,11 +89,15 @@ export default function RootLayout({
             gtag('config', 'G-K75J0E2FJY');
           `}
         </Script>
-        <SmoothScroll>
-            <Navigation />
-            {children}
-            <Footer />
-        </SmoothScroll>
+        <a
+          href="#content"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[70] focus:rounded-full focus:bg-brand focus:px-5 focus:py-3 focus:font-semibold focus:text-onbrand"
+        >
+          Skip to content
+        </a>
+        <Navigation />
+        <div id="content">{children}</div>
+        <Footer />
         <Chatbot />
       </body>
     </html>

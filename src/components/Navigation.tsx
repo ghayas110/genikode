@@ -1,85 +1,117 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Menu, X } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
+import { usePathname } from "next/navigation";
+import { BOOKING_URL } from "@/data/site";
+
+const links = [
+  { name: "Home", href: "/" },
+  { name: "Services", href: "/services" },
+  { name: "Work", href: "/work" },
+  { name: "Agency", href: "/agency" },
+  { name: "Blog", href: "/blog" },
+  { name: "Contact", href: "/contact" },
+];
 
 export default function Navigation() {
   const [isOpen, setIsOpen] = useState(false);
+  const toggleRef = useRef<HTMLButtonElement>(null);
+  const pathname = usePathname();
+
+  const isActive = (href: string) =>
+    href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`);
+
+  // While the menu is open: stop the page scrolling behind it, and close on
+  // Escape or when the screen becomes wide enough for the desktop links.
+  useEffect(() => {
+    if (!isOpen) return;
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setIsOpen(false);
+        toggleRef.current?.focus();
+      }
+    };
+    const wide = window.matchMedia("(min-width: 1024px)");
+    const onWide = () => wide.matches && setIsOpen(false);
+    document.addEventListener("keydown", onKey);
+    wide.addEventListener("change", onWide);
+    return () => {
+      document.body.style.overflow = previous;
+      document.removeEventListener("keydown", onKey);
+      wide.removeEventListener("change", onWide);
+    };
+  }, [isOpen]);
 
   return (
-    <nav className={`fixed top-0 left-0 w-full z-50 px-8 py-6 text-white flex justify-between items-center pointer-events-none transition-all duration-500 ${isOpen ? '' : 'md:mix-blend-difference'}`}>
-      {/* Logo — transparent-background asset so it reads cleanly over the hero
-          video on mobile (the dark box was baked into the old logo.png). */}
-      <Link href="/" className="pointer-events-auto relative z-50 w-32 h-10">
-        <Image
-          src="/logo-transparent.png"
-          alt="Genikode Logo"
-          fill
-          sizes="128px"
-          className="object-contain drop-shadow-[0_1px_10px_rgba(0,0,0,0.55)]"
-        />
-      </Link>
-
-      {/* Desktop Menu */}
-      <div className="hidden md:flex gap-8 pointer-events-auto">
-        {[
-          { name: "Home", href: "/" },
-          { name: "Services", href: "/services" },
-          { name: "Work", href: "/work" },
-          { name: "Agency", href: "/agency" },
-          { name: "Blog", href: "/blog" },
-          { name: "Contact", href: "/contact" },
-        ].map((item) => (
-          <Link key={item.name} href={item.href} className="hover:text-zinc-400 transition-colors">
-            {item.name}
-          </Link>
-        ))}
-      </div>
-
-      {/* CTA */}
-      <Link href="/contact" className="hidden md:block pointer-events-auto border border-white/20 px-6 py-2 rounded-full hover:bg-white hover:text-black transition-colors">
-        Let's Talk
-      </Link>
-
-      {/* Mobile Menu Toggle — relative z-50 keeps it ABOVE the overlay so the
-          close (X) is always tappable; p-3 gives a 44px+ touch target. */}
-      <button
-        className="md:hidden pointer-events-auto relative z-50 -mr-3 p-3"
-        onClick={() => setIsOpen(!isOpen)}
-        aria-label={isOpen ? "Close menu" : "Open menu"}
-        aria-expanded={isOpen}
-        aria-controls="mobile-menu"
+    <header className="sticky top-0 z-40 border-b border-line bg-paper">
+      <nav
+        aria-label="Main"
+        className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-5 max-[369px]:gap-2 md:h-[72px] md:px-8"
       >
-        {isOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-      </button>
+        <Link href="/" className="shrink-0" aria-label="Genikode home" onClick={() => setIsOpen(false)}>
+          <Image src="/logo-dark.png" alt="Genikode" width={640} height={119} priority sizes="150px" className="h-auto w-[128px] max-[369px]:w-[100px] md:w-[148px]" />
+        </Link>
 
-      {/* Mobile Overlay (z-40 — sits below the logo/toggle which are z-50) */}
+        <div className="hidden items-center gap-1 lg:flex">
+          {links.map((item) => (
+            <Link
+              key={item.name}
+              href={item.href}
+              aria-current={isActive(item.href) ? "page" : undefined}
+              className="rounded-full px-4 py-2.5 text-[15px] font-medium text-body transition-colors hover:bg-mist hover:text-ink aria-[current=page]:text-brand"
+            >
+              {item.name}
+            </Link>
+          ))}
+        </div>
+
+        <div className="flex items-center gap-1">
+          <Link href="/contact" onClick={() => setIsOpen(false)} className="btn btn-primary !min-h-11 !px-4 !py-2 text-[15px] max-[369px]:!px-3 max-[369px]:text-sm md:!px-5">
+            Get a free quote
+          </Link>
+          <button
+            ref={toggleRef}
+            type="button"
+            className="-mr-3 flex h-12 w-12 items-center justify-center rounded-full text-ink lg:hidden"
+            onClick={() => setIsOpen((v) => !v)}
+            aria-label={isOpen ? "Close menu" : "Open menu"}
+            aria-expanded={isOpen}
+            aria-controls="mobile-menu"
+          >
+            {isOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+          </button>
+        </div>
+      </nav>
+
       {isOpen && (
         <div
           id="mobile-menu"
-          className="fixed inset-0 bg-black z-40 flex flex-col items-center justify-center gap-4 pointer-events-auto md:hidden"
+          className="fixed inset-x-0 bottom-0 top-16 z-50 flex flex-col overflow-y-auto border-t border-line bg-paper px-5 pb-8 pt-4 md:top-[72px] md:px-8 lg:hidden"
         >
-           {[
-            { name: "Home", href: "/" },
-              { name: "Services", href: "/services" },
-              { name: "Work", href: "/work" },
-              { name: "Agency", href: "/agency" },
-              { name: "Blog", href: "/blog" },
-              { name: "Contact", href: "/contact" },
-            ].map((item) => (
-            <Link
-                key={item.name}
-                href={item.href}
-                className="text-4xl font-bold hover:text-zinc-400 transition-colors px-6 py-3"
-                onClick={() => setIsOpen(false)}
-            >
-                {item.name}
-            </Link>
+          <ul>
+            {links.map((item) => (
+              <li key={item.name}>
+                <Link
+                  href={item.href}
+                  aria-current={isActive(item.href) ? "page" : undefined}
+                  onClick={() => setIsOpen(false)}
+                  className="flex min-h-14 items-center text-2xl font-semibold tracking-tight text-ink aria-[current=page]:text-brand"
+                >
+                  {item.name}
+                </Link>
+              </li>
             ))}
+          </ul>
+          <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer" className="btn btn-secondary mt-8 w-full">
+            Book a free call
+          </a>
         </div>
       )}
-    </nav>
+    </header>
   );
 }

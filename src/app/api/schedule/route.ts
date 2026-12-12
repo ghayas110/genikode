@@ -1,49 +1,47 @@
-import { NextResponse } from 'next/server';
-import nodemailer from 'nodemailer';
+import { NextResponse } from "next/server";
+import { isEmail, isMailConfigured, readField, sendLead } from "@/lib/leadMail";
+
+const fail = (message: string, status: number) =>
+  NextResponse.json({ success: false, message }, { status });
 
 export async function POST(req: Request) {
-    try {
-        const data = await req.json();
+  let data: unknown;
+  try {
+    data = await req.json();
+  } catch {
+    return fail("The form could not be read.", 400);
+  }
 
-        let htmlContent = `
-      <div style="font-family: sans-serif; color: #333; max-width: 600px; margin: 0 auto; ">
-        <h2 style="background: #000; color: #fff; padding: 20px; text-transform: uppercase;">New $400 Website Offer Client</h2>
-        <div style="padding: 20px; border: 1px solid #eaeaea;">
-            <p><strong>Name:</strong> ${data.name}</p>
-            <p><strong>Email:</strong> ${data.email}</p>
-            <p><strong>Phone:</strong> ${data.phone}</p>
-            <hr />
-            <p><strong>Website Type:</strong> ${data.websiteType}</p>
-            <p><strong>Major Sections:</strong> ${data.sections}</p>
-            <p><strong>Target Domain:</strong> ${data.domain}</p>
-            <p><strong>Reference Links/Documents:</strong> ${data.referenceLink || 'None provided'}</p>
-        </div>
-      </div>
-    `;
+  const name = readField(data, "name", 120);
+  const email = readField(data, "email", 200);
+  if (!name || !isEmail(email)) {
+    return fail("Please add your name and a valid email.", 400);
+  }
 
-        const transporter = nodemailer.createTransport({
-            host: 'smtp.gmail.com',
-            port: 465,
-            secure: true,
-            auth: {
-                user: process.env.GMAIL_USER || 'ghayas110@gmail.com',
-                pass: process.env.GMAIL_APP_PASSWORD
-            }
-        });
+  if (!isMailConfigured()) {
+    console.error("GMAIL_APP_PASSWORD is not set, so the offer form cannot send email.");
+    return fail("Email is not set up on the server.", 500);
+  }
 
-        const mailOptions = {
-            from: '"Genikode Offer Form" <ghayas110@gmail.com>',
-            to: 'ghayas110@gmail.com',
-            subject: `New $400 Offer Lead: ${data.name}`,
-            html: htmlContent,
-        };
-
-        const info = await transporter.sendMail(mailOptions);
-        console.log("Offer Schedule Email sent: %s", info.messageId);
-
-        return NextResponse.json({ success: true, message: 'Message sent successfully!' });
-    } catch (error) {
-        console.error('Failed to send offer schedule email:', error);
-        return NextResponse.json({ success: false, message: 'Failed to send message.' }, { status: 500 });
-    }
+  try {
+    await sendLead({
+      heading: "New $400 website offer client",
+      subject: `New $400 offer lead: ${name}`,
+      fromName: "Genikode Offer Form",
+      replyTo: email,
+      rows: [
+        ["Name", name],
+        ["Email", email],
+        ["Phone", readField(data, "phone", 60)],
+        ["Website type", readField(data, "websiteType", 100)],
+        ["Major sections", readField(data, "sections", 1000)],
+        ["Target domain", readField(data, "domain", 200)],
+        ["Reference link", readField(data, "referenceLink", 500)],
+      ],
+    });
+    return NextResponse.json({ success: true });
+  } catch (error) {
+    console.error("Failed to send offer email:", error);
+    return fail("The message could not be sent.", 500);
+  }
 }

@@ -9,7 +9,7 @@ const MOBILE_APP_STARTING_PRICE = APP_STARTING_PRICE;
 export const homeFaqs: FaqItem[] = [
   {
     question: "How much does a mobile app cost in Pakistan?",
-    answer: `At Genikode, mobile app development starts from ${MOBILE_APP_STARTING_PRICE}. The final cost depends on scope — number of platforms (iOS, Android, or both), features, backend complexity, and integrations. A simple MVP sits at the lower end, while a feature-rich, multi-platform product with custom infrastructure costs more. We share a fixed quote after a short discovery call.`,
+    answer: `At Genikode, mobile app development starts from ${MOBILE_APP_STARTING_PRICE}. The final cost depends on scope: number of platforms (iOS, Android, or both), features, backend complexity, and integrations. A simple MVP sits at the lower end, while a feature-rich, multi-platform product with custom infrastructure costs more. We share a fixed quote after a short discovery call.`,
   },
   {
     question: "Do you work with international clients?",
@@ -17,9 +17,9 @@ export const homeFaqs: FaqItem[] = [
       "Yes. Genikode works with startups, founders, and growing businesses worldwide. We collaborate remotely across time zones using clear async updates, scheduled calls, and shared project tracking, and we invoice international clients in USD.",
   },
   {
-    question: "React Native vs native — which should I choose?",
+    question: "React Native vs native: which should I choose?",
     answer:
-      "Choose React Native when you want one codebase shipping to both iOS and Android with a faster timeline and lower cost — ideal for most MVPs, content, commerce, and social apps. Choose fully native (Swift/Kotlin) when you need platform-specific performance, heavy on-device processing, AR, or deep hardware access. Genikode builds both and recommends the right fit during discovery rather than defaulting to one.",
+      "Choose React Native when you want one codebase shipping to both iOS and Android with a faster timeline and lower cost. It is ideal for most MVPs, content, commerce, and social apps. Choose fully native (Swift/Kotlin) when you need platform-specific performance, heavy on-device processing, AR, or deep hardware access. Genikode builds both and recommends the right fit during discovery rather than defaulting to one.",
   },
   {
     question: "How long does it take to build a mobile app or website?",
@@ -29,7 +29,7 @@ export const homeFaqs: FaqItem[] = [
   {
     question: "What technologies does Genikode use?",
     answer:
-      "We build web products with Next.js and Node.js, and mobile apps with React Native (and fully native when required). Our stack also covers headless CMS, cloud infrastructure on AWS, and modern UI tooling — chosen per project for performance, scalability, and maintainability.",
+      "We build web products with Next.js and Node.js, and mobile apps with React Native (and fully native when required). Our stack also covers headless CMS, cloud infrastructure on AWS, and modern UI tooling, chosen per project for performance, scalability, and maintainability.",
   },
   {
     question: "Do you provide ongoing support and maintenance?",

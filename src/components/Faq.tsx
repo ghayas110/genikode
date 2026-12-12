@@ -8,8 +8,6 @@ export type FaqItem = {
 type FaqProps = {
   items: FaqItem[];
   heading?: string;
-  /** Optional eyebrow label shown above the heading */
-  eyebrow?: string;
 };
 
 /**
@@ -17,7 +15,7 @@ type FaqProps = {
  * in the DOM (no JS required) — which is what AI crawlers and AEO need — and
  * emits FAQPage JSON-LD describing the same questions and answers.
  */
-export default function Faq({ items, heading = "Frequently Asked Questions", eyebrow }: FaqProps) {
+export default function Faq({ items, heading = "Frequently asked questions" }: FaqProps) {
   if (!items?.length) return null;
 
   const faqSchema = {
@@ -34,30 +32,18 @@ export default function Faq({ items, heading = "Frequently Asked Questions", eye
   };
 
   return (
-    <section
-      aria-label={heading}
-      className="w-full bg-black text-white border-t border-zinc-800 py-20 md:py-28"
-    >
-      <div className="max-w-4xl mx-auto px-6 md:px-8">
-        {eyebrow && (
-          <p className="text-xs font-mono uppercase tracking-widest text-zinc-400 mb-6">
-            {eyebrow}
-          </p>
-        )}
-        <h2 className="text-3xl md:text-5xl font-bold tracking-tight mb-12 text-balance">
-          {heading}
-        </h2>
+    <section aria-label={heading} className="border-t border-line py-16 md:py-24">
+      <div className="mx-auto max-w-4xl px-5 md:px-8">
+        <h2 className="text-balance text-3xl font-semibold tracking-tight md:text-5xl">{heading}</h2>
 
-        <div className="divide-y divide-zinc-800 border-t border-zinc-800">
-          {items.map((item, index) => (
-            <details key={index} className="group py-5">
-              <summary className="flex cursor-pointer items-center justify-between gap-4 list-none text-lg md:text-xl font-medium text-white marker:hidden [&::-webkit-details-marker]:hidden">
+        <div className="mt-8 divide-y divide-line md:mt-12">
+          {items.map((item) => (
+            <details key={item.question} className="group">
+              <summary className="flex min-h-16 cursor-pointer list-none items-center justify-between gap-4 py-5 text-lg font-semibold hover:text-brand md:text-xl [&::-webkit-details-marker]:hidden">
                 <span>{item.question}</span>
-                <ChevronDown className="w-5 h-5 shrink-0 text-zinc-400 transition-transform duration-300 group-open:rotate-180" />
+                <ChevronDown className="h-5 w-5 shrink-0 text-brand transition-transform duration-300 group-open:rotate-180" aria-hidden="true" />
               </summary>
-              <p className="mt-4 text-base md:text-lg text-zinc-400 leading-relaxed max-w-3xl">
-                {item.answer}
-              </p>
+              <p className="max-w-[68ch] pb-6 text-base leading-relaxed text-body md:text-lg">{item.answer}</p>
             </details>
           ))}
         </div>

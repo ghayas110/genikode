@@ -7,6 +7,7 @@ import RelatedLinks from "@/components/RelatedLinks";
 import PricingTiers from "@/components/PricingTiers";
 import { getPricingForServiceSlug, pricingOffers } from "@/data/pricing";
 import { BASE_URL, trimDescription } from "@/data/site";
+import CtaBand from "@/components/CtaBand";
 
 // Pre-render every service page as static HTML at build time so Google can crawl
 // them reliably (and fast). Retired slugs 301 to their landing pages instead.
@@ -88,21 +89,20 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
     <>
       <ClientDetail slug={slug} />
       {price && (
-        <section className="bg-black text-white border-t border-white/5 px-4 md:px-12 py-20 md:py-28">
+        <section className="bg-paper text-ink border-t border-line px-4 md:px-12 py-20 md:py-28">
           <div className="max-w-6xl mx-auto">
-            <p className="text-xs font-mono uppercase tracking-widest text-zinc-500 mb-4">Pricing (USD)</p>
             <PricingTiers pricing={price} heading={`How much does ${price.title} cost?`} />
-            <p className="mt-8 text-zinc-400 max-w-3xl">
+            <p className="mt-8 text-body max-w-3xl">
               Typical ranges for clients worldwide. After a free consultation you get a fixed quote with milestones.{" "}
-              <a href="/services" className="underline hover:text-white">See all services &amp; pricing</a>.
+              <a href="/services" className="underline hover:text-brand">See all services &amp; pricing</a>.
             </p>
           </div>
         </section>
       )}
       <Faq
         items={getServiceFaqs(slug)}
-        eyebrow="Questions"
-        heading={`${service.title} — FAQs`}
+       
+        heading={`${service.title}: common questions`}
       />
       <RelatedLinks
         heading="Other services"
@@ -110,6 +110,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
           .filter((s) => s !== slug)
           .map((s) => ({ title: servicesData[s].title, desc: servicesData[s].subtitle, href: `/service/${s}` }))}
       />
+      <CtaBand />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }}

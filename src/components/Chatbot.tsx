@@ -2,13 +2,11 @@
 
 import { useEffect, useRef, useState } from "react";
 import { APP_STARTING_PRICE, WEBSITE_STARTING_PRICE } from "@/data/pricing";
+import { BOOKING_URL, WHATSAPP_URL } from "@/data/site";
 import { MessageCircle, X } from "lucide-react";
 
 // Scripted (rule-based) chatbot. No backend — it's a guided decision tree that
 // funnels visitors toward either WhatsApp or booking a consultation.
-
-const WHATSAPP_URL = "https://wa.me/923002661456";
-const BOOKING_URL = "https://calendar.app.google/HpyRLVVFM573gGKHA";
 
 type NodeKey =
   | "start"
@@ -44,7 +42,7 @@ const SERVICES = [
 const nodes: Record<NodeKey, ChatNode> = {
   start: {
     messages: [
-      { text: "👋 Hi! I'm Genikode's assistant. What would you like to know?" },
+      { text: "Hi! I'm Genikode's assistant. What would you like to know?" },
     ],
     options: [
       { label: "What services do you offer?", next: "services" },
@@ -68,7 +66,7 @@ const nodes: Record<NodeKey, ChatNode> = {
   about: {
     messages: [
       {
-        text: "Genikode is a digital agency building high-performance websites and mobile apps with Next.js, React Native, and Node.js. We partner with startups, founders, and growing businesses worldwide — focused on speed, scalability, and measurable results.",
+        text: "Genikode is a digital agency building high-performance websites and mobile apps with Next.js, React Native, and Node.js. We partner with startups, founders, and growing businesses worldwide, focused on speed, scalability, and measurable results.",
       },
     ],
     options: [
@@ -79,11 +77,11 @@ const nodes: Record<NodeKey, ChatNode> = {
   pricing: {
     messages: [
       {
-        text: `It depends on scope, but mobile apps start from ${APP_STARTING_PRICE} and websites from ${WEBSITE_STARTING_PRICE}. We share a fixed quote after a short discovery call — no surprises. Full pricing: genikode.com/services`,
+        text: `It depends on scope, but mobile apps start from ${APP_STARTING_PRICE} and websites from ${WEBSITE_STARTING_PRICE}. We share a fixed quote after a short discovery call, so there are no surprises. Full pricing: genikode.com/services`,
       },
     ],
     options: [
-      { label: "Get a quote", next: "contact", variant: "primary" },
+      { label: "Get a free quote", next: "contact", variant: "primary" },
       { label: "What services do you offer?", next: "services" },
     ],
   },
@@ -97,7 +95,7 @@ const nodes: Record<NodeKey, ChatNode> = {
         variant: "whatsapp",
       },
       {
-        label: "Book a consultation",
+        label: "Book a free call",
         href: BOOKING_URL,
         event: "book_consultation_click",
         variant: "primary",
@@ -107,7 +105,7 @@ const nodes: Record<NodeKey, ChatNode> = {
   },
   afterLink: {
     messages: [
-      { text: "👍 Opening that for you. Anything else I can help with?" },
+      { text: "Opening that for you. Anything else I can help with?" },
     ],
     options: [
       { label: "What services do you offer?", next: "services" },
@@ -117,7 +115,7 @@ const nodes: Record<NodeKey, ChatNode> = {
   },
   end: {
     messages: [
-      { text: "Thanks for stopping by — we're here whenever you need us. 🚀" },
+      { text: "Thanks for stopping by, we're here whenever you need us." },
     ],
     options: [{ label: "Start over", next: "start" }],
   },
@@ -180,12 +178,9 @@ export default function Chatbot() {
         onClick={() => (open ? setOpen(false) : openChat())}
         aria-label={open ? "Close chat" : "Open chat with Genikode"}
         aria-expanded={open}
-        className="fixed bottom-6 right-6 z-[60] flex h-14 w-14 items-center justify-center rounded-full bg-white text-black shadow-lg shadow-black/30 transition-transform duration-300 hover:scale-110"
+        className="fixed bottom-6 right-6 z-[60] flex h-14 w-14 items-center justify-center rounded-full bg-ink text-onbrand shadow-[0_10px_30px_-8px_rgb(17_22_20/0.5)] transition-transform duration-200 hover:scale-105 active:scale-95"
       >
         {open ? <X className="h-6 w-6" /> : <MessageCircle className="h-6 w-6" />}
-        {!open && (
-          <span className="absolute -top-1 -right-1 h-3.5 w-3.5 rounded-full bg-emerald-400 ring-2 ring-black" />
-        )}
       </button>
 
       {/* Panel */}
@@ -193,17 +188,17 @@ export default function Chatbot() {
         <div
           role="dialog"
           aria-label="Chat with Genikode"
-          className="fixed bottom-24 right-6 z-[60] flex w-[calc(100vw-3rem)] max-w-sm flex-col overflow-hidden rounded-2xl border border-zinc-800 bg-black text-white shadow-2xl shadow-black/50"
+          className="fixed bottom-24 right-6 z-[60] flex w-[calc(100vw-3rem)] max-w-sm flex-col overflow-hidden rounded-2xl border border-line bg-surface text-ink shadow-[0_24px_60px_-20px_rgb(17_22_20/0.4)]"
           style={{ maxHeight: "min(70vh, 560px)" }}
         >
           {/* Header */}
-          <div className="flex items-center gap-3 border-b border-zinc-800 bg-black px-4 py-3">
-            <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white text-black font-bold text-sm">
+          <div className="flex items-center gap-3 border-b border-line bg-surface px-4 py-3">
+            <span className="flex h-9 w-9 items-center justify-center rounded-full bg-brand text-onbrand font-bold text-sm">
               G
             </span>
             <div className="leading-tight">
               <p className="text-sm font-semibold">Genikode Assistant</p>
-              <p className="text-xs text-emerald-400">● Online — replies instantly</p>
+              <p className="text-sm text-quiet">Quick answers, then straight to us</p>
             </div>
           </div>
 
@@ -213,15 +208,15 @@ export default function Chatbot() {
               m.from === "bot" ? (
                 <div key={i} className="max-w-[85%]">
                   {m.text && (
-                    <p className="rounded-2xl rounded-tl-sm bg-zinc-800 px-4 py-2.5 text-sm leading-relaxed text-white">
+                    <p className="rounded-2xl rounded-tl-sm bg-mist px-4 py-2.5 text-[15px] leading-relaxed text-ink">
                       {m.text}
                     </p>
                   )}
                   {m.list && (
-                    <ul className="mt-1 space-y-1.5 rounded-2xl rounded-tl-sm bg-zinc-800 px-4 py-3 text-sm text-white">
+                    <ul className="mt-1 space-y-1.5 rounded-2xl rounded-tl-sm bg-mist px-4 py-3 text-[15px] text-ink">
                       {m.list.map((item, j) => (
                         <li key={j} className="flex items-start gap-2">
-                          <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-400" />
+                          <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-brand" />
                           <span>{item}</span>
                         </li>
                       ))}
@@ -230,7 +225,7 @@ export default function Chatbot() {
                 </div>
               ) : (
                 <div key={i} className="flex justify-end">
-                  <p className="max-w-[85%] rounded-2xl rounded-tr-sm bg-white px-4 py-2.5 text-sm font-medium text-black">
+                  <p className="max-w-[85%] rounded-2xl rounded-tr-sm bg-brand px-4 py-2.5 text-[15px] font-medium text-onbrand">
                     {m.text}
                   </p>
                 </div>
@@ -240,19 +235,19 @@ export default function Chatbot() {
 
           {/* Quick-reply options */}
           {options.length > 0 && (
-            <div className="flex flex-wrap gap-2 border-t border-zinc-800 bg-black/40 px-4 py-3">
+            <div className="flex flex-wrap gap-2 border-t border-line px-4 py-3">
               {options.map((opt, i) => (
                 <button
                   key={i}
                   type="button"
                   onClick={() => handleOption(opt)}
                   className={
-                    "rounded-full px-3.5 py-2 text-sm font-medium transition-colors " +
+                    "min-h-11 rounded-full px-4 py-2 text-[15px] font-medium transition-colors " +
                     (opt.variant === "whatsapp"
-                      ? "bg-[#25D366] text-white hover:bg-[#1ebe5b]"
+                      ? "bg-brand text-onbrand hover:bg-brand-strong"
                       : opt.variant === "primary"
-                      ? "bg-white text-black hover:bg-zinc-800"
-                      : "border border-zinc-800 text-white hover:border-white hover:text-white")
+                      ? "bg-brand text-onbrand hover:bg-brand-strong"
+                      : "border border-edge text-ink hover:border-brand hover:text-brand")
                   }
                 >
                   {opt.label}

@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+
 import Faq from "@/components/Faq";
 import type { FaqItem } from "@/components/Faq";
 import PricingTiers from "@/components/PricingTiers";
 import { pricing, pricingOffers, HOURLY_RATE_RANGE, WEBSITE_STARTING_PRICE, APP_STARTING_PRICE } from "@/data/pricing";
 import { BASE_URL, BOOKING_URL } from "@/data/site";
+import CtaBand from "@/components/CtaBand";
 
 const PAGE_URL = `${BASE_URL}/services`;
 
@@ -64,7 +65,7 @@ const faqs: FaqItem[] = [
   {
     question: "How do payments work?",
     answer:
-      "Fixed-price projects are paid by milestone — typically a deposit to start, then payments as agreed milestones are delivered. Retainers and dedicated-developer engagements are billed monthly.",
+      "Fixed-price projects are paid by milestone, typically a deposit to start, then payments as agreed milestones are delivered. Retainers and dedicated-developer engagements are billed monthly.",
   },
 ];
 
@@ -80,28 +81,28 @@ export default function ServicesPage() {
   };
 
   return (
-    <main className="bg-black text-white pt-28">
+    <main>
       <div className="max-w-6xl mx-auto px-4 md:px-8 py-12 md:py-16">
-        <nav className="text-sm text-zinc-500 mb-8" aria-label="Breadcrumb">
-          <Link href="/" className="hover:text-white">Home</Link> <span className="mx-2">/</span>
-          <span className="text-white">Services & Pricing</span>
+        <nav className="text-sm text-quiet mb-8" aria-label="Breadcrumb">
+          <Link href="/" className="hover:text-brand">Home</Link> <span className="mx-2">/</span>
+          <span className="text-ink">Services & Pricing</span>
         </nav>
 
-        <h1 className="text-4xl md:text-6xl font-bold tracking-tight mb-6 text-balance">
+        <h1 className="text-4xl md:text-6xl font-semibold tracking-tight mb-6 text-balance">
           Services & pricing, in US dollars
         </h1>
-        <p className="text-lg md:text-xl text-zinc-400 max-w-3xl leading-relaxed">
+        <p className="text-lg md:text-xl text-body max-w-3xl leading-relaxed">
           Websites, mobile apps, custom software, design and growth services for startups and businesses
-          worldwide. Every range below is a typical project price — after a free consultation you get a
+          worldwide. Every range below is a typical project price. After a free consultation you get a
           fixed quote with clear milestones.
         </p>
         <div className="mt-8 flex flex-col sm:flex-row gap-3">
-          <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 min-h-12 px-7 rounded-full bg-white text-black font-semibold hover:bg-zinc-200 transition-colors">
-            Book a free consultation <ArrowRight className="w-4 h-4" />
-          </a>
-          <Link href="/contact" className="inline-flex items-center justify-center min-h-12 px-7 rounded-full border border-zinc-700 hover:border-zinc-400 transition-colors">
-            Request a quote
+          <Link href="/contact" className="btn btn-primary">
+            Get a free quote
           </Link>
+          <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer" className="btn btn-secondary">
+            Book a free call
+          </a>
         </div>
 
         {/* At a glance */}
@@ -111,16 +112,16 @@ export default function ServicesPage() {
             { label: "Mobile apps from", value: APP_STARTING_PRICE },
             { label: "Developers", value: HOURLY_RATE_RANGE.replace(" per hour", "/hr") },
           ].map((s) => (
-            <div key={s.label} className="rounded-3xl border border-zinc-800 p-6">
-              <p className="text-sm text-zinc-500">{s.label}</p>
-              <p className="text-3xl font-bold tracking-tight mt-1">{s.value}</p>
+            <div key={s.label} className="rounded-2xl border border-line p-6">
+              <p className="text-sm text-quiet">{s.label}</p>
+              <p className="text-3xl font-semibold tracking-tight mt-1">{s.value}</p>
             </div>
           ))}
         </div>
 
         {groups.map((g) => (
           <section key={g.heading} className="mt-20">
-            <h2 className="text-xs font-semibold uppercase tracking-widest text-zinc-500 mb-8">{g.heading}</h2>
+            <h2 className="text-sm font-semibold text-quiet mb-8">{g.heading}</h2>
             <div className="space-y-16">
               {g.ids.map((id) => {
                 const p = pricing.find((x) => x.id === id);
@@ -131,24 +132,25 @@ export default function ServicesPage() {
         ))}
 
         <section className="mt-24">
-          <h2 className="text-2xl md:text-4xl font-bold tracking-tight mb-8">What affects the price?</h2>
+          <h2 className="text-2xl md:text-4xl font-semibold tracking-tight mb-8">What affects the price?</h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             {factors.map((f) => (
-              <div key={f.title} className="rounded-3xl border border-zinc-800 p-6">
+              <div key={f.title} className="rounded-2xl border border-line p-6">
                 <h3 className="font-semibold mb-2">{f.title}</h3>
-                <p className="text-zinc-400 leading-relaxed">{f.desc}</p>
+                <p className="text-body leading-relaxed">{f.desc}</p>
               </div>
             ))}
           </div>
-          <p className="mt-8 text-zinc-400">
+          <p className="mt-8 text-body">
             Want a deeper breakdown? Read our guides to{" "}
-            <Link href="/blog/app-development-cost" className="underline hover:text-white">app development cost</Link> and{" "}
-            <Link href="/blog/web-development-cost" className="underline hover:text-white">web development cost</Link>, or browse the <Link href="/blog" className="underline hover:text-white">blog</Link>.
+            <Link href="/blog/app-development-cost" className="underline hover:text-brand">app development cost</Link> and{" "}
+            <Link href="/blog/web-development-cost" className="underline hover:text-brand">web development cost</Link>, or browse the <Link href="/blog" className="underline hover:text-brand">blog</Link>.
           </p>
         </section>
       </div>
 
-      <Faq items={faqs} heading="Pricing — FAQs" eyebrow="Questions" />
+      <Faq items={faqs} heading="Questions about pricing" />
+      <CtaBand />
 
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
     </main>

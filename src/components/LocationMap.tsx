@@ -17,7 +17,7 @@ export default function LocationMap({
   height?: number;
 }) {
   return (
-    <div className={`overflow-hidden rounded-2xl border border-zinc-800 ${className}`}>
+    <div className={`overflow-hidden rounded-2xl border border-line ${className}`}>
       <iframe
         title="Genikode office location in Karachi, Pakistan"
         src={MAPS_EMBED_SRC}

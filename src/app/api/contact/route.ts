@@ -1,100 +1,55 @@
-import { NextResponse } from 'next/server';
-import nodemailer from 'nodemailer';
+import { NextResponse } from "next/server";
+import { isEmail, isMailConfigured, readField, sendLead } from "@/lib/leadMail";
+
+const fail = (message: string, status: number) =>
+  NextResponse.json({ success: false, message }, { status });
 
 export async function POST(req: Request) {
-    try {
-        const data = await req.json();
+  let data: unknown;
+  try {
+    data = await req.json();
+  } catch {
+    return fail("The form could not be read.", 400);
+  }
 
-        // Gmail credentials are required to send. Missing them is the #1 cause of
-        // "Failed to send message" — surface a clear reason instead of a generic 500.
-        if (!process.env.GMAIL_APP_PASSWORD) {
-            console.error(
-                'GMAIL_APP_PASSWORD is not set. Add it to .env.local (see setup notes) and restart the server.'
-            );
-            return NextResponse.json(
-                {
-                    success: false,
-                    message:
-                        'Email is not configured on the server (missing GMAIL_APP_PASSWORD).',
-                },
-                { status: 500 }
-            );
-        }
+  // Hidden field people never see. If it's filled, a bot did it: accept quietly
+  // and send nothing.
+  if (readField(data, "hp_confirm")) {
+    return NextResponse.json({ success: true });
+  }
 
-        // Formatter logic depending on which form was submitted
-        const isOldContact = "budget" in data;
+  const name = readField(data, "name", 120);
+  const email = readField(data, "email", 200);
+  const message = readField(data, "message", 5000);
+  if (!name || !isEmail(email) || !message) {
+    return fail("Please add your name, a valid email and a short message.", 400);
+  }
 
-        let htmlContent = `
-      <div style="font-family: sans-serif; color: #333; max-width: 600px; margin: 0 auto; ">
-        <h2 style="background: #000; color: #fff; padding: 20px; text-transform: uppercase;">New Project Inquiry</h2>
-        <div style="padding: 20px; border: 1px solid #eaeaea;">
-    `;
+  if (!isMailConfigured()) {
+    console.error("GMAIL_APP_PASSWORD is not set, so the contact form cannot send email.");
+    return fail("Email is not set up on the server.", 500);
+  }
 
-        if (isOldContact) {
-            htmlContent += `
-        <p><strong>Name:</strong> ${data.name}</p>
-        <p><strong>Company:</strong> ${data.company || 'N/A'}</p>
-        <p><strong>Email:</strong> ${data.email}</p>
-        <p><strong>Budget:</strong> ${data.budget}</p>
-        <p><strong>Message:</strong><br/> ${data.message}</p>
-      `;
-        } else {
-            htmlContent += `
-        <p><strong>Name:</strong> ${data.firstName} ${data.lastName}</p>
-        <p><strong>Company:</strong> ${data.companyName}</p>
-        <p><strong>Company Email:</strong> ${data.companyEmail}</p>
-        <p><strong>Newsletter Opt-In:</strong> ${data.newsletter ? 'Yes' : 'No'}</p>
-        <p><strong>Project Details (Scope, Timeline, Budget):</strong><br/> ${data.projectDetails}</p>
-      `;
-        }
-
-        htmlContent += `</div></div>`;
-
-        const subjectName = isOldContact ? data.name : `${data.firstName} ${data.lastName}`;
-
-        // Google shows the App Password as "xxxx xxxx xxxx xxxx"; the spaces are for
-        // display only. Pasting them into the env var is the #1 cause of a valid key
-        // failing auth (535), so strip all whitespace defensively.
-        const gmailPass = (process.env.GMAIL_APP_PASSWORD || '').replace(/\s+/g, '');
-        const gmailUser = process.env.GMAIL_USER || 'ghayas110@gmail.com';
-
-        const transporter = nodemailer.createTransport({
-            host: 'smtp.gmail.com',
-            port: 465,
-            secure: true,
-            auth: {
-                user: gmailUser,
-                pass: gmailPass // 16-char Google App Password (whitespace stripped)
-            }
-        });
-
-        const mailOptions = {
-            from: '"Genikode Contact Form" <ghayas110@gmail.com>', // Sender address
-            to: 'ghayas110@gmail.com', // Receiver address
-            subject: `New Lead from Genikode: ${subjectName}`,
-            html: htmlContent,
-        };
-
-        const info = await transporter.sendMail(mailOptions);
-        console.log("Message sent: %s", info.messageId);
-
-        return NextResponse.json({ success: true, message: 'Message sent successfully!' });
-    } catch (error) {
-        console.error('Failed to send email:', error);
-        // Surface the real SMTP reason (e.g. 535 "Username and Password not accepted")
-        // so misconfiguration is diagnosable instead of a blank "Failed to send".
-        const err = error as { code?: string; responseCode?: number; response?: string; message?: string };
-        const reason =
-            err.response || err.message || 'Unknown mail error';
-        return NextResponse.json(
-            {
-                success: false,
-                message: 'Failed to send message.',
-                code: err.code || null,
-                responseCode: err.responseCode || null,
-                reason: String(reason).slice(0, 300),
-            },
-            { status: 500 }
-        );
-    }
+  try {
+    await sendLead({
+      heading: "New project inquiry",
+      subject: `New lead from Genikode: ${name}`,
+      fromName: "Genikode Contact Form",
+      replyTo: email,
+      rows: [
+        ["Name", name],
+        ["Email", email],
+        ["Company", readField(data, "company", 200)],
+        ["Needs", readField(data, "service", 100)],
+        ["Budget", readField(data, "budget", 100)],
+        ["Message", message],
+      ],
+    });
+    return NextResponse.json({ success: true });
+  } catch (error) {
+    // The SMTP reason (e.g. 535 "Username and Password not accepted") stays in
+    // the server log rather than being sent to visitors.
+    console.error("Failed to send contact email:", error);
+    return fail("The message could not be sent.", 500);
+  }
 }

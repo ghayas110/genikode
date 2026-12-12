@@ -1,173 +1,182 @@
 @import "tailwindcss";
 
+/* ─────────────────────────────────────────────────────────────
+   Genikode light theme.
+   One theme (light), one accent (brand green), one type family.
+   Shape rule: buttons are pills, cards are 16px (rounded-2xl),
+   form fields are 10px. Layers: nav 40, mobile menu 50, chat 60.
+   ───────────────────────────────────────────────────────────── */
 @theme {
-  --font-sans: var(--font-sans);
-  --font-mono: var(--font-mono);
-  --font-serif: var(--font-serif);
+  --font-sans: var(--font-schibsted), ui-sans-serif, system-ui, sans-serif;
 
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-
-  --color-primary: var(--primary);
-  --color-primary-foreground: var(--primary-foreground);
-
-  --color-secondary: var(--secondary);
-  --color-secondary-foreground: var(--secondary-foreground);
-
-  --color-muted: var(--muted);
-  --color-muted-foreground: var(--muted-foreground);
-
-  --color-accent: var(--accent);
-  --color-accent-foreground: var(--accent-foreground);
-
-  --color-destructive: var(--destructive);
-  --color-destructive-foreground: var(--destructive-foreground);
-
-  --color-border: var(--border);
-  --color-input: var(--input);
-  --color-ring: var(--ring);
-
-  --radius: 0.5rem;
+  --color-paper: #fafbfa; /* page */
+  --color-surface: #fefefe; /* cards, form fields */
+  --color-mist: #eff3f1; /* tinted bands */
+  --color-line: #dce2de; /* hairlines, card borders */
+  --color-edge: #87928c; /* field and button borders (3:1 on paper) */
+  --color-ink: #111614; /* headings */
+  --color-body: #46504a; /* body copy */
+  --color-quiet: #5c6761; /* captions, meta */
+  --color-brand: #0a7352;
+  --color-brand-strong: #075c41;
+  --color-brand-soft: #e2f1ea;
+  --color-onbrand: #f7fcfa;
+  --color-danger: #b3261e;
+  --color-danger-soft: #fcecea;
 }
 
 :root {
-  --background: #ffffff;
-  --foreground: #0f172a;
-  --primary: #0f172a;
-  --primary-foreground: #f8fafc;
-  --secondary: #f1f5f9;
-  --secondary-foreground: #0f172a;
-  --muted: #f1f5f9;
-  --muted-foreground: #64748b;
-  --accent: #f1f5f9;
-  --accent-foreground: #0f172a;
-  --destructive: #ef4444;
-  --destructive-foreground: #f8fafc;
-  --border: #e2e8f0;
-  --input: #e2e8f0;
-  --ring: #0f172a;
+  color-scheme: light;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #020617;
-    --foreground: #f8fafc;
-    --primary: #f8fafc;
-    --primary-foreground: #020617;
-    --secondary: #1e293b;
-    --secondary-foreground: #f8fafc;
-    --muted: #1e293b;
-    --muted-foreground: #94a3b8;
-    --accent: #1e293b;
-    --accent-foreground: #f8fafc;
-    --destructive: #7f1d1d;
-    --destructive-foreground: #f8fafc;
-    --border: #1e293b;
-    --input: #1e293b;
-    --ring: #cbd5e1;
-  }
+html {
+  scroll-behavior: smooth;
+  /* Keep anchor targets clear of the sticky header. */
+  scroll-padding-top: 6rem;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
 }
 
 body {
   font-family: var(--font-sans);
-  background: var(--background);
-  color: var(--foreground);
+  background: var(--color-paper);
+  color: var(--color-ink);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* WebGL Canvas Container */
-.webgl-container {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  z-index: -1;
+::selection {
+  background: var(--color-brand);
+  color: var(--color-onbrand);
 }
 
-/* Lenis */
-html.lenis,
-html.lenis body {
-  height: auto;
+/* A11y: visible keyboard focus ring. Follows each element's own radius. */
+:focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 3px;
 }
 
-.lenis.lenis-smooth {
-  scroll-behavior: auto !important;
-}
+@layer components {
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 3rem;
+    padding: 0.75rem 1.5rem;
+    border-radius: 9999px;
+    border: 1px solid transparent;
+    font-weight: 600;
+    line-height: 1.25;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color 180ms ease, border-color 180ms ease,
+      color 180ms ease, transform 120ms ease;
+  }
+  .btn:active {
+    transform: translateY(1px);
+  }
+  .btn-primary {
+    background: var(--color-brand);
+    color: var(--color-onbrand);
+  }
+  .btn-primary:hover {
+    background: var(--color-brand-strong);
+  }
+  .btn-secondary {
+    background: var(--color-surface);
+    border-color: var(--color-edge);
+    color: var(--color-ink);
+  }
+  .btn-secondary:hover {
+    border-color: var(--color-ink);
+    background: var(--color-mist);
+  }
 
-.lenis.lenis-smooth [data-lenis-prevent] {
-  overscroll-behavior: contain;
-}
+  .link {
+    color: var(--color-brand);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    text-decoration-thickness: 1px;
+  }
+  .link:hover {
+    color: var(--color-brand-strong);
+    text-decoration-thickness: 2px;
+  }
 
-.lenis.lenis-stopped {
-  overflow: hidden;
-}
-
-.lenis.lenis-scrolling iframe {
-  pointer-events: none;
-}
-
-/* Hero cards start clustered — matching the GSAP scroll-zoom start state — so
-   there's no flash of the fully-spread layout before JS runs (the "populate
-   then snap back to zero" glitch). GSAP then takes over via inline transform.
-   Reduced-motion users skip the zoom and see the spread layout directly. */
-.cards-layer {
-  transform: scale(0.42);
-  transform-origin: 50% 50%;
-}
-@media (prefers-reduced-motion: reduce) {
-  .cards-layer {
-    transform: none;
+  .field {
+    width: 100%;
+    min-height: 3rem;
+    padding: 0.75rem 0.875rem;
+    border-radius: 10px;
+    border: 1px solid var(--color-edge);
+    background: var(--color-surface);
+    color: var(--color-ink);
+    font-size: 1rem; /* 16px stops iOS zooming into the field */
+    line-height: 1.5;
+    transition: border-color 150ms ease, box-shadow 150ms ease;
+  }
+  .field::placeholder {
+    color: var(--color-quiet);
+    opacity: 1;
+  }
+  .field:hover {
+    border-color: var(--color-body);
+  }
+  .field:focus {
+    outline: none;
+    border-color: var(--color-brand);
+    box-shadow: 0 0 0 3px rgb(10 115 82 / 0.2);
+  }
+  .field[aria-invalid="true"] {
+    border-color: var(--color-danger);
+  }
+  .field[aria-invalid="true"]:focus {
+    box-shadow: 0 0 0 3px rgb(179 38 30 / 0.18);
   }
 }
 
-/* ─────────────────────────────────────────────────────────────
-   UI/UX polish (guided by ui-ux-pro-max: accessibility priority
-   #1 + Liquid Glass style direction)
-   ───────────────────────────────────────────────────────────── */
-
-/* A11y: visible keyboard focus ring (skill checklist: "Focus states
-   visible for keyboard nav"). Only shows for keyboard users, not clicks. */
-:focus-visible {
-  outline: 2px solid var(--ring);
-  outline-offset: 3px;
-  border-radius: 3px;
+/* Motion: one entrance on load for the hero, and a short settle as sections
+   scroll in. Both are CSS only, so content is never hidden if they don't run. */
+@media (prefers-reduced-motion: no-preference) {
+  .rise {
+    animation: rise 700ms cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation-delay: var(--delay, 0ms);
+  }
+  @supports (animation-timeline: view()) {
+    .settle {
+      animation: settle linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 45%;
+    }
+  }
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+@keyframes settle {
+  from {
+    transform: translateY(28px);
+  }
 }
 
-/* A11y: respect reduced-motion (skill checklist: "prefers-reduced-motion
-   respected"). Neutralizes CSS animation/transition + native smooth scroll. */
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
   *,
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
-  }
-}
-
-/* Liquid Glass surface — translucent, blurred, subtly bordered.
-   Use on cards/panels over dark backgrounds for a premium, fluid feel. */
-.glass {
-  background: rgba(255, 255, 255, 0.045);
-  backdrop-filter: blur(14px) saturate(140%);
-  -webkit-backdrop-filter: blur(14px) saturate(140%);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  transition: border-color 250ms ease, background-color 250ms ease,
-    transform 250ms ease;
-}
-
-.glass:hover {
-  background: rgba(255, 255, 255, 0.07);
-  border-color: rgba(255, 255, 255, 0.18);
-}
-
-/* Graceful fallback where backdrop-filter is unsupported */
-@supports not (backdrop-filter: blur(1px)) {
-  .glass {
-    background: rgba(24, 24, 27, 0.85);
   }
 }
