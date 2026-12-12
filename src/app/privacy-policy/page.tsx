@@ -16,7 +16,7 @@ export default function PrivacyPolicyPage() {
             Privacy Policy
           </h1>
           <p className="text-body text-lg md:text-xl">
-            Effective Date: March 24, 2026
+            Effective Date: December 12, 2026
           </p>
         </div>
 
@@ -60,6 +60,11 @@ export default function PrivacyPolicyPage() {
             <h2 className="text-2xl font-bold text-ink mb-4">4. Data Sharing and Third Parties</h2>
             <p className="text-body leading-relaxed">
               We do not sell, rent, or trade your project or personal data. We may share necessary information with trusted third-party service providers (such as cloud hosting providers like AWS, Vercel, or database services like Supabase) strictly for the purpose of hosting and running your web and mobile applications. All third parties are vetted to ensure they meet stringent security and privacy standards.
+            </p>
+            <p className="text-body leading-relaxed mt-4">
+              Some pages show content from Google Maps, such as our office map and Google reviews. When you view them, your browser may contact Google and share technical data such as your IP address. Your use of this content is covered by the{" "}
+              <a href="https://maps.google.com/help/terms_maps/" target="_blank" rel="noopener noreferrer" className="link">Google Maps Terms of Service</a> and the{" "}
+              <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" className="link">Google Privacy Policy</a>.
             </p>
           </section>
 

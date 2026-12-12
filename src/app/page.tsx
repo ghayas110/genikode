@@ -1,6 +1,7 @@
 import ContactPanel from "@/components/ContactPanel";
 import Faq from "@/components/Faq";
 import Founders from "@/components/Founders";
+import GoogleReviews from "@/components/GoogleReviews";
 import Hero from "@/components/Hero";
 import HowItWorks from "@/components/HowItWorks";
 import JsonLd from "@/components/JsonLd";
@@ -23,6 +24,7 @@ export default function Home() {
       <Hero />
       <StartingPrices />
       <SelectedWork />
+      <GoogleReviews />
       <ServicesOverview />
       <Founders />
       <HowItWorks />
