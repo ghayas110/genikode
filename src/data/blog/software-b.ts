@@ -124,10 +124,11 @@ export const softwarePostsB: PostInput[] = [
   {
     slug: "crm-development-cost",
     category: "software",
-    metaTitle: "How Much Does a Custom CRM Cost to Build? (2026)",
-    metaDescription: `Custom CRM development cost in 2026: lead tracking, pipelines, automation and integrations — when to build vs buy, and prices from ${P.swSingle}.`,
+    updated: "2026-12-12",
+    metaTitle: "How Much Does a Custom CRM Cost to Build? (2027)",
+    metaDescription: `Custom CRM development cost in 2027: lead tracking, pipelines, automation and integrations — when to build vs buy, and prices from ${P.swSingle}.`,
     h1: "How much does it cost to build a custom CRM?",
-    keywords: ["custom crm development cost", "build a crm", "crm software price", "custom crm vs hubspot"],
+    keywords: ["how much does it cost to build a crm system", "custom crm development cost", "build a crm", "crm software price", "custom crm vs hubspot"],
     intro:
       "A CRM tracks your leads, customers and deals so nothing falls through the cracks. Popular CRMs work well for standard sales teams. Businesses with unusual sales processes, field teams or tight links to operations often get more value from a CRM built around them.",
     shortAnswer: `A custom CRM with contacts, a sales pipeline, tasks and basic reporting typically costs ${P.swSingle}. A CRM connected to quoting, operations, invoicing or a customer portal moves toward ${P.swErp}. Popular SaaS CRMs are cheaper to start but charge per user every month.`,
@@ -154,6 +155,13 @@ export const softwarePostsB: PostInput[] = [
             ["Links to operations", "Via integrations", "Built in"],
           ],
         },
+      },
+      {
+        heading: "When does a custom CRM cost less than licences?",
+        paragraphs: [
+          "Multiply users by the monthly fee by 36 to get the three-year licence cost. Ten users at $90 per month is $32,400 over three years. Three users at $25 per month is $2,700. The first team has a reason to consider a custom build. The second does not.",
+          "Setup costs come on top of licences. See [CRM implementation cost](/blog/crm-implementation-cost), or compare with [building a CRM in-house](/blog/build-crm-in-house-cost).",
+        ],
       },
       {
         heading: "When custom makes sense",
@@ -189,7 +197,7 @@ export const softwarePostsB: PostInput[] = [
   {
     slug: "restaurant-management-system",
     category: "software",
-    metaTitle: "Restaurant Management System: Features & Cost (2026)",
+    metaTitle: "Restaurant Management System: Features & Cost (2027)",
     metaDescription: `What a restaurant management system includes — POS, kitchen display, tables, inventory, staff and reports — and what a custom system costs (from ${P.swSingle}).`,
     h1: "What does a restaurant management system include, and what does it cost?",
     keywords: ["restaurant management system", "restaurant software cost", "kitchen display system", "restaurant pos and inventory"],
@@ -253,8 +261,8 @@ export const softwarePostsB: PostInput[] = [
   {
     slug: "custom-software-development-cost",
     category: "software",
-    metaTitle: "How Much Does Custom Software Development Cost? (2026)",
-    metaDescription: `Custom software development cost in 2026: prices by project type, hourly rates, what drives cost, and how to budget — from ${P.swSingle} for a single business system.`,
+    metaTitle: "How Much Does Custom Software Development Cost? (2027)",
+    metaDescription: `Custom software development cost in 2027: prices by project type, hourly rates, what drives cost, and how to budget — from ${P.swSingle} for a single business system.`,
     h1: "How much does custom software development cost?",
     keywords: ["custom software development cost", "cost of custom software", "business software development price", "bespoke software cost"],
     intro:
@@ -323,8 +331,8 @@ export const softwarePostsB: PostInput[] = [
   {
     slug: "business-automation-with-ai",
     category: "software",
-    metaTitle: "How Small Businesses Can Use AI to Automate Work (2026)",
-    metaDescription: "Practical ways small businesses can use AI and automation in 2026 — reports, reminders, document reading, support and data entry — and what has to be in place first.",
+    metaTitle: "How Small Businesses Can Use AI to Automate Work (2027)",
+    metaDescription: "Practical ways small businesses can use AI and automation in 2027 — reports, reminders, document reading, support and data entry — and what has to be in place first.",
     h1: "How can a small business use AI to automate work?",
     keywords: ["ai automation for small business", "business process automation ai", "ai for business operations", "automate data entry with ai"],
     intro:

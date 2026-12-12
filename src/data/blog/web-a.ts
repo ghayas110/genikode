@@ -6,9 +6,9 @@ export const webPostsA: PostInput[] = [
   {
     slug: "ecommerce-website-cost",
     category: "web",
-    metaTitle: "How Much Does an E-commerce Website Cost in 2026?",
-    metaDescription: `E-commerce website cost in 2026: Shopify vs custom stores, what drives the price, and real USD ranges from ${P.webBusiness} for a small store to ${P.webApp} for custom builds.`,
-    h1: "How much does an e-commerce website cost in 2026?",
+    metaTitle: "How Much Does an E-commerce Website Cost in 2027?",
+    metaDescription: `E-commerce website cost in 2027: Shopify vs custom stores, what drives the price, and real USD ranges from ${P.webBusiness} for a small store to ${P.webApp} for custom builds.`,
+    h1: "How much does an e-commerce website cost in 2027?",
     keywords: ["ecommerce website cost", "online store development cost", "custom ecommerce website price", "shopify vs custom store"],
     intro:
       "An online store is not just a website with prices on it. It has to show products well, take payments safely, send order emails, handle shipping and returns, and keep stock in sync. Each of those pieces adds work — which is why e-commerce quotes range so widely. Here is how to work out what your store should cost.",
@@ -72,8 +72,8 @@ export const webPostsA: PostInput[] = [
   {
     slug: "website-redesign-cost",
     category: "web",
-    metaTitle: "How Much Does a Website Redesign Cost in 2026?",
-    metaDescription: `What a website redesign costs in 2026, when to redesign versus refresh, and how to keep your Google rankings. Redesigns typically cost ${P.webStarter} to ${P.webBusiness}.`,
+    metaTitle: "How Much Does a Website Redesign Cost in 2027?",
+    metaDescription: `What a website redesign costs in 2027, when to redesign versus refresh, and how to keep your Google rankings. Redesigns typically cost ${P.webStarter} to ${P.webBusiness}.`,
     h1: "How much does a website redesign cost?",
     keywords: ["website redesign cost", "website redesign price", "how much to redesign a website", "redesign without losing seo"],
     intro:
@@ -140,8 +140,8 @@ export const webPostsA: PostInput[] = [
   {
     slug: "website-maintenance-cost",
     category: "web",
-    metaTitle: "Website Maintenance Cost per Month in 2026",
-    metaDescription: "How much website maintenance costs per month in 2026, what a maintenance plan should include, and when pay-as-you-go makes more sense than a retainer.",
+    metaTitle: "Website Maintenance Cost per Month in 2027",
+    metaDescription: "How much website maintenance costs per month in 2027, what a maintenance plan should include, and when pay-as-you-go makes more sense than a retainer.",
     h1: "How much does website maintenance cost per month?",
     keywords: ["website maintenance cost", "website maintenance cost per month", "website maintenance plan", "website support cost"],
     intro:
@@ -203,8 +203,8 @@ export const webPostsA: PostInput[] = [
   {
     slug: "how-long-to-build-a-website",
     category: "web",
-    metaTitle: "How Long Does It Take to Build a Website? (2026)",
-    metaDescription: `How long it takes to build a website in 2026: ${P.webStarterTime} for a starter site, ${P.webBusinessTime} for a business site, ${P.webAppTime} for a web app — and what causes delays.`,
+    metaTitle: "How Long Does It Take to Build a Website? (2027)",
+    metaDescription: `How long it takes to build a website in 2027: ${P.webStarterTime} for a starter site, ${P.webBusinessTime} for a business site, ${P.webAppTime} for a web app — and what causes delays.`,
     h1: "How long does it take to build a website?",
     keywords: ["how long to build a website", "website development timeline", "how long does web development take"],
     intro:
@@ -275,7 +275,7 @@ export const webPostsA: PostInput[] = [
     slug: "custom-website-vs-template",
     category: "web",
     metaTitle: "Custom Website vs Template: Which Is Right for You?",
-    metaDescription: "Custom website vs template in 2026: costs, speed, SEO, flexibility and when each option makes sense for a small business or startup.",
+    metaDescription: "Custom website vs template in 2027: costs, speed, SEO, flexibility and when each option makes sense for a small business or startup.",
     h1: "Custom website vs template: which should you choose?",
     keywords: ["custom website vs template", "template website vs custom website", "is a custom website worth it"],
     intro:
@@ -337,8 +337,8 @@ export const webPostsA: PostInput[] = [
   {
     slug: "wordpress-vs-nextjs",
     category: "web",
-    metaTitle: "WordPress vs Next.js for a Business Website (2026)",
-    metaDescription: "WordPress vs Next.js compared for business websites: speed, security, SEO, editing, maintenance and cost — and which one to choose in 2026.",
+    metaTitle: "WordPress vs Next.js for a Business Website (2027)",
+    metaDescription: "WordPress vs Next.js compared for business websites: speed, security, SEO, editing, maintenance and cost — and which one to choose in 2027.",
     h1: "WordPress vs Next.js: which is better for a business website?",
     keywords: ["wordpress vs nextjs", "next.js vs wordpress for business", "nextjs website", "is wordpress outdated"],
     intro:
@@ -400,7 +400,7 @@ export const webPostsA: PostInput[] = [
   {
     slug: "website-vs-web-app",
     category: "web",
-    metaTitle: "Website vs Web App: What's the Difference? (2026)",
+    metaTitle: "Website vs Web App: What's the Difference? (2027)",
     metaDescription: `The difference between a website and a web application, with examples, and why it matters for cost: websites from ${P.webFrom}, web apps ${P.webApp}.`,
     h1: "What is the difference between a website and a web app?",
     keywords: ["website vs web app", "web application vs website", "what is a web app", "web app development cost"],
@@ -460,10 +460,11 @@ export const webPostsA: PostInput[] = [
   {
     slug: "saas-development-cost",
     category: "web",
-    metaTitle: "How Much Does It Cost to Build a SaaS Product in 2026?",
-    metaDescription: `SaaS development cost in 2026: MVP vs full product, features that drive price, ongoing costs, and real ranges from ${P.webApp} for a custom SaaS web app.`,
+    updated: "2026-12-12",
+    metaTitle: "How Much Does It Cost to Build a SaaS Product in 2027?",
+    metaDescription: `SaaS development cost in 2027: MVP vs full product, features that drive price, ongoing costs, and real ranges from ${P.webApp} for a custom SaaS web app.`,
     h1: "How much does it cost to build a SaaS product?",
-    keywords: ["saas development cost", "cost to build saas", "saas mvp cost", "build a saas product"],
+    keywords: ["how much does it cost to build a saas product", "saas development cost", "cost to build saas", "saas mvp cost", "build a saas product"],
     intro:
       "A SaaS product is a web application people pay for monthly. Building one means accounts, subscriptions, a reliable backend and an admin side — plus the core feature that makes people pay. The good news: you don't need to build everything before your first customer.",
     shortAnswer: `A focused SaaS MVP with sign-up, billing and one core workflow typically costs at the lower end of ${P.webApp} with an offshore studio like Genikode. A more complete product with teams, roles, integrations and reporting sits higher in that range or above. Plan for hosting, email and payment fees from day one.`,
@@ -502,6 +503,23 @@ export const webPostsA: PostInput[] = [
         ],
       },
       {
+        heading: "How many customers do you need to break even?",
+        paragraphs: [
+          "Divide the build cost by what one customer pays you in a year. If version one costs $6,000 and customers pay $25 per month, each brings in $300 a year, so 20 customers cover the build in the first year, before hosting, payment fees and marketing.",
+          "If that number looks impossible, change the price or cut the first version before you start building. It is the cheapest decision you will make.",
+        ],
+      },
+      {
+        heading: "What to build first, and what to fake",
+        bullets: [
+          "Build the one feature people will pay for, plus sign-up and billing.",
+          "Do onboarding by hand, on a call, for your first customers.",
+          "Send reports by email before you build a reporting screen.",
+          "Skip team accounts until a customer asks to pay for them.",
+        ],
+        after: ["Not sure people want it? [Validate the idea](/blog/validate-app-idea) first."],
+      },
+      {
         heading: "Ongoing costs",
         bullets: [
           "Hosting and database — small at launch, growing with users.",
@@ -528,14 +546,34 @@ export const webPostsA: PostInput[] = [
   {
     slug: "landing-page-cost",
     category: "web",
-    metaTitle: "How Much Does a Landing Page Cost in 2026?",
-    metaDescription: `Landing page cost in 2026: template vs custom, what affects price, and what makes a landing page convert. Custom landing pages start from ${P.webFrom}.`,
+    updated: "2026-12-12",
+    metaTitle: "How Much Does a Landing Page Cost in 2027?",
+    metaDescription: `Landing page cost in 2027: template vs custom, what affects price, and what makes a landing page convert. Custom landing pages start from ${P.webFrom}.`,
     h1: "How much does a landing page cost?",
-    keywords: ["landing page cost", "landing page design price", "custom landing page", "high converting landing page"],
+    keywords: ["how much does a landing page cost", "how much is a landing page", "how much does it cost to build a landing page", "landing page cost", "landing page design price", "custom landing page", "high converting landing page"],
     intro:
       "A landing page has one job: get a visitor to take one action — book, sign up, buy or call. Because it's a single page, it's one of the cheapest things to build. Because it carries your marketing spend, it's also one of the most important to get right.",
     shortAnswer: `A template landing page can cost under $200 plus your time. A custom-designed, fast landing page built by a studio typically starts from ${P.webFrom}, rising with copywriting, animations, A/B variants and integrations with your CRM or booking tool.`,
     sections: [
+      {
+        heading: "Landing page cost by option",
+        table: {
+          head: ["How you build it", "Typical cost", "Best for"],
+          rows: [
+            ["Template, done yourself", "Under $200, plus your time", "Testing an idea quickly"],
+            ["Custom page by a studio (Genikode)", `From ${P.webFrom}`, "Paid ads and serious launches"],
+            ["Small website with several pages (Genikode)", P.webStarter, "More than one service or audience"],
+          ],
+        },
+        after: ["Advertising, paid photos and a domain name are separate in every option."],
+      },
+      {
+        heading: "How to know what a landing page is worth to you",
+        paragraphs: [
+          "Work backwards from one customer. Say you spend $500 on ads, 500 people visit, and 10 of them contact you. Each lead costs $50. If a clearer, faster page turns 20 of the same visitors into leads, each one costs $25, and the page pays for itself within a few campaigns.",
+          "These numbers are an example. Put in your own ad spend and the value of one customer before you decide what to pay.",
+        ],
+      },
       {
         heading: "What drives landing page cost",
         bullets: [
@@ -579,6 +617,7 @@ export const webPostsA: PostInput[] = [
       },
     ],
     faqs: [
+      { question: "How much should I pay for a landing page?", answer: `Use a template under $200 while you are testing an idea. Once you pay for traffic, a custom page from ${P.webFrom} is usually worth it, because every visitor costs you money.` },
       { question: "How long does a landing page take?", answer: "Usually one to two weeks, including design, copy and revisions, if the offer is clear." },
       { question: "Can a landing page rank on Google?", answer: "It can, but landing pages are usually built for paid or social traffic. For organic search, a fuller page with more content often performs better." },
       { question: "Should my landing page be on my main domain?", answer: "Usually yes — it builds trust and keeps analytics simple." },

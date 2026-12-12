@@ -25,6 +25,7 @@ Main stack: Next.js, React, React Native, Node.js, PostgreSQL.
 ${services}
 
 Full pricing: ${BASE_URL}/services
+Cost questions answered: ${BASE_URL}/software-cost
 
 ## Industries
 

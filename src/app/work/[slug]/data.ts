@@ -218,6 +218,7 @@ export const projectsData: Record<string, any> = {
         title: "Papersdock",
         category: "LMS Platform",
         image: "/images/papersdock.jpg",
+        liveUrl: "https://papersdock.com",
         technology: ["React", "Firebase", "TailwindCSS"],
         year: "2023",
         productAbout: "Papersdock is an innovative Learning Management System tailored for creative professionals and universities, emphasizing portfolio-based learning and peer reviews.",

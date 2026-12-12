@@ -12,6 +12,8 @@ import { appPostsB } from "./apps-b";
 import { softwarePostsA } from "./software-a";
 import { softwarePostsB } from "./software-b";
 import { hiringPosts } from "./hiring";
+import { planningPosts } from "./planning";
+import { costPosts } from "./costs";
 
 export { CATEGORIES };
 export type { CategoryId };
@@ -60,7 +62,7 @@ function countWords(p: Pick<Guide, "intro" | "shortAnswer" | "faqs"> & { section
 function withRelated(category: CategoryId, slug: string, related?: { title: string; href: string }[]) {
   const links = [...(related ?? DEFAULT_RELATED[category])];
   if (category === "web" && slug !== PILLAR_SLUG && !links.some((l) => l.href === `/blog/${PILLAR_SLUG}`)) {
-    links.unshift({ title: "How much does web development cost in 2026?", href: `/blog/${PILLAR_SLUG}` });
+    links.unshift({ title: "How much does web development cost in 2027?", href: `/blog/${PILLAR_SLUG}` });
   }
   return links;
 }
@@ -89,6 +91,7 @@ function normalize(p: PostInput): BlogPost {
     faqs: p.faqs,
     related: withRelated(p.category, p.slug, p.related),
     keywords: p.keywords,
+    sources: p.sources,
     category: categoryName(p.category),
     categoryId: p.category,
   };
@@ -124,6 +127,8 @@ export const posts: BlogPost[] = [
     ...softwarePostsA,
     ...softwarePostsB,
     ...hiringPosts,
+    ...planningPosts,
+    ...costPosts,
   ].map(normalize),
 ];
 

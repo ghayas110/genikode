@@ -12,13 +12,14 @@ export const softwarePostsA: PostInput[] = [
   {
     slug: "erp-development-cost",
     category: "software",
-    metaTitle: "How Much Does Custom ERP Software Cost in 2026?",
-    metaDescription: `Custom ERP development cost in 2026: single-module systems ${P.swSingle}, multi-module ERP ${P.swErp}, plus timelines, cost drivers and licence savings vs off-the-shelf ERP.`,
-    h1: "How much does custom ERP software cost?",
-    keywords: ["erp development cost", "custom erp cost", "erp software price", "cost of erp system for small business"],
+    updated: "2026-12-12",
+    metaTitle: "How Much Does ERP Software Cost in 2027?",
+    metaDescription: `ERP software cost in 2027: licensed ERP per user, a worked example for 15 users, and custom ERP prices (${P.swSingle} per module, ${P.swErp} multi-module).`,
+    h1: "How much does ERP software cost?",
+    keywords: ["how much does erp software cost", "how much is erp software", "erp development cost", "custom erp cost", "erp software price", "cost of erp system for small business"],
     intro:
       "ERP — enterprise resource planning — sounds like something only big corporations buy. In practice, it means one system that connects your sales, stock, purchasing, production and accounts instead of a dozen spreadsheets. For small and mid-sized businesses, a custom ERP can cost less than you'd think.",
-    shortAnswer: `A custom system covering one core workflow (for example inventory or orders) typically costs ${P.swSingle} and takes ${P.swSingleTime}. A multi-module ERP connecting sales, inventory, purchasing, production and reporting typically costs ${P.swErp} over ${P.swErpTime}. There are no per-user licence fees, only hosting and support.`,
+    shortAnswer: `Licensed ERP is charged per user: Microsoft Dynamics 365 Business Central, for example, lists $80 to $110 per user per month before setup. A custom system covering one core workflow (for example inventory or orders) typically costs ${P.swSingle} and takes ${P.swSingleTime}. A multi-module ERP connecting sales, inventory, purchasing, production and reporting typically costs ${P.swErp} over ${P.swErpTime}. Custom ERP has no per-user licence fees, only hosting and support.`,
     sections: [
       {
         heading: "ERP cost by scope",
@@ -29,6 +30,13 @@ export const softwarePostsA: PostInput[] = [
             ["Multi-module ERP", "Sales, inventory, purchasing, production, HR, reports", P.swErp, P.swErpTime],
           ],
         },
+      },
+      {
+        heading: "Example: ERP licences for 15 users",
+        paragraphs: [
+          "[Microsoft lists](https://www.microsoft.com/en-us/dynamics-365/products/business-central/pricing) Business Central Essentials at $80 and Premium at $110 per user per month, paid yearly. For 15 users that is $14,400 to $19,800 a year in licences. Setup, data migration and training by a partner are extra.",
+          `Over three years, the licences alone come to $43,200 to $59,400. A multi-module custom ERP costs ${P.swErp} once, plus hosting and support. For five users with standard needs, the licensed product is often the better deal. With many users or an unusual process, custom can cost less.`,
+        ],
       },
       {
         heading: "What drives ERP cost",
@@ -66,6 +74,9 @@ export const softwarePostsA: PostInput[] = [
       { question: "Can a custom ERP connect to my accounting software?", answer: "Usually yes, if the accounting software offers an API or import format." },
     ],
     related: [ERP, PRICING],
+    sources: [
+      { title: "Microsoft: Dynamics 365 Business Central pricing (checked December 2026)", href: "https://www.microsoft.com/en-us/dynamics-365/products/business-central/pricing" },
+    ],
   },
 
   // ─────────────────────────────────────────────── Custom vs off-the-shelf ERP
@@ -136,14 +147,36 @@ export const softwarePostsA: PostInput[] = [
   {
     slug: "pos-system-cost",
     category: "software",
-    metaTitle: "How Much Does a Custom POS System Cost in 2026?",
-    metaDescription: `Custom POS system cost in 2026 for retail, restaurants and multi-branch stores: features, offline mode, hardware and prices from ${P.swSingle}.`,
-    h1: "How much does a custom POS system cost?",
-    keywords: ["pos system cost", "custom pos software development", "restaurant pos cost", "retail pos system price"],
+    updated: "2026-12-12",
+    metaTitle: "How Much Does a POS System Cost in 2027?",
+    metaDescription: `POS system cost in 2027: monthly software plans, hardware and card fees, a worked example for 3 branches, and custom POS prices (${P.swSingle}).`,
+    h1: "How much does a POS system cost?",
+    keywords: ["how much does a pos system cost", "how much is a point of sale system", "pos system cost", "custom pos software development", "restaurant pos cost", "retail pos system price"],
     intro:
       "Off-the-shelf POS systems are fine until you have several branches, unusual pricing, your own inventory rules or a monthly bill that keeps growing. A custom point-of-sale system is built around how your shop or restaurant actually runs.",
-    shortAnswer: `A custom POS for a single store or restaurant typically costs ${P.swSingle} and takes ${P.swSingleTime}. A multi-branch POS connected to inventory, purchasing and accounting is closer to ERP scope at ${P.swErp}. Hardware — terminals, printers, scanners, cash drawers — is extra.`,
+    shortAnswer: `Subscription POS software costs from $0 to about $149 per month for each location, plus hardware and card processing fees. A custom POS for a single store or restaurant typically costs ${P.swSingle} and takes ${P.swSingleTime}. A multi-branch POS connected to inventory, purchasing and accounting is closer to ERP scope at ${P.swErp}. Hardware — terminals, printers, scanners, cash drawers — is extra.`,
     sections: [
+      {
+        heading: "The three costs of any POS system",
+        table: {
+          head: ["Cost", "Subscription POS", "Custom POS"],
+          rows: [
+            ["Software", "$0 to $149 per month per location (Square)", `${P.swSingle} once, then hosting`],
+            ["Hardware", "From $59 for a card reader to over $1,000 for a full register kit", "Often works with standard hardware"],
+            ["Card payments", "About 2.4% to 2.6% plus 15 cents per in-person sale (Square)", "Set by the payment provider you choose"],
+          ],
+        },
+        after: [
+          "Plan prices and fees come from [Square's US pricing page](https://squareup.com/us/en/point-of-sale/software/pricing), and hardware prices from [NerdWallet](https://www.nerdwallet.com/business/software/learn/square-fees), checked in December 2026. Other providers and countries differ. Card fees apply whichever system you choose, including a custom one.",
+        ],
+      },
+      {
+        heading: "Example: a shop with three branches",
+        paragraphs: [
+          "Three locations on a $49 monthly plan cost $1,764 a year in software. On a $149 plan they cost $5,364 a year. Add-ons such as kitchen screens, loyalty or payroll are often charged on top.",
+          "If the standard plan covers what you need, keep it. A custom POS starts to make sense when you pay for several branches and add-ons, and staff still work around the system by hand.",
+        ],
+      },
       {
         heading: "Core POS features",
         bullets: [
@@ -191,19 +224,24 @@ export const softwarePostsA: PostInput[] = [
       },
     ],
     faqs: [
+      { question: "How much is a POS system for a small business?", answer: "A single shop can start with free software and a card reader, and pay only card processing fees. Paid plans with more features are commonly $49 to $149 per month for each location, plus hardware." },
       { question: "Can a custom POS work with my existing hardware?", answer: "Often yes — most receipt printers, scanners and cash drawers use standard connections." },
       { question: "Does a custom POS handle card payments?", answer: "Yes, through a payment terminal provider that integrates with the software." },
       { question: "How long does a POS take to build?", answer: `Typically ${P.swSingleTime} for a single-location system.` },
     ],
     related: [POS, PRICING],
+    sources: [
+      { title: "Square: point of sale pricing", href: "https://squareup.com/us/en/point-of-sale/software/pricing" },
+      { title: "NerdWallet: Square fees and hardware", href: "https://www.nerdwallet.com/business/software/learn/square-fees" },
+    ],
   },
 
   // ─────────────────────────────────────────────── Clinic software
   {
     slug: "clinic-management-software-cost",
     category: "software",
-    metaTitle: "How Much Does Clinic Management Software Cost? (2026)",
-    metaDescription: `Custom clinic management software cost in 2026: appointments, patient records, billing and prescriptions — features, data security and prices from ${P.swSingle}.`,
+    metaTitle: "How Much Does Clinic Management Software Cost? (2027)",
+    metaDescription: `Custom clinic management software cost in 2027: appointments, patient records, billing and prescriptions — features, data security and prices from ${P.swSingle}.`,
     h1: "How much does clinic management software cost?",
     keywords: ["clinic management software cost", "clinic management system", "medical practice software development", "patient management system cost"],
     intro:
@@ -262,8 +300,8 @@ export const softwarePostsA: PostInput[] = [
   {
     slug: "inventory-management-software-cost",
     category: "software",
-    metaTitle: "How Much Does Inventory Management Software Cost? (2026)",
-    metaDescription: `Custom inventory management software cost in 2026: stock tracking, warehouses, barcodes, purchasing and integrations — features and prices from ${P.swSingle}.`,
+    metaTitle: "How Much Does Inventory Management Software Cost? (2027)",
+    metaDescription: `Custom inventory management software cost in 2027: stock tracking, warehouses, barcodes, purchasing and integrations — features and prices from ${P.swSingle}.`,
     h1: "How much does custom inventory management software cost?",
     keywords: ["inventory management software cost", "custom inventory system", "stock management software development", "warehouse management system cost"],
     intro:
@@ -325,7 +363,7 @@ export const softwarePostsA: PostInput[] = [
   {
     slug: "event-venue-booking-software",
     category: "software",
-    metaTitle: "Banquet Hall & Event Venue Booking Software Guide (2026)",
+    metaTitle: "Banquet Hall & Event Venue Booking Software Guide (2027)",
     metaDescription: `What event venue and banquet hall booking software should do, custom vs off-the-shelf, and what it costs — custom systems from ${P.swSingle}.`,
     h1: "What should banquet hall and event venue software do?",
     keywords: ["banquet hall booking software", "event venue management software", "wedding venue booking system", "banquet management system cost"],

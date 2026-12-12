@@ -6,8 +6,8 @@ export const appPostsB: PostInput[] = [
   {
     slug: "publish-app-app-store-google-play",
     category: "apps",
-    metaTitle: "How to Publish an App on the App Store & Google Play (2026)",
-    metaDescription: "Step-by-step guide to publishing an app on the Apple App Store and Google Play in 2026: accounts, fees, review times, testing rules and common rejection reasons.",
+    metaTitle: "How to Publish an App on the App Store & Google Play (2027)",
+    metaDescription: "Step-by-step guide to publishing an app on the Apple App Store and Google Play in 2027: accounts, fees, review times, testing rules and common rejection reasons.",
     h1: "How do you publish an app on the App Store and Google Play?",
     keywords: ["publish app on app store", "how to publish app on google play", "app store submission", "app store rejection reasons"],
     intro:
@@ -70,7 +70,7 @@ export const appPostsB: PostInput[] = [
   {
     slug: "validate-app-idea",
     category: "apps",
-    metaTitle: "How to Validate an App Idea Before You Build (2026)",
+    metaTitle: "How to Validate an App Idea Before You Build (2027)",
     metaDescription: "Seven practical ways to validate an app idea before spending on development — interviews, landing pages, prototypes and pre-sales — and what counts as real validation.",
     h1: "How do you validate an app idea before building it?",
     keywords: ["validate app idea", "app idea validation", "test startup idea", "before building an app"],
@@ -120,7 +120,7 @@ export const appPostsB: PostInput[] = [
   {
     slug: "app-monetization-models",
     category: "apps",
-    metaTitle: "How Do Apps Make Money? 7 Monetization Models (2026)",
+    metaTitle: "How Do Apps Make Money? 7 Monetization Models (2027)",
     metaDescription: "The seven main ways apps make money — subscriptions, in-app purchases, ads, commissions, paid apps, freemium and B2B licensing — and how each affects your build.",
     h1: "How do apps make money? Choosing a monetization model",
     keywords: ["app monetization models", "how do apps make money", "subscription app", "in app purchases vs subscriptions"],
@@ -185,7 +185,7 @@ export const appPostsB: PostInput[] = [
     slug: "pwa-vs-native-app",
     category: "apps",
     metaTitle: "PWA vs Native App: Which Should Your Business Build?",
-    metaDescription: "Progressive web app vs mobile app in 2026: cost, features, app store presence, push notifications and offline use — and when a PWA is enough.",
+    metaDescription: "Progressive web app vs mobile app in 2027: cost, features, app store presence, push notifications and offline use — and when a PWA is enough.",
     h1: "PWA vs mobile app: which does your business need?",
     keywords: ["pwa vs native app", "progressive web app vs mobile app", "pwa cost", "do i need a mobile app"],
     intro:
@@ -246,8 +246,8 @@ export const appPostsB: PostInput[] = [
   {
     slug: "add-ai-to-your-app-cost",
     category: "apps",
-    metaTitle: "How Much Does It Cost to Add AI to an App? (2026)",
-    metaDescription: "What it costs to add AI features — chatbots, smart search, summaries, document reading — to an app or website in 2026: build cost, monthly AI usage costs and risks.",
+    metaTitle: "How Much Does It Cost to Add AI to an App? (2027)",
+    metaDescription: "What it costs to add AI features — chatbots, smart search, summaries, document reading — to an app or website in 2027: build cost, monthly AI usage costs and risks.",
     h1: "How much does it cost to add AI features to an app?",
     keywords: ["add ai to app cost", "ai chatbot development cost", "ai app development", "integrate ai into app"],
     intro:
@@ -369,8 +369,8 @@ export const appPostsB: PostInput[] = [
   {
     slug: "marketplace-app-cost",
     category: "apps",
-    metaTitle: "How Much Does a Marketplace App Cost to Build? (2026)",
-    metaDescription: `Marketplace app development cost in 2026 — services, rentals or multi-vendor commerce: features, payments, trust and safety, timelines and prices from ${P.appComplex}.`,
+    metaTitle: "How Much Does a Marketplace App Cost to Build? (2027)",
+    metaDescription: `Marketplace app development cost in 2027 — services, rentals or multi-vendor commerce: features, payments, trust and safety, timelines and prices from ${P.appComplex}.`,
     h1: "How much does it cost to build a marketplace app?",
     keywords: ["marketplace app cost", "multi vendor marketplace development", "two sided marketplace app", "build a marketplace like airbnb"],
     intro:

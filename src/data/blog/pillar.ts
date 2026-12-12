@@ -8,9 +8,9 @@ export const pillarPosts: PostInput[] = [
   {
     slug: "web-development-cost",
     category: "web",
-    metaTitle: "Web Development Cost in 2026: Prices & Average Pricing",
-    metaDescription: `How much does web development cost in 2026? Real web development prices in USD: websites from ${P.webFrom}, business sites ${P.webBusiness}, web apps ${P.webApp}, plus averages and hidden costs.`,
-    h1: "How much does web development cost in 2026?",
+    metaTitle: "Web Development Cost in 2027: Prices & Average Pricing",
+    metaDescription: `How much does web development cost in 2027? Real web development prices in USD: websites from ${P.webFrom}, business sites ${P.webBusiness}, web apps ${P.webApp}, plus averages and hidden costs.`,
+    h1: "How much does web development cost in 2027?",
     keywords: [
       "web development cost",
       "cost of web development",
@@ -25,7 +25,7 @@ export const pillarPosts: PostInput[] = [
     ],
     intro:
       "Ask five companies for a web development price and you can get five answers between $300 and $50,000. That's not because anyone is lying — it's because \"a website\" can mean a one-page brochure or a full software product. This guide breaks the cost of web development down by project type, by who builds it, and by the features that move the number, so you can work out what your own project should cost before you talk to anyone.",
-    shortAnswer: `In 2026, web development costs roughly ${P.webStarter} for a professional starter website, ${P.webBusiness} for a 5–15 page business website with a CMS, and ${P.webApp} for a custom web application, when built by an experienced offshore studio like Genikode. The same scope from a US or UK agency typically costs three to five times more. The average cost of web development services for a small business site sits around $1,000–$5,000 worldwide, plus $20–$300 a month to run.`,
+    shortAnswer: `In 2027, web development costs roughly ${P.webStarter} for a professional starter website, ${P.webBusiness} for a 5–15 page business website with a CMS, and ${P.webApp} for a custom web application, when built by an experienced offshore studio like Genikode. The same scope from a US or UK agency typically costs three to five times more. The average cost of web development services for a small business site sits around $1,000–$5,000 worldwide, plus $20–$300 a month to run.`,
     sections: [
       {
         heading: "Web development prices at a glance",
@@ -33,7 +33,7 @@ export const pillarPosts: PostInput[] = [
           "Here is what Genikode charges for the three most common kinds of web development projects. These are fixed-price project ranges, not hourly estimates — you get one agreed number before work starts.",
         ],
         table: {
-          caption: "Genikode web development pricing, 2026 (USD, fixed-price projects)",
+          caption: "Genikode web development pricing, 2027 (USD, fixed-price projects)",
           head: ["Project type", "What you get", "Price", "Timeline"],
           rows: [
             ["Starter website", "Up to 5 pages, custom responsive design, on-page SEO, contact form and analytics", P.webStarter, P.webStarterTime],
@@ -51,7 +51,7 @@ export const pillarPosts: PostInput[] = [
           "There is no single \"average cost for web development\" because the market is split into very different kinds of providers. The more useful question is: what does each type of provider usually charge for the same small-business website?",
         ],
         table: {
-          caption: "Approximate market price for a 5–10 page custom business website, 2026",
+          caption: "Approximate market price for a 5–10 page custom business website, 2027",
           head: ["Who builds it", "Typical price", "What you are paying for"],
           rows: [
             ["DIY website builder", "$15 – $60 / month", "Templates and hosting; you do the design, writing and setup yourself"],

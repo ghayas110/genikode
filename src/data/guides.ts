@@ -11,7 +11,7 @@ const dev = getPricing("dedicated-developers")!;
 const tier = (p: typeof app, i: number) => formatTierPrice(p.tiers[i]);
 
 const regionalRates = {
-  caption: "Typical agency hourly rates by region, 2026 (approximate market ranges — individual quotes vary)",
+  caption: "Typical agency hourly rates by region, 2027 (approximate market ranges — individual quotes vary)",
   head: ["Region", "Typical hourly rate (USD)"],
   rows: [
     ["United States & Canada", "$100 – $200"],
@@ -28,14 +28,20 @@ export const guides: Guide[] = [
   // ───────────────────────────────────────────────────────────── App cost
   {
     slug: "app-development-cost",
-    metaTitle: "How Much Does an App Cost to Build in 2026?",
-    metaDescription: `App development costs in 2026, in USD: MVPs ${tier(app, 0)}, business apps ${tier(app, 1)}, complex platforms ${tier(app, 2)}. What drives cost and how to budget.`,
-    h1: "How much does it cost to build an app in 2026?",
+    metaTitle: "How Much Does an App Cost to Build in 2027?",
+    metaDescription: `App development costs in 2027, in USD: MVPs ${tier(app, 0)}, business apps ${tier(app, 1)}, complex platforms ${tier(app, 2)}. What drives cost and how to budget.`,
+    h1: "How much does it cost to build an app in 2027?",
     intro:
       "“How much will my app cost?” is the first question almost every founder asks — and the honest answer is that it depends on what the app needs to do. This guide gives you real USD ranges, explains what actually drives the price, and shows how to budget so there are no surprises later.",
-    shortAnswer: `In 2026, a simple MVP app typically costs ${tier(app, 0)} with an experienced offshore team, a full business app ${tier(app, 1)}, and a complex multi-role platform ${tier(app, 2)}. The same scope from a US or UK agency usually costs several times more, because hourly rates there run roughly $100–$200 compared with $25–$45 offshore. Features, platforms, backend work and integrations drive most of the price.`,
+    shortAnswer: `In 2027, a simple MVP app typically costs ${tier(app, 0)} with an experienced offshore team, a full business app ${tier(app, 1)}, and a complex multi-role platform ${tier(app, 2)}. The same scope from a US or UK agency usually costs several times more, because hourly rates there run roughly $100–$200 compared with $20–$50 in South Asia. Features, platforms, backend work and integrations drive most of the price.`,
     published: PUBLISHED,
-    updated: PUBLISHED,
+    updated: "2026-12-12",
+    keywords: [
+      "how much does it cost to build an app",
+      "how much to create an app",
+      "how much does it cost to make an app",
+      "app development cost",
+    ],
     readMinutes: 9,
     sections: [
       {
@@ -54,6 +60,22 @@ export const guides: Guide[] = [
         },
         after: [
           "If you hire a US or UK agency for the same scope, expect the total to be roughly 3–5× higher. The work is similar; the difference is mostly the hourly rate of the team doing it.",
+        ],
+      },
+      {
+        id: "example-apps",
+        heading: "How much to create an app: three examples",
+        paragraphs: ["These are example scopes, not client projects. They show how the features you pick decide the price band."],
+        table: {
+          head: ["Example app", "What it does", "Price band"],
+          rows: [
+            ["Salon booking app", "Choose a service and time, get a reminder, owner sees bookings", tier(app, 0)],
+            ["Online shop app", "Products, payments, order updates, admin panel", tier(app, 1)],
+            ["Delivery platform", "Customer, driver and shop apps with live tracking", tier(app, 2)],
+          ],
+        },
+        after: [
+          "Can you make an app for less? Yes. No-code tools let you build a simple app yourself for a monthly fee, which is a good way to test an idea. The trade-offs are limits on features, fees that continue for as long as you use it, and a rebuild if you outgrow the tool.",
         ],
       },
       {
@@ -124,6 +146,10 @@ export const guides: Guide[] = [
       },
     ],
     faqs: [
+      {
+        question: "How much does it cost to make an app for a small business?",
+        answer: `Most small businesses start with one main feature, such as booking or ordering. That kind of first version costs ${tier(app, 0)} at Genikode for iPhone and Android together, plus yearly upkeep.`,
+      },
       { question: "How much does a simple app cost?", answer: `A simple MVP app typically costs ${tier(app, 0)} with an offshore team, depending on the number of features and whether it needs a custom backend.` },
       { question: "Is it cheaper to build for iOS and Android at the same time?", answer: "Usually yes. With React Native, one codebase serves both platforms, which is typically cheaper and faster than building two separate native apps." },
       { question: "How long does it take to build an app?", answer: `An MVP usually takes ${app.tiers[0].timeline}, a full business app ${app.tiers[1].timeline}, and a complex platform ${app.tiers[2].timeline}.` },
@@ -141,10 +167,10 @@ export const guides: Guide[] = [
   // ─────────────────────────────────────────────────────── Outsourcing guide
   {
     slug: "outsourcing-software-development",
-    metaTitle: "How to Outsource Software Development in 2026",
+    metaTitle: "How to Outsource Software Development in 2027",
     metaDescription:
       "A practical guide to outsourcing software development: engagement models, costs by region, how to vet a partner, contracts, and red flags to avoid.",
-    h1: "How to outsource software development: a practical guide for 2026",
+    h1: "How to outsource software development: a practical guide for 2027",
     intro:
       "Outsourcing can give you a senior development team at a fraction of local costs — or it can go badly wrong. The difference is almost always in how you choose and manage the partner. This guide covers the decisions that matter, from engagement models to contracts.",
     shortAnswer:
@@ -181,7 +207,7 @@ export const guides: Guide[] = [
       {
         id: "costs-by-region",
         heading: "Costs by region",
-        paragraphs: ["Rates differ far more than the tools or frameworks used. Typical agency rates in 2026:"],
+        paragraphs: ["Rates differ far more than the tools or frameworks used. Typical agency rates in 2027:"],
         table: regionalRates,
         after: ["Lower rates only save money if the team is experienced. Judge partners on the quality of their shipped work, not on the lowest quote."],
       },

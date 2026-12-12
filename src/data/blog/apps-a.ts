@@ -1,13 +1,13 @@
 import type { PostInput } from "./types";
-import { P } from "./prices";
+import { P, appShare } from "./prices";
 
 export const appPostsA: PostInput[] = [
   // ─────────────────────────────────────────────── How long to build an app
   {
     slug: "how-long-to-build-an-app",
     category: "apps",
-    metaTitle: "How Long Does It Take to Build an App? (2026 Timeline)",
-    metaDescription: `How long app development takes in 2026: ${P.appMvpTime} for an MVP, ${P.appBusinessTime} for a business app, ${P.appComplexTime} for complex platforms — stage by stage.`,
+    metaTitle: "How Long Does It Take to Build an App? (2027 Timeline)",
+    metaDescription: `How long app development takes in 2027: ${P.appMvpTime} for an MVP, ${P.appBusinessTime} for a business app, ${P.appComplexTime} for complex platforms — stage by stage.`,
     h1: "How long does it take to build a mobile app?",
     keywords: ["how long to build an app", "app development timeline", "how long does app development take", "mvp app timeline"],
     intro:
@@ -71,10 +71,10 @@ export const appPostsA: PostInput[] = [
   {
     slug: "react-native-vs-flutter",
     category: "apps",
-    metaTitle: "React Native vs Flutter in 2026: Which Should You Choose?",
-    metaDescription: "React Native vs Flutter compared for 2026: performance, development cost, hiring, web sharing and ecosystem — and which cross-platform framework suits your app.",
-    h1: "React Native vs Flutter: which should you choose in 2026?",
-    keywords: ["react native vs flutter", "flutter vs react native 2026", "best cross platform framework", "react native or flutter for startup"],
+    metaTitle: "React Native vs Flutter in 2027: Which Should You Choose?",
+    metaDescription: "React Native vs Flutter compared for 2027: performance, development cost, hiring, web sharing and ecosystem — and which cross-platform framework suits your app.",
+    h1: "React Native vs Flutter: which should you choose in 2027?",
+    keywords: ["react native vs flutter", "flutter vs react native 2027", "best cross platform framework", "react native or flutter for startup"],
     intro:
       "React Native and Flutter both let you build iOS and Android apps from one codebase, and both are used in serious production apps. The right choice depends less on benchmarks and more on your team, your web plans and how easily you can hire.",
     shortAnswer: "Both frameworks are production-ready. React Native is usually the better choice if you also have (or plan) a React or Next.js website, want to share code and developers between web and mobile, or want the largest hiring pool. Flutter suits teams already skilled in Dart or apps that need highly custom, pixel-identical UI on every platform.",
@@ -193,14 +193,40 @@ export const appPostsA: PostInput[] = [
   {
     slug: "mvp-app-development",
     category: "apps",
-    metaTitle: "What Is an MVP App and How Do You Build One? (2026)",
+    updated: "2026-12-12",
+    metaTitle: "What Is an MVP App and How Do You Build One? (2027)",
     metaDescription: `What an MVP app is, what to include and leave out, how much it costs (${P.appMvp}) and how long it takes (${P.appMvpTime}) — a founder's guide.`,
     h1: "What is an MVP, and how do you build one without wasting money?",
-    keywords: ["mvp app development", "minimum viable product app", "mvp cost", "how to build an mvp"],
+    keywords: ["how to make an mvp app", "mvp app development", "minimum viable product app", "mvp cost", "how to build an mvp"],
     intro:
       "A minimum viable product is the smallest version of your app that real users can use and pay for. Its job is to answer one question — will people actually use this? — before you spend on everything else.",
     shortAnswer: `An MVP app includes only the core feature that solves your users' main problem, plus essentials like sign-up and a simple backend. With React Native it typically costs ${P.appMvp} and takes ${P.appMvpTime} for both iOS and Android.`,
     sections: [
+      {
+        heading: "How to make an MVP app, step by step",
+        bullets: [
+          "Write the problem in one sentence, and name the people who have it.",
+          "Talk to at least five of them. [Validate the idea](/blog/validate-app-idea) before you spend on development.",
+          "Pick the one task the app must do well.",
+          "Sketch the screens for that task only, usually five to ten.",
+          "Test a clickable prototype and fix what confuses people.",
+          "Build it with a simple backend, sign-up and analytics.",
+          "Release it to a small group, watch what they do, then improve it.",
+        ],
+      },
+      {
+        heading: "Example: cutting a booking app down to an MVP",
+        table: {
+          head: ["First version", "Later"],
+          rows: [
+            ["Choose a service and a time", "Loyalty points and gift cards"],
+            ["Confirmation and a reminder", "In-app chat"],
+            ["Owner sees today's bookings", "Staff rotas and payroll"],
+            ["Pay at the shop", "Online payments and refunds"],
+          ],
+        },
+        after: ["The first column can be used by a real shop. Everything in the second column is easier to design once that shop has used it for a month."],
+      },
       {
         heading: "What belongs in an MVP",
         bullets: [
@@ -253,10 +279,11 @@ export const appPostsA: PostInput[] = [
   {
     slug: "app-maintenance-cost",
     category: "apps",
-    metaTitle: "How Much Does App Maintenance Cost per Year? (2026)",
-    metaDescription: "App maintenance cost in 2026: what it covers, typical yearly budgets, store and hosting fees, and how to keep a mobile app healthy without overspending.",
+    updated: "2026-12-12",
+    metaTitle: "How Much Does App Maintenance Cost per Year? (2027)",
+    metaDescription: "App maintenance cost in 2027: what it covers, typical yearly budgets, store and hosting fees, and how to keep a mobile app healthy without overspending.",
     h1: "How much does it cost to maintain a mobile app?",
-    keywords: ["app maintenance cost", "mobile app maintenance", "app maintenance cost per year", "app support cost"],
+    keywords: ["how much does it cost to maintain an app", "app maintenance cost", "mobile app maintenance", "app maintenance cost per year", "app support cost"],
     intro:
       "An app that isn't maintained slowly breaks: new phone OS versions, store policy changes and outdated libraries all take their toll. Planning for maintenance from the start avoids an expensive rescue later.",
     shortAnswer: `A common rule of thumb is to budget around 15–20% of the original build cost per year for app maintenance, plus running costs: Apple's developer program ($99 per year), Google Play's one-time $25 fee, hosting and third-party services. Small fixes can be billed hourly — Genikode charges ${P.hourly}.`,
@@ -271,6 +298,18 @@ export const appPostsA: PostInput[] = [
           "Backend hosting, backups and monitoring.",
           "Small improvements based on user feedback.",
         ],
+      },
+      {
+        heading: "Example yearly budgets",
+        table: {
+          caption: "15 to 20% of the original build price, using Genikode's 2027 price ranges.",
+          head: ["App", "Build price", "Maintenance per year"],
+          rows: [
+            ["MVP app", P.appMvp, appShare(0, 0.15, 0.2)],
+            ["Business app", P.appBusiness, appShare(1, 0.15, 0.2)],
+          ],
+        },
+        after: ["This is a planning figure, not a fee. Some years need a few hours of work, and a year with a major iOS or Android change needs more. New features are extra."],
       },
       {
         heading: "Running costs",
@@ -320,8 +359,8 @@ export const appPostsA: PostInput[] = [
   {
     slug: "food-delivery-app-cost",
     category: "apps",
-    metaTitle: "How Much Does a Food Delivery App Cost to Build? (2026)",
-    metaDescription: `Food delivery app development cost in 2026: customer, restaurant and rider apps, admin panel, features and timeline. Single-restaurant apps from ${P.appMvp}; marketplaces ${P.appComplex}.`,
+    metaTitle: "How Much Does a Food Delivery App Cost to Build? (2027)",
+    metaDescription: `Food delivery app development cost in 2027: customer, restaurant and rider apps, admin panel, features and timeline. Single-restaurant apps from ${P.appMvp}; marketplaces ${P.appComplex}.`,
     h1: "How much does it cost to build a food delivery app?",
     keywords: ["food delivery app cost", "restaurant ordering app cost", "food delivery app development", "build an app like ubereats"],
     intro:
@@ -385,8 +424,8 @@ export const appPostsA: PostInput[] = [
   {
     slug: "booking-app-cost",
     category: "apps",
-    metaTitle: "How Much Does an Appointment Booking App Cost? (2026)",
-    metaDescription: `Appointment booking app cost in 2026 for salons, clinics, gyms and consultants: features, integrations and prices from ${P.appMvp} to ${P.appBusiness}.`,
+    metaTitle: "How Much Does an Appointment Booking App Cost? (2027)",
+    metaDescription: `Appointment booking app cost in 2027 for salons, clinics, gyms and consultants: features, integrations and prices from ${P.appMvp} to ${P.appBusiness}.`,
     h1: "How much does it cost to build an appointment booking app?",
     keywords: ["booking app cost", "appointment booking app development", "scheduling app cost", "custom booking system"],
     intro:

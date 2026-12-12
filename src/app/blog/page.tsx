@@ -66,6 +66,10 @@ export default function BlogIndex() {
           </span>
         </Link>
 
+        <p className="mt-6 text-body">
+          Short on time? See every price question on one page: <Link href="/software-cost" className="link">software costs in 2027</Link>.
+        </p>
+
         {sections.map((s) => (
           <section key={s.id} id={s.id} className="mt-20 scroll-mt-28">
             <h2 className="text-2xl md:text-3xl font-semibold tracking-tight mb-8">{s.name}</h2>

@@ -30,6 +30,7 @@ const groups = [
       { name: "Portfolio", href: "/work" },
       { name: "Case Studies", href: "/case-studies" },
       { name: "Blog", href: "/blog" },
+      { name: "Software Costs", href: "/software-cost" },
       { name: "Privacy Policy", href: "/privacy-policy" },
     ],
   },

@@ -14,20 +14,20 @@ type Item = {
 
 const items: Item[] = [
   {
-    title: "CartonXpert",
-    category: "Factory website and ERP",
-    image: "/images/work/cartonxpert.jpg",
-    href: "https://cartonxpert.com",
+    title: "Arouse Enterprises",
+    category: "Construction and interiors website",
+    image: "/images/work/arouse-enterprises.jpg",
+    href: "https://arouseenterprises.com",
     span: "md:col-span-7",
-    fit: "object-cover object-center",
+    fit: "object-cover object-top",
   },
   {
-    title: "TapEdges",
-    category: "NFC smart card store",
-    image: "/images/work/tapedges.jpg",
-    href: "https://tapedges.com",
+    title: "Skylight Ballroom",
+    category: "Wedding venue website and booking system",
+    image: "/images/work/skylight-ballroom.jpg",
+    href: "https://www.skylightballroom.com",
     span: "md:col-span-5",
-    fit: "object-cover object-left-top",
+    fit: "object-cover object-center",
   },
   {
     title: "Al-Aman Trust",
@@ -47,12 +47,11 @@ const items: Item[] = [
   },
 ];
 
-// Text links only: the projects pictured in the hero are not repeated here.
+// Text links only: the sites shown in the hero are not repeated here.
 const more = [
   { title: "Abdul Razzak Catering", href: "https://abdulrazzakcatering.com" },
-  { title: "Faaslay", href: "https://faaslay.com" },
-  { title: "Arouse Enterprises", href: "https://arouseenterprises.com" },
-  { title: "Elite Super Mart", href: "https://elite-super-mart.vercel.app" },
+  { title: "Moosa Ministry", href: "https://moosaministry.vercel.app" },
+  { title: "Dr Murtaza Kazmi", href: "https://murtuzakazmi.vercel.app" },
 ];
 
 const isExternal = (href: string) => href.startsWith("http");
@@ -63,10 +62,10 @@ export default function SelectedWork() {
     <section aria-labelledby="work-heading" className="py-20 md:py-28">
       <div className="mx-auto max-w-7xl px-5 md:px-8">
         <h2 id="work-heading" className="text-3xl font-semibold tracking-tight md:text-5xl">
-          Work you can open and try
+          More work you can open and try
         </h2>
         <p className="mt-4 max-w-2xl text-lg leading-relaxed text-body">
-          These are live client websites. Click through and judge the quality yourself.
+          All live client websites. Click through and judge the quality yourself.
         </p>
 
         <ul className="mt-10 grid gap-x-6 gap-y-10 md:mt-14 md:grid-cols-12">

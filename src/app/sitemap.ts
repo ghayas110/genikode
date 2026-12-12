@@ -15,7 +15,7 @@ const CHANGED = {
     home: new Date('2026-12-12'),
     core: new Date('2026-12-12'),
     services: new Date('2026-12-12'),
-    blog: new Date('2026-11-25'),
+    blog: new Date('2026-12-12'),
     serviceDetail: new Date('2026-12-12'),
     work: new Date('2026-12-12'),
 };
@@ -102,6 +102,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // Commercial hubs and SEO/GEO content pages
     const contentRoutes: MetadataRoute.Sitemap = [
         { url: `${baseUrl}/services`, lastModified: CHANGED.services, changeFrequency: 'monthly', priority: 0.9 },
+        { url: `${baseUrl}/software-cost`, lastModified: CHANGED.core, changeFrequency: 'monthly', priority: 0.9 },
         { url: `${baseUrl}/hire-developers`, lastModified: CHANGED.core, changeFrequency: 'monthly', priority: 0.9 },
         { url: `${baseUrl}/industries`, lastModified: CHANGED.core, changeFrequency: 'monthly', priority: 0.7 },
         ...industryPages.map((p) => ({ url: `${baseUrl}/${p.slug}`, lastModified: CHANGED.core, changeFrequency: 'monthly' as const, priority: 0.8 })),

@@ -32,12 +32,29 @@ export type Guide = {
   category?: string;
   keywords?: string[];
   wordCount?: number;
+  /** External sources for figures quoted in the article. */
+  sources?: { title: string; href: string }[];
 };
 
 export type PostLink = { slug: string; h1: string; category?: string };
 
 const fmtDate = (iso: string) =>
   new Date(iso).toLocaleDateString("en-US", { month: "long", year: "numeric", day: "numeric" });
+
+/** Renders [label](/path) inside body copy as a link. External links open in a new tab. */
+function RichText({ text }: { text: string }) {
+  return text.split(/(\[[^\]]+\]\([^)\s]+\))/g).map((part, i) => {
+    const link = part.match(/^\[([^\]]+)\]\(([^)\s]+)\)$/);
+    if (!link) return part;
+    const [, label, href] = link;
+    const className = "font-medium text-brand underline underline-offset-4 hover:text-brand-strong";
+    return href.startsWith("/") ? (
+      <Link key={i} href={href} className={className}>{label}</Link>
+    ) : (
+      <a key={i} href={href} target="_blank" rel="noopener noreferrer" className={className}>{label}</a>
+    );
+  });
+}
 
 export default function GuidePage({ guide, more = [] }: { guide: Guide; more?: PostLink[] }) {
   const url = `${BASE_URL}/blog/${guide.slug}`;
@@ -59,6 +76,7 @@ export default function GuidePage({ guide, more = [] }: { guide: Guide; more?: P
     ...(guide.wordCount ? { wordCount: guide.wordCount } : {}),
     author: { "@type": "Person", "@id": `${BASE_URL}/#founder`, name: "Ghayas Ali", url: `${BASE_URL}/founder` },
     publisher: { "@id": `${BASE_URL}/#organization` },
+    ...(guide.sources?.length ? { citation: guide.sources.map((s) => s.href) } : {}),
     isPartOf: { "@type": "Blog", "@id": `${BASE_URL}/blog#blog`, name: "Genikode Blog", url: `${BASE_URL}/blog` },
   };
 
@@ -116,11 +134,11 @@ export default function GuidePage({ guide, more = [] }: { guide: Guide; more?: P
           <section key={s.id} id={s.id} className="mt-14 scroll-mt-28">
             <h2 className="text-2xl md:text-3xl font-semibold tracking-tight mb-5">{s.heading}</h2>
             {s.paragraphs?.map((p, j) => (
-              <p key={j} className="text-body leading-relaxed mb-4 text-[17px]">{p}</p>
+              <p key={j} className="text-body leading-relaxed mb-4 text-[17px]"><RichText text={p} /></p>
             ))}
             {s.bullets && (
               <ul className="list-disc pl-6 space-y-2 text-body text-[17px] leading-relaxed mb-4">
-                {s.bullets.map((b, j) => <li key={j}>{b}</li>)}
+                {s.bullets.map((b, j) => <li key={j}><RichText text={b} /></li>)}
               </ul>
             )}
             {s.table && (
@@ -135,7 +153,7 @@ export default function GuidePage({ guide, more = [] }: { guide: Guide; more?: P
                   <tbody>
                     {s.table.rows.map((r, j) => (
                       <tr key={j} className="border-b border-line last:border-0">
-                        {r.map((c, k) => <td key={k} className={`p-4 align-top ${k === 0 ? "text-ink font-medium" : "text-body"}`}>{c}</td>)}
+                        {r.map((c, k) => <td key={k} className={`p-4 align-top ${k === 0 ? "text-ink font-medium" : "text-body"}`}><RichText text={c} /></td>)}
                       </tr>
                     ))}
                   </tbody>
@@ -143,7 +161,7 @@ export default function GuidePage({ guide, more = [] }: { guide: Guide; more?: P
               </div>
             )}
             {s.after?.map((p, j) => (
-              <p key={j} className="text-body leading-relaxed mb-4 text-[17px]">{p}</p>
+              <p key={j} className="text-body leading-relaxed mb-4 text-[17px]"><RichText text={p} /></p>
             ))}
 
             {/* Mid-article call to action */}
@@ -157,6 +175,19 @@ export default function GuidePage({ guide, more = [] }: { guide: Guide; more?: P
             )}
           </section>
         ))}
+
+        {guide.sources && guide.sources.length > 0 && (
+          <section className="mt-14">
+            <h2 className="text-lg font-semibold mb-4">Sources</h2>
+            <ul className="space-y-2 text-body">
+              {guide.sources.map((s) => (
+                <li key={s.href}>
+                  <a href={s.href} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 hover:text-brand">{s.title}</a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
 
         {/* End-of-article call to action */}
         <section className="mt-16 rounded-2xl border border-brand/30 bg-gradient-to-br from-brand-soft to-transparent p-7 md:p-9">

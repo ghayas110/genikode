@@ -25,6 +25,8 @@ export type PostInput = {
   sections: (Omit<GuideSection, "id"> & { id?: string })[];
   faqs: FaqItem[];
   related?: { title: string; href: string }[];
+  /** External sources for figures quoted in the post. */
+  sources?: { title: string; href: string }[];
   published?: string;
   updated?: string;
 };

@@ -72,9 +72,9 @@ export const webPostsB: PostInput[] = [
   {
     slug: "seo-friendly-website-checklist",
     category: "web",
-    metaTitle: "What Makes a Website SEO-Friendly? 2026 Checklist",
-    metaDescription: "A practical checklist of what makes a website SEO-friendly in 2026: structure, speed, titles, schema, internal links, mobile and content — and what to ask your developer.",
-    h1: "What makes a website SEO-friendly? A 2026 checklist",
+    metaTitle: "What Makes a Website SEO-Friendly? 2027 Checklist",
+    metaDescription: "A practical checklist of what makes a website SEO-friendly in 2027: structure, speed, titles, schema, internal links, mobile and content — and what to ask your developer.",
+    h1: "What makes a website SEO-friendly? A 2027 checklist",
     keywords: ["seo friendly website", "seo website checklist", "technical seo checklist", "seo website development"],
     intro:
       "Many websites are built to look good in a design review and then struggle to appear on Google. SEO-friendly development means search engines can find, read and understand every important page. Use this checklist when you brief a developer or review your current site.",
@@ -194,7 +194,7 @@ export const webPostsB: PostInput[] = [
   {
     slug: "website-project-brief",
     category: "web",
-    metaTitle: "How to Write a Website Brief (Free Template) | 2026",
+    metaTitle: "How to Write a Website Brief (Free Template) | 2027",
     metaDescription: "How to write a website brief that gets accurate quotes: the 10 sections to include, with a free template you can copy before contacting web developers.",
     h1: "How to write a website brief that gets accurate quotes",
     keywords: ["website brief template", "web design brief", "website requirements document", "how to brief a web developer"],
@@ -382,7 +382,7 @@ export const webPostsB: PostInput[] = [
   {
     slug: "website-for-ai-search",
     category: "web",
-    metaTitle: "How to Get Your Website Into AI Search Answers (2026)",
+    metaTitle: "How to Get Your Website Into AI Search Answers (2027)",
     metaDescription: "How to make your website show up in AI search — Google AI Overviews, ChatGPT, Perplexity and Gemini — with clear answers, structured data and crawlable pages.",
     h1: "How do you get your website into AI search answers?",
     keywords: ["ai search optimization", "generative engine optimization", "how to appear in chatgpt", "ai overviews seo"],
@@ -441,13 +441,13 @@ export const webPostsB: PostInput[] = [
   {
     slug: "web-developer-hourly-rates",
     category: "web",
-    metaTitle: "Web Developer Hourly Rates by Country in 2026",
-    metaDescription: `Web developer hourly rates by country in 2026 — US, UK, Europe, Latin America and South Asia — and how to compare hourly and fixed-price quotes. Genikode: ${P.hourly}.`,
-    h1: "How much do web developers charge per hour in 2026?",
+    metaTitle: "Web Developer Hourly Rates by Country in 2027",
+    metaDescription: `Web developer hourly rates by country in 2027 — US, UK, Europe, Latin America and South Asia — and how to compare hourly and fixed-price quotes. Genikode: ${P.hourly}.`,
+    h1: "How much do web developers charge per hour in 2027?",
     keywords: ["web developer hourly rate", "web developer rates by country", "how much do web developers charge", "freelance web developer rates"],
     intro:
       "Hourly rate is the biggest reason two quotes for the same website differ. But a low rate isn't automatically good value, and a high rate isn't a guarantee of quality. Here's what developers charge around the world and how to compare fairly.",
-    shortAnswer: `Agency web developer rates in 2026 typically range from about $100–$200 per hour in the US and Canada, $80–$150 in the UK and Western Europe, $40–$80 in Eastern Europe, $35–$70 in Latin America and $20–$50 in South Asia. Genikode charges ${P.hourly} and quotes fixed prices for defined projects.`,
+    shortAnswer: `Agency web developer rates in 2027 typically range from about $100–$200 per hour in the US and Canada, $80–$150 in the UK and Western Europe, $40–$80 in Eastern Europe, $35–$70 in Latin America and $20–$50 in South Asia. Genikode charges ${P.hourly} and quotes fixed prices for defined projects.`,
     sections: [
       {
         heading: "Rates by region",

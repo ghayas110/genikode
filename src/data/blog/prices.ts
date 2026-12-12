@@ -53,7 +53,7 @@ export const P = {
 
 /** Typical agency hourly rates by region — approximate market ranges, labelled as such wherever shown. */
 export const regionalRates = {
-  caption: "Typical agency hourly rates by region, 2026 (approximate market ranges — individual quotes vary)",
+  caption: "Typical agency hourly rates by region, 2027 (approximate market ranges — individual quotes vary)",
   head: ["Region", "Typical hourly rate (USD)"],
   rows: [
     ["United States & Canada", "$100 – $200"],
@@ -62,4 +62,12 @@ export const regionalRates = {
     ["Latin America", "$35 – $70"],
     ["South Asia (incl. Pakistan)", "$20 – $50"],
   ],
+};
+
+export const usd = (n: number) => `$${Math.round(n).toLocaleString("en-US")}`;
+
+/** A share of the lowest and highest price in a mobile app tier, e.g. yearly upkeep at 15-20%. */
+export const appShare = (tier: number, low: number, high: number) => {
+  const { min, max = min } = app.tiers[tier];
+  return `${usd(min * low)} to ${usd(max * high)}`;
 };

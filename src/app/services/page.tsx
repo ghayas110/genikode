@@ -144,7 +144,7 @@ export default function ServicesPage() {
           <p className="mt-8 text-body">
             Want a deeper breakdown? Read our guides to{" "}
             <Link href="/blog/app-development-cost" className="underline hover:text-brand">app development cost</Link> and{" "}
-            <Link href="/blog/web-development-cost" className="underline hover:text-brand">web development cost</Link>, or browse the <Link href="/blog" className="underline hover:text-brand">blog</Link>.
+            <Link href="/blog/web-development-cost" className="underline hover:text-brand">web development cost</Link>, or see <Link href="/software-cost" className="underline hover:text-brand">software cost questions, answered</Link>.
           </p>
         </section>
       </div>

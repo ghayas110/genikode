@@ -6,7 +6,7 @@ export const hiringPosts: PostInput[] = [
   {
     slug: "freelancer-vs-agency-vs-in-house",
     category: "hiring",
-    metaTitle: "Freelancer vs Agency vs In-House Developer (2026)",
+    metaTitle: "Freelancer vs Agency vs In-House Developer (2027)",
     metaDescription: "Freelancer vs agency vs in-house developers compared: cost, quality, risk, speed and continuity — and which option fits your website, app or software project.",
     h1: "Freelancer, agency or in-house developer: which should you hire?",
     keywords: ["freelancer vs agency", "freelance developer vs agency", "in house vs outsourcing development", "who to hire to build an app"],
@@ -131,7 +131,7 @@ export const hiringPosts: PostInput[] = [
     slug: "hire-react-native-developer-cost",
     category: "hiring",
     metaTitle: "How Much Does It Cost to Hire a React Native Developer?",
-    metaDescription: `Cost to hire a React Native developer in 2026: hourly rates by region, freelance vs dedicated vs in-house, and what to check. Genikode: ${P.hourly} or ${P.dedicated}.`,
+    metaDescription: `Cost to hire a React Native developer in 2027: hourly rates by region, freelance vs dedicated vs in-house, and what to check. Genikode: ${P.hourly} or ${P.dedicated}.`,
     h1: "How much does it cost to hire a React Native developer?",
     keywords: ["hire react native developer", "react native developer cost", "react native developer hourly rate", "dedicated react native developer"],
     intro:
@@ -340,6 +340,7 @@ export const hiringPosts: PostInput[] = [
           "7. Choosing the cheapest quote without checking what's included.",
           "8. Code and accounts controlled by the vendor.",
         ],
+        after: ["Several of these start before any code is written. [Why software projects fail during the design phase](/blog/why-software-projects-fail-design-phase) covers those in detail, and [how to prevent scope creep](/blog/how-to-prevent-scope-creep) covers number two."],
       },
       {
         heading: "Habits that prevent failure",
@@ -364,7 +365,7 @@ export const hiringPosts: PostInput[] = [
       {
         heading: "Rescuing a struggling project",
         paragraphs: [
-          "If a project is already off track, pause new features, get an independent code review, agree the smallest version that can launch, and re-plan from there. It's often cheaper than starting over.",
+          "If a project is already off track, pause new features, get an independent code review, agree the smallest version that can launch, and re-plan from there. It's often cheaper than starting over. Here is the full plan for [rescuing a failing software project](/blog/rescue-failing-software-project).",
         ],
       },
       {
