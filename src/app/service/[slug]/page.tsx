@@ -3,6 +3,7 @@ import ClientDetail from "./ClientDetail";
 import { servicesData, activeServiceSlugs } from "./data";
 import Faq from "@/components/Faq";
 import { getServiceFaqs } from "@/data/faqs";
+import RelatedLinks from "@/components/RelatedLinks";
 import PricingTiers from "@/components/PricingTiers";
 import { getPricingForServiceSlug, pricingOffers } from "@/data/pricing";
 import { BASE_URL, trimDescription } from "@/data/site";
@@ -102,6 +103,12 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
         items={getServiceFaqs(slug)}
         eyebrow="Questions"
         heading={`${service.title} — FAQs`}
+      />
+      <RelatedLinks
+        heading="Other services"
+        items={activeServiceSlugs()
+          .filter((s) => s !== slug)
+          .map((s) => ({ title: servicesData[s].title, desc: servicesData[s].subtitle, href: `/service/${s}` }))}
       />
       <script
         type="application/ld+json"

@@ -2,6 +2,8 @@ import { Metadata } from "next";
 import ClientDetail from "./ClientDetail";
 import { projectsData } from "./data";
 import { trimDescription } from "@/data/site";
+import { industryPages } from "@/data/industryPages";
+import RelatedLinks from "@/components/RelatedLinks";
 
 // Pre-render every case study as static HTML (fast, reliably crawlable).
 export function generateStaticParams() {
@@ -41,6 +43,21 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   };
 }
 
+/** The industry page that features this project (if any), then the next case studies in order. */
+function relatedTo(slug: string) {
+  const industries = industryPages
+    .filter((p) => p.related?.items.some((i) => i.href === `/work/${slug}`))
+    .map((p) => ({ title: p.serviceType, desc: "How this kind of system is built, and what it costs.", href: `/${p.slug}` }));
+  const slugs = Object.keys(projectsData);
+  const at = slugs.indexOf(slug);
+  const next = Array.from({ length: 5 }, (_, i) => slugs[(at + i + 1) % slugs.length]).map((s) => ({
+    title: projectsData[s].title as string,
+    desc: projectsData[s].category as string,
+    href: `/work/${s}`,
+  }));
+  return [...industries, ...next];
+}
+
 export default async function WorkPage({ params }: { params: Promise<{ slug: string }> }) {
   const resolvedParams = await params;
   const slug = resolvedParams.slug;
@@ -67,6 +84,7 @@ export default async function WorkPage({ params }: { params: Promise<{ slug: str
   return (
     <>
       <ClientDetail slug={slug} />
+      <RelatedLinks heading="More case studies" items={relatedTo(slug)} />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(creativeWorkSchema) }}

@@ -10,7 +10,6 @@ import Trust from "@/components/Trust";
 import ContactOld from "@/components/ContactOld";
 import BookConsultation from "@/components/BookConsultation";
 import JsonLd from "@/components/JsonLd";
-import Testimonials from "@/components/Testimonials";
 import Faq from "@/components/Faq";
 import { homeFaqs } from "@/data/faqs";
 import { Metadata } from "next";
@@ -31,8 +30,6 @@ export default function Home() {
       <Tagline />
    
       <Portfolio />
-
-      <Testimonials />
 
       <BookConsultation />
 

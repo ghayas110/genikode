@@ -140,13 +140,16 @@ export const getPost = (slug: string) => posts.find((p) => p.slug === slug);
 
 export const postsInCategory = (id: CategoryId) => posts.filter((p) => p.categoryId === id);
 
-/** Other posts from the same category, for internal linking at the end of a post. */
+/**
+ * The next posts in the same category, wrapping round at the end, so every post
+ * links to `n` siblings and is linked from `n` siblings.
+ */
 export function morePosts(post: BlogPost, n = 4): PostLink[] {
-  const same = posts.filter((p) => p.categoryId === post.categoryId && p.slug !== post.slug);
-  // Rotate the list by the post's position so each post links to different siblings.
-  const start = Math.max(0, same.findIndex((p) => p.slug > post.slug));
-  const rotated = [...same.slice(start), ...same.slice(0, start)];
-  return rotated.slice(0, n).map((p) => ({ slug: p.slug, h1: p.h1, category: p.category }));
+  const list = postsInCategory(post.categoryId);
+  const at = list.findIndex((p) => p.slug === post.slug);
+  return Array.from({ length: Math.min(n, list.length - 1) }, (_, i) => list[(at + i + 1) % list.length]).map(
+    (p) => ({ slug: p.slug, h1: p.h1, category: p.category })
+  );
 }
 
 export const PILLAR = PILLAR_SLUG;

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import GuidePage from "@/components/GuidePage";
 import { getPost, morePosts, posts } from "@/data/blog";
-import { BASE_URL } from "@/data/site";
+import { BASE_URL, pageTitle } from "@/data/site";
 
 export function generateStaticParams() {
   return posts.map((p) => ({ slug: p.slug }));
@@ -16,7 +16,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   if (!post) return {};
   const url = `${BASE_URL}/blog/${post.slug}`;
   return {
-    title: post.metaTitle,
+    title: pageTitle(post.metaTitle),
     description: post.metaDescription,
     keywords: post.keywords,
     alternates: { canonical: url },

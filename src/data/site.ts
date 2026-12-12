@@ -6,6 +6,14 @@ export const BASE_URL = "https://genikode.com";
 export const BOOKING_URL =
   "https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ0hcu4p_LLATLlT5yM1Q3eSxMNjJGa1prIZn_shDrxOfNtoCCOhugrMgRnFDFwTh0AXJFTGMvNJ";
 
+/**
+ * Page <title>. The root layout appends " | Genikode"; drop that suffix when the
+ * result would pass ~60 characters and be cut off in search results.
+ */
+export function pageTitle(title: string): string | { absolute: string } {
+  return `${title} | Genikode`.length > 60 ? { absolute: title } : title;
+}
+
 /** Trim a description to <= max chars on a sentence or word boundary. */
 export function trimDescription(text: string, max = 155): string {
   const clean = text.replace(/\s+/g, " ").trim();

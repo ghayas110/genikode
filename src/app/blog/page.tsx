@@ -2,14 +2,14 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { CATEGORIES, getPost, PILLAR, postsInCategory } from "@/data/blog";
-import { BASE_URL, BOOKING_URL } from "@/data/site";
+import { BASE_URL, BOOKING_URL, pageTitle } from "@/data/site";
 
 const title = "Blog – Web Development, App & Software Costs Explained";
 const description =
   "Straight answers on web development cost and pricing, mobile app development, ERP and custom software — with real USD prices, timelines and checklists.";
 
 export const metadata: Metadata = {
-  title,
+  title: pageTitle(title),
   description,
   alternates: { canonical: `${BASE_URL}/blog` },
   openGraph: { title, description, url: `${BASE_URL}/blog` },
