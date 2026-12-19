@@ -1,8 +1,15 @@
+import type { Metadata } from "next";
+import { withOg } from "@/data/site";
 import React from 'react';
 
-export const metadata = {
-  title: 'Privacy Policy',
-  description: 'Our privacy policy regarding our web development, mobile app development, and digital services.',
+const description =
+  "How Genikode collects, uses and protects client, project and end-user data across our web development, mobile app and custom software services.";
+
+export const metadata: Metadata = {
+  title: "Privacy Policy",
+  description,
+  alternates: { canonical: "https://genikode.com/privacy-policy" },
+  openGraph: withOg({ title: "Privacy Policy | Genikode", description, url: "https://genikode.com/privacy-policy" }),
 };
 
 export default function PrivacyPolicyPage() {

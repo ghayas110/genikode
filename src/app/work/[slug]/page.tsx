@@ -1,7 +1,7 @@
 import { Metadata } from "next";
 import ClientDetail from "./ClientDetail";
 import { projectsData } from "./data";
-import { trimDescription } from "@/data/site";
+import { trimDescription, withOg } from "@/data/site";
 import { industryPages } from "@/data/industryPages";
 import RelatedLinks from "@/components/RelatedLinks";
 import CtaBand from "@/components/CtaBand";
@@ -20,12 +20,12 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   // drop "Case Study" when it would overflow.
   const full = `${project.title} – ${project.category} Case Study`;
   const title = full.length <= 49 ? full : `${project.title} – ${project.category}`;
-  const description = trimDescription(project.productAbout);
+  const description = project.metaDescription ?? trimDescription(project.productAbout);
 
   return {
     title,
     description,
-    openGraph: {
+    openGraph: withOg({
       title: `${project.title} - Genikode Case Study`,
       description,
       url: `https://genikode.com/work/${slug}`,
@@ -37,7 +37,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
            alt: `${project.title} Case Study`
         }
       ]
-    },
+    }),
     alternates: {
       canonical: `https://genikode.com/work/${slug}`
     }
@@ -72,6 +72,7 @@ export default async function WorkPage({ params }: { params: Promise<{ slug: str
     abstract: project.productAbout,
     genre: project.category,
     dateCreated: project.year,
+    ...(project.updated ? { dateModified: project.updated } : {}),
     url: `https://genikode.com/work/${slug}`,
     ...(project.image ? { image: new URL(project.image, "https://genikode.com").href } : {}),
     keywords: project.technology,

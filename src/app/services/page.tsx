@@ -5,7 +5,7 @@ import Faq from "@/components/Faq";
 import type { FaqItem } from "@/components/Faq";
 import PricingTiers from "@/components/PricingTiers";
 import { pricing, pricingOffers, HOURLY_RATE_RANGE, WEBSITE_STARTING_PRICE, APP_STARTING_PRICE } from "@/data/pricing";
-import { BASE_URL, BOOKING_URL } from "@/data/site";
+import { BASE_URL, BOOKING_URL, withOg } from "@/data/site";
 import CtaBand from "@/components/CtaBand";
 
 const PAGE_URL = `${BASE_URL}/services`;
@@ -14,11 +14,11 @@ export const metadata: Metadata = {
   title: "Services & Pricing in USD",
   description: `Transparent USD pricing for websites (from ${WEBSITE_STARTING_PRICE}), mobile apps (from ${APP_STARTING_PRICE}), custom software, design and SEO. Free consultation and fixed quotes.`,
   alternates: { canonical: PAGE_URL },
-  openGraph: {
+  openGraph: withOg({
     title: "Services & Pricing | Genikode",
     description: "Transparent USD pricing for websites, mobile apps, custom software, design and SEO.",
     url: PAGE_URL,
-  },
+  }),
 };
 
 const groups: { heading: string; ids: string[] }[] = [

@@ -5,6 +5,7 @@ export const hiringPosts: PostInput[] = [
   // ─────────────────────────────────────────────── Freelancer vs agency
   {
     slug: "freelancer-vs-agency-vs-in-house",
+    updated: "2026-12-12",
     category: "hiring",
     metaTitle: "Freelancer vs Agency vs In-House Developer (2027)",
     metaDescription: "Freelancer vs agency vs in-house developers compared: cost, quality, risk, speed and continuity — and which option fits your website, app or software project.",
@@ -68,6 +69,7 @@ export const hiringPosts: PostInput[] = [
   // ─────────────────────────────────────────────── Fixed vs hourly
   {
     slug: "fixed-price-vs-hourly-development",
+    updated: "2026-12-12",
     category: "hiring",
     metaTitle: "Fixed Price vs Hourly Software Development: Pros & Cons",
     metaDescription: "Fixed-price vs time-and-materials (hourly) software development compared — risk, flexibility, cost control — and how to choose the right contract for your project.",
@@ -129,6 +131,7 @@ export const hiringPosts: PostInput[] = [
   // ─────────────────────────────────────────────── Hire RN developer cost
   {
     slug: "hire-react-native-developer-cost",
+    updated: "2026-12-12",
     category: "hiring",
     metaTitle: "How Much Does It Cost to Hire a React Native Developer?",
     metaDescription: `Cost to hire a React Native developer in 2027: hourly rates by region, freelance vs dedicated vs in-house, and what to check. Genikode: ${P.hourly} or ${P.dedicated}.`,
@@ -256,6 +259,7 @@ export const hiringPosts: PostInput[] = [
   // ─────────────────────────────────────────────── Why Pakistan
   {
     slug: "hire-software-developers-in-pakistan",
+    updated: "2026-12-12",
     category: "hiring",
     metaTitle: "Hiring Software Developers in Pakistan: A Buyer's Guide",
     metaDescription: "Why companies in the US, UK, Gulf and Europe hire software developers in Pakistan: rates, time-zone overlap, English communication, payments — and how to vet a studio.",
@@ -319,6 +323,7 @@ export const hiringPosts: PostInput[] = [
   // ─────────────────────────────────────────────── Why projects fail
   {
     slug: "why-software-projects-fail",
+    updated: "2026-12-12",
     category: "hiring",
     metaTitle: "Why Software Projects Fail (and How to Avoid It)",
     metaDescription: "The 8 most common reasons website, app and software projects fail — unclear scope, scope creep, no user input, poor communication — and the habits that prevent them.",

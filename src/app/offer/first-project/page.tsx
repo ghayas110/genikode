@@ -9,7 +9,7 @@ import {
   Smartphone,
   Tag,
 } from "lucide-react";
-import { BOOKING_URL } from "@/data/site";
+import { BOOKING_URL, withOg } from "@/data/site";
 import CouponCard from "./CouponCard";
 import { COUPON, OFFER_END_ISO, OFFER_PATH, OFFER_START, isOfferActive } from "./offer-config";
 
@@ -27,12 +27,12 @@ export async function generateMetadata(): Promise<Metadata> {
     alternates: { canonical: PAGE_URL },
     // Once the promotion has ended, keep the page reachable but out of the index.
     ...(isOfferActive() ? {} : { robots: { index: false, follow: true } }),
-    openGraph: {
+    openGraph: withOg({
       title: "10% Off Your First Website or App Project | Genikode",
       description:
         "Confirm your website, mobile app or custom software project before October 31 and get 10% off your first project.",
       url: PAGE_URL,
-    },
+    }),
   };
 }
 

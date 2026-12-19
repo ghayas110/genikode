@@ -5,6 +5,7 @@ export const webPostsA: PostInput[] = [
   // ─────────────────────────────────────────────── E-commerce website cost
   {
     slug: "ecommerce-website-cost",
+    updated: "2026-12-12",
     category: "web",
     metaTitle: "How Much Does an E-commerce Website Cost in 2027?",
     metaDescription: `E-commerce website cost in 2027: Shopify vs custom stores, what drives the price, and real USD ranges from ${P.webBusiness} for a small store to ${P.webApp} for custom builds.`,
@@ -71,6 +72,7 @@ export const webPostsA: PostInput[] = [
   // ─────────────────────────────────────────────── Website redesign cost
   {
     slug: "website-redesign-cost",
+    updated: "2026-12-12",
     category: "web",
     metaTitle: "How Much Does a Website Redesign Cost in 2027?",
     metaDescription: `What a website redesign costs in 2027, when to redesign versus refresh, and how to keep your Google rankings. Redesigns typically cost ${P.webStarter} to ${P.webBusiness}.`,
@@ -139,6 +141,7 @@ export const webPostsA: PostInput[] = [
   // ─────────────────────────────────────────────── Maintenance cost
   {
     slug: "website-maintenance-cost",
+    updated: "2026-12-12",
     category: "web",
     metaTitle: "Website Maintenance Cost per Month in 2027",
     metaDescription: "How much website maintenance costs per month in 2027, what a maintenance plan should include, and when pay-as-you-go makes more sense than a retainer.",
@@ -202,6 +205,7 @@ export const webPostsA: PostInput[] = [
   // ─────────────────────────────────────────────── How long to build
   {
     slug: "how-long-to-build-a-website",
+    updated: "2026-12-12",
     category: "web",
     metaTitle: "How Long Does It Take to Build a Website? (2027)",
     metaDescription: `How long it takes to build a website in 2027: ${P.webStarterTime} for a starter site, ${P.webBusinessTime} for a business site, ${P.webAppTime} for a web app — and what causes delays.`,
@@ -273,6 +277,7 @@ export const webPostsA: PostInput[] = [
   // ─────────────────────────────────────────────── Custom vs template
   {
     slug: "custom-website-vs-template",
+    updated: "2026-12-12",
     category: "web",
     metaTitle: "Custom Website vs Template: Which Is Right for You?",
     metaDescription: "Custom website vs template in 2027: costs, speed, SEO, flexibility and when each option makes sense for a small business or startup.",
@@ -336,6 +341,7 @@ export const webPostsA: PostInput[] = [
   // ─────────────────────────────────────────────── WordPress vs Next.js
   {
     slug: "wordpress-vs-nextjs",
+    updated: "2026-12-12",
     category: "web",
     metaTitle: "WordPress vs Next.js for a Business Website (2027)",
     metaDescription: "WordPress vs Next.js compared for business websites: speed, security, SEO, editing, maintenance and cost — and which one to choose in 2027.",
@@ -399,6 +405,7 @@ export const webPostsA: PostInput[] = [
   // ─────────────────────────────────────────────── Website vs web app
   {
     slug: "website-vs-web-app",
+    updated: "2026-12-12",
     category: "web",
     metaTitle: "Website vs Web App: What's the Difference? (2027)",
     metaDescription: `The difference between a website and a web application, with examples, and why it matters for cost: websites from ${P.webFrom}, web apps ${P.webApp}.`,

@@ -2,13 +2,18 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { industryPages } from "@/data/industryPages";
-import { BASE_URL } from "@/data/site";
+import { BASE_URL, withOg } from "@/data/site";
 import CtaBand from "@/components/CtaBand";
 
 export const metadata: Metadata = {
   title: "Industries – Custom Software by Sector",
   description: "Custom software for event venues, manufacturers, healthcare and retail — booking systems, ERP, clinic management and POS, built around your workflow.",
   alternates: { canonical: `${BASE_URL}/industries` },
+  openGraph: withOg({
+    title: "Industries – Custom Software by Sector | Genikode",
+    description: "Custom software for event venues, manufacturers, healthcare and retail — booking systems, ERP, clinic management and POS, built around your workflow.",
+    url: `${BASE_URL}/industries`,
+  }),
 };
 
 export default function IndustriesIndex() {

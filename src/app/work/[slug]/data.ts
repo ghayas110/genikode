@@ -8,6 +8,8 @@ export const projectsData: Record<string, any> = {
         image: "/images/work/cartonxpert.jpg",
         focus: "object-bottom",
         liveUrl: "https://cartonxpert.com",
+        // productAbout's first sentence alone is too short for a meta description.
+        metaDescription: "CartonXpert case study: Genikode built the carton maker's public website and private staff portal, so quote requests and orders live in one system.",
         technology: ["Next.js", "TypeScript", "MySQL", "Framer Motion"],
         year: "2026",
         productAbout:
@@ -89,6 +91,8 @@ export const projectsData: Record<string, any> = {
         liveUrl: "https://www.skylightballroom.com",
         technology: ["Next.js", "TypeScript", "MySQL"],
         year: "2025",
+        // Last date this case study's content changed (emitted as dateModified).
+        updated: "2026-12-12",
         productAbout:
             "Skylight Ballroom is an event venue with an in-house catering operation. We built a combined ballroom and catering management system that handles event bookings, hall availability, menu and package selection, guest counts, and kitchen coordination in one platform.",
         howWeStarted:

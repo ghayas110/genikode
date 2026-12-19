@@ -72,6 +72,7 @@ export const softwarePostsB: PostInput[] = [
   // ─────────────────────────────────────────────── ERP implementation
   {
     slug: "erp-implementation-steps",
+    updated: "2026-12-12",
     category: "software",
     metaTitle: "How to Implement an ERP Without Disrupting Your Business",
     metaDescription: "A step-by-step ERP implementation plan for small and mid-sized businesses: process mapping, phasing, data migration, training, parallel running and go-live.",
@@ -196,6 +197,7 @@ export const softwarePostsB: PostInput[] = [
   // ─────────────────────────────────────────────── Restaurant management
   {
     slug: "restaurant-management-system",
+    updated: "2026-12-12",
     category: "software",
     metaTitle: "Restaurant Management System: Features & Cost (2027)",
     metaDescription: `What a restaurant management system includes — POS, kitchen display, tables, inventory, staff and reports — and what a custom system costs (from ${P.swSingle}).`,
@@ -260,6 +262,7 @@ export const softwarePostsB: PostInput[] = [
   // ─────────────────────────────────────────────── Custom software cost
   {
     slug: "custom-software-development-cost",
+    updated: "2026-12-12",
     category: "software",
     metaTitle: "How Much Does Custom Software Development Cost? (2027)",
     metaDescription: `Custom software development cost in 2027: prices by project type, hourly rates, what drives cost, and how to budget — from ${P.swSingle} for a single business system.`,
@@ -330,6 +333,7 @@ export const softwarePostsB: PostInput[] = [
   // ─────────────────────────────────────────────── AI automation
   {
     slug: "business-automation-with-ai",
+    updated: "2026-12-12",
     category: "software",
     metaTitle: "How Small Businesses Can Use AI to Automate Work (2027)",
     metaDescription: "Practical ways small businesses can use AI and automation in 2027 — reports, reminders, document reading, support and data entry — and what has to be in place first.",

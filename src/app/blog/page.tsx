@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { CATEGORIES, getPost, PILLAR, postsInCategory } from "@/data/blog";
-import { BASE_URL, pageTitle } from "@/data/site";
+import { BASE_URL, pageTitle, withOg } from "@/data/site";
 import CtaBand from "@/components/CtaBand";
 
 const title = "Blog – Web Development, App & Software Costs Explained";
@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   title: pageTitle(title),
   description,
   alternates: { canonical: `${BASE_URL}/blog` },
-  openGraph: { title, description, url: `${BASE_URL}/blog` },
+  openGraph: withOg({ title, description, url: `${BASE_URL}/blog` }),
 };
 
 export default function BlogIndex() {
@@ -28,11 +28,14 @@ export default function BlogIndex() {
     description,
     url: `${BASE_URL}/blog`,
     publisher: { "@id": `${BASE_URL}/#organization` },
+    // The index changes whenever a post does, so its modified date is the newest post's.
+    dateModified: [pillar, ...sections.flatMap((s) => s.posts)].map((p) => p.updated).sort().at(-1),
     blogPost: [pillar, ...sections.flatMap((s) => s.posts)].map((p) => ({
       "@type": "BlogPosting",
       headline: p.h1,
       url: `${BASE_URL}/blog/${p.slug}`,
       datePublished: p.published,
+      dateModified: p.updated,
     })),
   };
 

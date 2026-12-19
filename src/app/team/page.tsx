@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import CtaBand from "@/components/CtaBand";
+import { withOg } from "@/data/site";
 
 const baseUrl = "https://genikode.com";
 
@@ -34,11 +35,11 @@ export const metadata: Metadata = {
   description:
     "Meet the senior team behind Genikode, led by Ghayas Ali and Kisa Ghayas, building websites and mobile apps for clients worldwide.",
   alternates: { canonical: `${baseUrl}/team` },
-  openGraph: {
+  openGraph: withOg({
     title: "About the Team | Genikode",
     description: "Meet the senior team building software for Genikode clients worldwide.",
     url: `${baseUrl}/team`,
-  },
+  }),
 };
 
 const teamSchema = {

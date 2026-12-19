@@ -7,6 +7,7 @@ import { P, regionalRates } from "./prices";
 export const pillarPosts: PostInput[] = [
   {
     slug: "web-development-cost",
+    updated: "2026-12-12",
     category: "web",
     metaTitle: "Web Development Cost in 2027: Prices & Average Pricing",
     metaDescription: `How much does web development cost in 2027? Real web development prices in USD: websites from ${P.webFrom}, business sites ${P.webBusiness}, web apps ${P.webApp}, plus averages and hidden costs.`,

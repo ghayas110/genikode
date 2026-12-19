@@ -176,7 +176,7 @@ export const guides: Guide[] = [
     shortAnswer:
       "To outsource software development successfully: define a clear scope, choose the right engagement model (fixed-price, dedicated team or hourly), vet partners on live products and references, start with a small paid milestone, keep your code and accounts in your own name from day one, and agree a daily overlap window and communication routine upfront.",
     published: PUBLISHED,
-    updated: PUBLISHED,
+    updated: "2026-12-12",
     readMinutes: 10,
     sections: [
       {

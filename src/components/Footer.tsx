@@ -38,8 +38,8 @@ const groups = [
 ];
 
 const socials = [
-  { name: "LinkedIn", href: "https://linkedin.com/company/genikode" },
-  { name: "Instagram", href: "https://instagram.com/thegenikode" },
+  { name: "LinkedIn", href: "https://www.linkedin.com/company/genikode/" },
+  { name: "Instagram", href: "https://www.instagram.com/thegenikode/" },
   { name: "X", href: "https://x.com/genikode" },
 ];
 

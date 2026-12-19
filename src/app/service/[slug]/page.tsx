@@ -6,7 +6,7 @@ import { getServiceFaqs } from "@/data/faqs";
 import RelatedLinks from "@/components/RelatedLinks";
 import PricingTiers from "@/components/PricingTiers";
 import { getPricingForServiceSlug, pricingOffers } from "@/data/pricing";
-import { BASE_URL, trimDescription } from "@/data/site";
+import { BASE_URL, trimDescription, withOg } from "@/data/site";
 import CtaBand from "@/components/CtaBand";
 
 // Pre-render every service page as static HTML at build time so Google can crawl
@@ -24,10 +24,10 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     // Root layout applies the "%s | Genikode" template, so keep the brand out here
     // (otherwise the title doubles: "… | Genikode | Genikode").
     title: `${service.title} Services`,
-    description: trimDescription(service.overview),
-    openGraph: {
+    description: service.metaDescription ?? trimDescription(service.overview),
+    openGraph: withOg({
       title: `${service.title} | Genikode Elite Services`,
-      description: trimDescription(service.overview),
+      description: service.metaDescription ?? trimDescription(service.overview),
       url: `https://genikode.com/service/${slug}`,
       images: [
         {
@@ -37,7 +37,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
            alt: `${service.title} by Genikode`
         }
       ]
-    },
+    }),
     alternates: {
       canonical: `https://genikode.com/service/${slug}`
     }

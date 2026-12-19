@@ -3,13 +3,14 @@ import Image from "next/image";
 import Link from "next/link";
 import { Linkedin, Instagram } from "lucide-react";
 import CtaBand from "@/components/CtaBand";
+import { withOg } from "@/data/site";
 
 const baseUrl = "https://genikode.com";
 const founderId = `${baseUrl}/#founder`;
 
 const sameAs = [
-  "https://linkedin.com/company/genikode",
-  "https://instagram.com/thegenikode",
+  "https://www.linkedin.com/company/genikode/",
+  "https://www.instagram.com/thegenikode/",
   "https://x.com/genikode",
 ];
 
@@ -27,13 +28,13 @@ export const metadata: Metadata = {
   description:
     "Meet Ghayas Ali, founder and CEO of Genikode, a software development company building websites and mobile apps for clients worldwide.",
   alternates: { canonical: `${baseUrl}/founder` },
-  openGraph: {
+  openGraph: withOg({
     title: "Ghayas Ali — Founder & CEO of Genikode",
     description:
       "Meet Ghayas Ali, founder and CEO of Genikode, building web and mobile products for clients worldwide.",
     url: `${baseUrl}/founder`,
     images: [{ url: "/images/team/ghayas.png", width: 800, height: 800, alt: "Ghayas Ali, Founder of Genikode" }],
-  },
+  }),
 };
 
 const personSchema = {
@@ -103,10 +104,10 @@ export default function FounderPage() {
               businesses around the world.
             </p>
             <div className="mt-8 flex flex-wrap gap-4">
-              <a href="https://linkedin.com/company/genikode" target="_blank" rel="noopener noreferrer" className="btn btn-secondary">
+              <a href="https://www.linkedin.com/company/genikode/" target="_blank" rel="noopener noreferrer" className="btn btn-secondary">
                 <Linkedin className="w-4 h-4" /> LinkedIn
               </a>
-              <a href="https://instagram.com/thegenikode" target="_blank" rel="noopener noreferrer" className="btn btn-secondary">
+              <a href="https://www.instagram.com/thegenikode/" target="_blank" rel="noopener noreferrer" className="btn btn-secondary">
                 <Instagram className="w-4 h-4" /> Instagram
               </a>
               <Link href="/contact" className="btn btn-primary">

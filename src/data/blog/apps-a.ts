@@ -5,6 +5,7 @@ export const appPostsA: PostInput[] = [
   // ─────────────────────────────────────────────── How long to build an app
   {
     slug: "how-long-to-build-an-app",
+    updated: "2026-12-12",
     category: "apps",
     metaTitle: "How Long Does It Take to Build an App? (2027 Timeline)",
     metaDescription: `How long app development takes in 2027: ${P.appMvpTime} for an MVP, ${P.appBusinessTime} for a business app, ${P.appComplexTime} for complex platforms — stage by stage.`,
@@ -70,6 +71,7 @@ export const appPostsA: PostInput[] = [
   // ─────────────────────────────────────────────── RN vs Flutter
   {
     slug: "react-native-vs-flutter",
+    updated: "2026-12-12",
     category: "apps",
     metaTitle: "React Native vs Flutter in 2027: Which Should You Choose?",
     metaDescription: "React Native vs Flutter compared for 2027: performance, development cost, hiring, web sharing and ecosystem — and which cross-platform framework suits your app.",
@@ -132,6 +134,7 @@ export const appPostsA: PostInput[] = [
   // ─────────────────────────────────────────────── RN vs native
   {
     slug: "react-native-vs-native-apps",
+    updated: "2026-12-12",
     category: "apps",
     metaTitle: "React Native vs Native App Development: Cost & Trade-offs",
     metaDescription: "Cross-platform React Native vs native Swift and Kotlin apps: cost, speed to market, performance, and when you truly need fully native development.",
@@ -358,6 +361,7 @@ export const appPostsA: PostInput[] = [
   // ─────────────────────────────────────────────── Food delivery app
   {
     slug: "food-delivery-app-cost",
+    updated: "2026-12-12",
     category: "apps",
     metaTitle: "How Much Does a Food Delivery App Cost to Build? (2027)",
     metaDescription: `Food delivery app development cost in 2027: customer, restaurant and rider apps, admin panel, features and timeline. Single-restaurant apps from ${P.appMvp}; marketplaces ${P.appComplex}.`,
@@ -423,6 +427,7 @@ export const appPostsA: PostInput[] = [
   // ─────────────────────────────────────────────── Booking app
   {
     slug: "booking-app-cost",
+    updated: "2026-12-12",
     category: "apps",
     metaTitle: "How Much Does an Appointment Booking App Cost? (2027)",
     metaDescription: `Appointment booking app cost in 2027 for salons, clinics, gyms and consultants: features, integrations and prices from ${P.appMvp} to ${P.appBusiness}.`,

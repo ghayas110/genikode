@@ -149,6 +149,8 @@ export const servicesData: Record<string, any> = {
         heroImage: "/images/agency/agency_2.png",
         subtitle: "Hyper-realistic rendering and modeling.",
         overview: "Elevate your product presentation with photorealistic 3D rendering and immersive interactive models.",
+        // overview is too short for a meta description (Ahrefs wants 110+ characters).
+        metaDescription: "Photorealistic 3D rendering and interactive 3D models that show your product better than flat photos, with full control over lighting and camera angles.",
         approach: "Instead of flat photography, we utilize advanced 3D software to build environments and products from scratch. This allows for impossible camera angles, perfect lighting control, and high-end luxury aesthetic generation.",
         offerings: [
             { title: "Product Rendering", desc: "Hyper-realistic asset creation for e-commerce." },

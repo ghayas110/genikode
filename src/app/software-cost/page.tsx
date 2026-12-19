@@ -5,7 +5,7 @@ import { ArrowRight } from "lucide-react";
 import CtaBand from "@/components/CtaBand";
 import { P } from "@/data/blog/prices";
 import { formatTierPrice, getPricing } from "@/data/pricing";
-import { BASE_URL, BOOKING_URL, pageTitle } from "@/data/site";
+import { BASE_URL, BOOKING_URL, pageTitle, withOg } from "@/data/site";
 
 const PAGE_URL = `${BASE_URL}/software-cost`;
 const title = "How Much Does Software Cost? 2027 Price Guide";
@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   title: pageTitle(title),
   description,
   alternates: { canonical: PAGE_URL },
-  openGraph: { title, description, url: PAGE_URL },
+  openGraph: withOg({ title, description, url: PAGE_URL }),
 };
 
 // Real client and portfolio work. The pictures show the kind of product, not the price of that project.

@@ -1,12 +1,42 @@
+import type { Metadata } from "next";
+
 // Shared site constants.
 export const BASE_URL = "https://genikode.com";
+
+type OpenGraph = NonNullable<Metadata["openGraph"]>;
+
+/** Default share image (1200x630) used when a page has no image of its own. */
+export const DEFAULT_OG_IMAGE = {
+  url: "/og-image.jpg",
+  width: 1200,
+  height: 630,
+  alt: "Genikode Official Banner",
+};
+
+/**
+ * Page Open Graph tags. Next.js replaces the root layout's openGraph object
+ * instead of merging it, so a page that sets only title/description/url loses
+ * og:type, og:image and og:site_name. This fills those back in; anything the
+ * page passes (type "article", its own images) wins.
+ */
+export function withOg(og: OpenGraph): OpenGraph {
+  return {
+    type: "website",
+    siteName: "Genikode",
+    locale: "en_US",
+    images: [DEFAULT_OG_IMAGE],
+    ...og,
+  } as OpenGraph;
+}
 
 // Google Calendar appointment page for free consultations. Bookings land here
 // directly, so they don't depend on the contact-form email API.
 export const BOOKING_URL =
-  "https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ0hcu4p_LLATLlT5yM1Q3eSxMNjJGa1prIZn_shDrxOfNtoCCOhugrMgRnFDFwTh0AXJFTGMvNJ";
+  "https://calendar.google.com/calendar/appointments/schedules/AcZssZ0hcu4p_LLATLlT5yM1Q3eSxMNjJGa1prIZn_shDrxOfNtoCCOhugrMgRnFDFwTh0AXJFTGMvNJ";
 
-export const WHATSAPP_URL = "https://wa.me/923002661456";
+// Linked directly to where wa.me redirects, so the site doesn't link to a
+// redirect (flagged by Ahrefs). Opens the app on phones, WhatsApp Web elsewhere.
+export const WHATSAPP_URL = "https://api.whatsapp.com/send/?phone=923002661456";
 export const PHONE = { label: "+92 300 2661456", href: "tel:+923002661456" };
 export const EMAIL = "info@genikode.com";
 

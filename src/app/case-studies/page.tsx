@@ -5,6 +5,7 @@ import { ArrowUpRight } from "lucide-react";
 import { projectsData } from "@/app/work/[slug]/data";
 import CtaBand from "@/components/CtaBand";
 import TextCover from "@/components/TextCover";
+import { withOg } from "@/data/site";
 
 const baseUrl = "https://genikode.com";
 
@@ -32,11 +33,11 @@ export const metadata: Metadata = {
   description:
     "Case studies of websites, mobile apps and custom software built by Genikode for clients worldwide, across fintech, healthcare, education and retail.",
   alternates: { canonical: `${baseUrl}/case-studies` },
-  openGraph: {
+  openGraph: withOg({
     title: "Case Studies | Genikode",
     description: "Real products, real clients, real outcomes — explore Genikode's work.",
     url: `${baseUrl}/case-studies`,
-  },
+  }),
 };
 
 const collectionSchema = {

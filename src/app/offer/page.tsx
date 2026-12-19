@@ -5,6 +5,7 @@ import { Check } from "lucide-react";
 import Link from "next/link";
 import { BOOKING_URL } from "@/data/site";
 import { WEBSITE_STARTING_PRICE } from "@/data/pricing";
+import { productSchema } from "./product-schema";
 
 
 export default function OfferPage() {
@@ -172,6 +173,10 @@ export default function OfferPage() {
           </form>
         )}
       </div>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(productSchema) }}
+      />
     </main>
   );
 }

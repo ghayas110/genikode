@@ -239,6 +239,7 @@ export const softwarePostsA: PostInput[] = [
   // ─────────────────────────────────────────────── Clinic software
   {
     slug: "clinic-management-software-cost",
+    updated: "2026-12-12",
     category: "software",
     metaTitle: "How Much Does Clinic Management Software Cost? (2027)",
     metaDescription: `Custom clinic management software cost in 2027: appointments, patient records, billing and prescriptions — features, data security and prices from ${P.swSingle}.`,
@@ -299,6 +300,7 @@ export const softwarePostsA: PostInput[] = [
   // ─────────────────────────────────────────────── Inventory software
   {
     slug: "inventory-management-software-cost",
+    updated: "2026-12-12",
     category: "software",
     metaTitle: "How Much Does Inventory Management Software Cost? (2027)",
     metaDescription: `Custom inventory management software cost in 2027: stock tracking, warehouses, barcodes, purchasing and integrations — features and prices from ${P.swSingle}.`,
@@ -362,6 +364,7 @@ export const softwarePostsA: PostInput[] = [
   // ─────────────────────────────────────────────── Event venue software
   {
     slug: "event-venue-booking-software",
+    updated: "2026-12-12",
     category: "software",
     metaTitle: "Banquet Hall & Event Venue Booking Software Guide (2027)",
     metaDescription: `What event venue and banquet hall booking software should do, custom vs off-the-shelf, and what it costs — custom systems from ${P.swSingle}.`,

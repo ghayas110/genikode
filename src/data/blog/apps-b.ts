@@ -5,6 +5,7 @@ export const appPostsB: PostInput[] = [
   // ─────────────────────────────────────────────── Publishing to stores
   {
     slug: "publish-app-app-store-google-play",
+    updated: "2026-12-12",
     category: "apps",
     metaTitle: "How to Publish an App on the App Store & Google Play (2027)",
     metaDescription: "Step-by-step guide to publishing an app on the Apple App Store and Google Play in 2027: accounts, fees, review times, testing rules and common rejection reasons.",
@@ -69,6 +70,7 @@ export const appPostsB: PostInput[] = [
   // ─────────────────────────────────────────────── Validate an idea
   {
     slug: "validate-app-idea",
+    updated: "2026-12-12",
     category: "apps",
     metaTitle: "How to Validate an App Idea Before You Build (2027)",
     metaDescription: "Seven practical ways to validate an app idea before spending on development — interviews, landing pages, prototypes and pre-sales — and what counts as real validation.",
@@ -119,6 +121,7 @@ export const appPostsB: PostInput[] = [
   // ─────────────────────────────────────────────── Monetization
   {
     slug: "app-monetization-models",
+    updated: "2026-12-12",
     category: "apps",
     metaTitle: "How Do Apps Make Money? 7 Monetization Models (2027)",
     metaDescription: "The seven main ways apps make money — subscriptions, in-app purchases, ads, commissions, paid apps, freemium and B2B licensing — and how each affects your build.",
@@ -183,6 +186,7 @@ export const appPostsB: PostInput[] = [
   // ─────────────────────────────────────────────── PWA vs native
   {
     slug: "pwa-vs-native-app",
+    updated: "2026-12-12",
     category: "apps",
     metaTitle: "PWA vs Native App: Which Should Your Business Build?",
     metaDescription: "Progressive web app vs mobile app in 2027: cost, features, app store presence, push notifications and offline use — and when a PWA is enough.",
@@ -245,6 +249,7 @@ export const appPostsB: PostInput[] = [
   // ─────────────────────────────────────────────── AI in apps
   {
     slug: "add-ai-to-your-app-cost",
+    updated: "2026-12-12",
     category: "apps",
     metaTitle: "How Much Does It Cost to Add AI to an App? (2027)",
     metaDescription: "What it costs to add AI features — chatbots, smart search, summaries, document reading — to an app or website in 2027: build cost, monthly AI usage costs and risks.",
@@ -308,6 +313,7 @@ export const appPostsB: PostInput[] = [
   // ─────────────────────────────────────────────── Backend
   {
     slug: "does-my-app-need-a-backend",
+    updated: "2026-12-12",
     category: "apps",
     metaTitle: "Does My App Need a Backend? Backend Explained Simply",
     metaDescription: "What an app backend is, when your mobile app needs one, the options (custom Node.js, BaaS), costs and why the admin panel matters as much as the app.",
@@ -368,6 +374,7 @@ export const appPostsB: PostInput[] = [
   // ─────────────────────────────────────────────── Marketplace app
   {
     slug: "marketplace-app-cost",
+    updated: "2026-12-12",
     category: "apps",
     metaTitle: "How Much Does a Marketplace App Cost to Build? (2027)",
     metaDescription: `Marketplace app development cost in 2027 — services, rentals or multi-vendor commerce: features, payments, trust and safety, timelines and prices from ${P.appComplex}.`,

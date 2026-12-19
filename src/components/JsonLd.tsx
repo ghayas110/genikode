@@ -6,8 +6,8 @@ const TELEPHONE = "+92-300-2661456";
 
 // Company social profiles. Also reused as the founder's sameAs (per project decision).
 const sameAs = [
-  "https://linkedin.com/company/genikode",
-  "https://instagram.com/thegenikode",
+  "https://www.linkedin.com/company/genikode/",
+  "https://www.instagram.com/thegenikode/",
   "https://x.com/genikode",
 ];
 

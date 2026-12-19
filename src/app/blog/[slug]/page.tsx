@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import GuidePage from "@/components/GuidePage";
 import { getPost, morePosts, posts } from "@/data/blog";
-import { BASE_URL, pageTitle } from "@/data/site";
+import { BASE_URL, pageTitle, withOg } from "@/data/site";
 
 export function generateStaticParams() {
   return posts.map((p) => ({ slug: p.slug }));
@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     keywords: post.keywords,
     alternates: { canonical: url },
     authors: [{ name: "Ghayas Ali", url: `${BASE_URL}/founder` }],
-    openGraph: {
+    openGraph: withOg({
       type: "article",
       title: post.metaTitle,
       description: post.metaDescription,
@@ -29,7 +29,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       publishedTime: post.published,
       modifiedTime: post.updated,
       section: post.category,
-    },
+    }),
   };
 }
 

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import Link from "next/link";
-import { BASE_URL, EMAIL } from "@/data/site";
+import { BASE_URL, EMAIL, withOg } from "@/data/site";
 
 const PAGE_URL = `${BASE_URL}/terms`;
 const description =
@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   title: "Terms of Use",
   description,
   alternates: { canonical: PAGE_URL },
-  openGraph: { title: "Terms of Use | Genikode", description, url: PAGE_URL },
+  openGraph: withOg({ title: "Terms of Use | Genikode", description, url: PAGE_URL }),
 };
 
 const External = ({ href, children }: { href: string; children: ReactNode }) => (

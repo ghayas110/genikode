@@ -5,6 +5,7 @@ export const webPostsB: PostInput[] = [
   // ─────────────────────────────────────────────── Website speed
   {
     slug: "website-speed-and-sales",
+    updated: "2026-12-12",
     category: "web",
     metaTitle: "Why Is My Website Slow? How Speed Affects Sales & SEO",
     metaDescription: "Why websites are slow, how page speed affects sales and Google rankings, what Core Web Vitals mean, and the fixes that make the biggest difference.",
@@ -71,6 +72,7 @@ export const webPostsB: PostInput[] = [
   // ─────────────────────────────────────────────── SEO-friendly checklist
   {
     slug: "seo-friendly-website-checklist",
+    updated: "2026-12-12",
     category: "web",
     metaTitle: "What Makes a Website SEO-Friendly? 2027 Checklist",
     metaDescription: "A practical checklist of what makes a website SEO-friendly in 2027: structure, speed, titles, schema, internal links, mobile and content — and what to ask your developer.",
@@ -193,6 +195,7 @@ export const webPostsB: PostInput[] = [
   // ─────────────────────────────────────────────── Project brief
   {
     slug: "website-project-brief",
+    updated: "2026-12-12",
     category: "web",
     metaTitle: "How to Write a Website Brief (Free Template) | 2027",
     metaDescription: "How to write a website brief that gets accurate quotes: the 10 sections to include, with a free template you can copy before contacting web developers.",
@@ -381,6 +384,7 @@ export const webPostsB: PostInput[] = [
   // ─────────────────────────────────────────────── AI search
   {
     slug: "website-for-ai-search",
+    updated: "2026-12-12",
     category: "web",
     metaTitle: "How to Get Your Website Into AI Search Answers (2027)",
     metaDescription: "How to make your website show up in AI search — Google AI Overviews, ChatGPT, Perplexity and Gemini — with clear answers, structured data and crawlable pages.",
@@ -440,6 +444,7 @@ export const webPostsB: PostInput[] = [
   // ─────────────────────────────────────────────── Hourly rates
   {
     slug: "web-developer-hourly-rates",
+    updated: "2026-12-12",
     category: "web",
     metaTitle: "Web Developer Hourly Rates by Country in 2027",
     metaDescription: `Web developer hourly rates by country in 2027 — US, UK, Europe, Latin America and South Asia — and how to compare hourly and fixed-price quotes. Genikode: ${P.hourly}.`,

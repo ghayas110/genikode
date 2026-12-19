@@ -1,16 +1,16 @@
 import ContactPanel from "@/components/ContactPanel";
 import LocationMap, { MAPS_LINK } from "@/components/LocationMap";
-import { EMAIL, PHONE } from "@/data/site";
+import { EMAIL, PHONE, withOg } from "@/data/site";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Contact Us – Get a Free Project Quote",
   description: "Tell us about your website, app or software project. Free consultation and a clear USD quote, wherever you are in the world.",
-  openGraph: {
+  openGraph: withOg({
     title: "Contact Genikode | Elite Digital Agency",
     description: "Let's chat and build something beautiful. Start a project with Genikode today.",
     url: "https://genikode.com/contact",
-  },
+  }),
   alternates: {
     canonical: "https://genikode.com/contact",
   }
