@@ -14,6 +14,7 @@ import { softwarePostsB } from "./software-b";
 import { hiringPosts } from "./hiring";
 import { planningPosts } from "./planning";
 import { costPosts } from "./costs";
+import { queryPosts } from "./queries";
 
 export { CATEGORIES };
 export type { CategoryId };
@@ -57,6 +58,33 @@ function countWords(p: Pick<Guide, "intro" | "shortAnswer" | "faqs"> & { section
   }
   for (const f of p.faqs) parts.push(f.question, f.answer);
   return parts.join(" ").split(/\s+/).filter(Boolean).length;
+}
+
+
+/**
+ * House style: no em or en dashes in visible copy. Number ranges become "x to y"
+ * and dash asides become commas. Applied to every string in a post (not hrefs).
+ */
+function undash(text: string): string {
+  if (/^\s*[\u2013\u2014]\s*$/.test(text)) return "None";
+  return text
+    .replace(/(\d[\d,.]*[%k+]?)\s*[\u2013\u2014]\s*(?=\$?\d)/g, "$1 to ")
+    .replace(/\s*\u2014\s*/g, ", ")
+    .replace(/\s+\u2013\s+/g, ", ")
+    .replace(/\u2013/g, "-")
+    .replace(/,\s*,/g, ",")
+    .replace(/,\s*([.:;?!)])/g, "$1")
+    // "$400 to $1,000 to $1,000 to $2,500" (a range of two price tiers) reads as "$400 to $2,500".
+    .replace(/(\$[\d,]+) to \$[\d,]+ to \$[\d,]+ to (\$[\d,]+)/g, "$1 to $2");
+}
+
+function deepUndash<T>(value: T, key = ""): T {
+  if (typeof value === "string") return (key === "href" || key === "slug" || key === "id" ? value : undash(value)) as T;
+  if (Array.isArray(value)) return value.map((v) => deepUndash(v)) as T;
+  if (value && typeof value === "object") {
+    return Object.fromEntries(Object.entries(value).map(([k, v]) => [k, deepUndash(v, k)])) as T;
+  }
+  return value;
 }
 
 function withRelated(category: CategoryId, slug: string, related?: { title: string; href: string }[]) {
@@ -116,7 +144,7 @@ const fromGuide = (g: Guide): BlogPost => {
   };
 };
 
-export const posts: BlogPost[] = [
+export const posts: BlogPost[] = ([
   ...pillarPosts.map(normalize),
   ...guides.map(fromGuide),
   ...[
@@ -129,8 +157,9 @@ export const posts: BlogPost[] = [
     ...hiringPosts,
     ...planningPosts,
     ...costPosts,
+    ...queryPosts,
   ].map(normalize),
-];
+] as BlogPost[]).map((p) => deepUndash(p));
 
 // Fail the build on duplicate slugs rather than silently shadowing a post.
 {

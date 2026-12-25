@@ -58,7 +58,7 @@ export const webPostsA: PostInput[] = [
       {
         heading: "How Genikode builds online stores",
         paragraphs: [
-          "We start by asking how you actually sell — not which platform is fashionable. Many clients are best served by a hosted store with a fast, custom design; some need a Next.js storefront connected to their own inventory or ERP. You get a fixed USD quote either way, and the store, domain and payment accounts are set up in your name.",
+          "I start by asking how you actually sell — not which platform is fashionable. Many clients are best served by a hosted store with a fast, custom design; some need a Next.js storefront connected to their own inventory or ERP. You get a fixed USD quote either way, and the store, domain and payment accounts are set up in your name.",
         ],
       },
     ],
@@ -127,7 +127,7 @@ export const webPostsA: PostInput[] = [
       {
         heading: "How Genikode handles redesigns",
         paragraphs: [
-          "Every Genikode redesign starts with a redirect and SEO map, so the pages that already bring you customers keep their rankings. We rebuild on Next.js for speed, keep the URLs that matter, and give you a fixed price before work starts.",
+          "Every Genikode redesign starts with a redirect and SEO map, so the pages that already bring you customers keep their rankings. I rebuild on Next.js for speed, keep the URLs that matter, and give you a fixed price before work starts.",
         ],
       },
     ],
@@ -191,7 +191,7 @@ export const webPostsA: PostInput[] = [
       {
         heading: "Maintenance at Genikode",
         paragraphs: [
-          `Genikode websites are built with Next.js and very few plugins, so most clients don't need a monthly plan at all. When you need changes, we quote them at ${P.hourly} or as a small fixed price, and stores and web apps can have a monthly arrangement with monitoring.`,
+          `Genikode websites are built with Next.js and very few plugins, so most clients don't need a monthly plan at all. When you need changes, I quote them at ${P.hourly} or as a small fixed price, and stores and web apps can have a monthly arrangement with monitoring.`,
         ],
       },
     ],
@@ -263,7 +263,7 @@ export const webPostsA: PostInput[] = [
       {
         heading: "Genikode's delivery approach",
         paragraphs: [
-          "We agree a milestone plan before starting and show you working pages every week, so you always know where the project stands. If something on our side slips, we tell you early — not on the deadline day.",
+          "I agree a milestone plan before starting and show you working pages every week, so you always know where the project stands. If something on my side slips, I tell you early — not on the deadline day.",
         ],
       },
     ],
@@ -391,7 +391,7 @@ export const webPostsA: PostInput[] = [
       {
         heading: "Why Genikode builds with Next.js",
         paragraphs: [
-          "We build most sites with Next.js because it gives clients fast, secure websites that search engines and AI tools read easily, and it lets the site grow into a web app without starting over. If WordPress is genuinely the better fit for you, we'll say so on the first call.",
+          "I build most sites with Next.js because it gives clients fast, secure websites that search engines and AI tools read easily, and it lets the site grow into a web app without starting over. If WordPress is genuinely the better fit for you, I'll say so on the first call.",
         ],
       },
     ],
@@ -452,7 +452,7 @@ export const webPostsA: PostInput[] = [
       {
         heading: "How Genikode can help",
         paragraphs: [
-          `We build both. On a free call we'll tell you which one you actually need, and if it's a web app, we can help you define a smaller first version so you launch at the short end of the usual ${P.webAppTime} instead of waiting for everything at once.`,
+          `I build both. On a free call I'll tell you which one you actually need, and if it's a web app, I can help you define a smaller first version so you launch at the short end of the usual ${P.webAppTime} instead of waiting for everything at once.`,
         ],
       },
     ],
@@ -538,7 +538,7 @@ export const webPostsA: PostInput[] = [
       {
         heading: "Building your SaaS with Genikode",
         paragraphs: [
-          `We help founders cut the first version down to what proves the idea, build it in milestones with Next.js and Node.js, and keep billing, data and code in the founder's own accounts. If you need ongoing work after launch, you can continue on a fixed-scope basis or with a dedicated developer at ${P.dedicated}.`,
+          `I help founders cut the first version down to what proves the idea, build it in milestones with Next.js and Node.js, and keep billing, data and code in the founder's own accounts. If you need ongoing work after launch, you can continue on a fixed-scope basis or with a dedicated developer at ${P.dedicated}.`,
         ],
       },
     ],
@@ -619,11 +619,12 @@ export const webPostsA: PostInput[] = [
       {
         heading: "Landing pages by Genikode",
         paragraphs: [
-          "We design landing pages around a single action, build them to load fast on mobile, connect the form to the tools you already use and set up analytics so you can see conversions from day one. You get a fixed price before we start.",
+          "I design landing pages around a single action, build them to load fast on mobile, connect the form to the tools you already use and set up analytics so you can see conversions from day one. You get a fixed price before I start.",
         ],
       },
     ],
     faqs: [
+      { question: "What is a good cost per landing page?", answer: `Under $200 is reasonable for a template you set up yourself while testing an offer. For a custom page built to convert, expect to start from ${P.webFrom}. Judge it by cost per lead: a page that converts twice as well halves what you pay for each enquiry.` },
       { question: "How much should I pay for a landing page?", answer: `Use a template under $200 while you are testing an idea. Once you pay for traffic, a custom page from ${P.webFrom} is usually worth it, because every visitor costs you money.` },
       { question: "How long does a landing page take?", answer: "Usually one to two weeks, including design, copy and revisions, if the offer is clear." },
       { question: "Can a landing page rank on Google?", answer: "It can, but landing pages are usually built for paid or social traffic. For organic search, a fuller page with more content often performs better." },

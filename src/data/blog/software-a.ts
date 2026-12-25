@@ -64,7 +64,7 @@ export const softwarePostsA: PostInput[] = [
       {
         heading: "Custom ERP by Genikode",
         paragraphs: [
-          "We start by mapping how your business really runs — every handover, approval and spreadsheet — and design the system around it. Modules are delivered in milestones, staff are trained, and your data and code stay in your own accounts.",
+          "I start by mapping how your business really runs — every handover, approval and spreadsheet — and design the system around it. Modules are delivered in milestones, staff are trained, and your data and code stay in your own accounts.",
         ],
       },
     ],
@@ -131,7 +131,7 @@ export const softwarePostsA: PostInput[] = [
       {
         heading: "Honest advice from Genikode",
         paragraphs: [
-          "If an off-the-shelf tool fits you, we'll say so — it's cheaper. When it doesn't, we build a system around your workflow in phases, so you're never paying for a big-bang implementation that may not work.",
+          "If an off-the-shelf tool fits you, I'll say so — it's cheaper. When it doesn't, I build a system around your workflow in phases, so you're never paying for a big-bang implementation that may not work.",
         ],
       },
     ],
@@ -219,7 +219,7 @@ export const softwarePostsA: PostInput[] = [
       {
         heading: "POS systems by Genikode",
         paragraphs: [
-          "We build POS systems as web or desktop apps with offline support, syncing to a Node.js and PostgreSQL backend with live dashboards. You'll get a fixed quote and a phased rollout, starting with one branch before expanding.",
+          "I build POS systems as web or desktop apps with offline support, syncing to a Node.js and PostgreSQL backend with live dashboards. You'll get a fixed quote and a phased rollout, starting with one branch before expanding.",
         ],
       },
     ],
@@ -229,7 +229,7 @@ export const softwarePostsA: PostInput[] = [
       { question: "Does a custom POS handle card payments?", answer: "Yes, through a payment terminal provider that integrates with the software." },
       { question: "How long does a POS take to build?", answer: `Typically ${P.swSingleTime} for a single-location system.` },
     ],
-    related: [POS, PRICING],
+    related: [{ title: "What is the total cost of owning a POS system?", href: "/blog/pos-total-cost-of-ownership" }, POS, PRICING],
     sources: [
       { title: "Square: point of sale pricing", href: "https://squareup.com/us/en/point-of-sale/software/pricing" },
       { title: "NerdWallet: Square fees and hardware", href: "https://www.nerdwallet.com/business/software/learn/square-fees" },
@@ -279,13 +279,13 @@ export const softwarePostsA: PostInput[] = [
       {
         heading: "Designed for busy staff",
         paragraphs: [
-          "The best clinic software is the one staff actually use. We design screens with reception and doctors so the most common tasks — check in, view history, write a prescription — take a few taps.",
+          "The best clinic software is the one staff actually use. I design screens with reception and doctors so the most common tasks — check in, view history, write a prescription — take a few taps.",
         ],
       },
       {
         heading: "Healthcare software by Genikode",
         paragraphs: [
-          "We build clinic systems and healthcare websites with secure access controls and phased rollouts, starting with appointments and records. You get a fixed quote, staff training at launch, and full ownership of your data.",
+          "I build clinic systems and healthcare websites with secure access controls and phased rollouts, starting with appointments and records. You get a fixed quote, staff training at launch, and full ownership of your data.",
         ],
       },
     ],
@@ -349,14 +349,14 @@ export const softwarePostsA: PostInput[] = [
       {
         heading: "Inventory systems by Genikode",
         paragraphs: [
-          "We design inventory systems around your products and locations, with barcode scanning and mobile screens for the warehouse floor. Data migration from your spreadsheets is part of the project.",
+          "I design inventory systems around your products and locations, with barcode scanning and mobile screens for the warehouse floor. Data migration from your spreadsheets is part of the project.",
         ],
       },
     ],
     faqs: [
       { question: "Can staff use phones to scan stock?", answer: "Yes. Phone cameras or rugged scanners can both be supported." },
       { question: "Will it sync with my online store?", answer: "Usually yes, if the store platform has an API." },
-      { question: "How do we move from spreadsheets?", answer: "We clean and import your existing data, then run a stock count to confirm starting levels." },
+      { question: "How do we move from spreadsheets?", answer: "I clean and import your existing data, then run a stock count to confirm starting levels." },
     ],
     related: [ERP, POS, PRICING],
   },
@@ -411,7 +411,7 @@ export const softwarePostsA: PostInput[] = [
       {
         heading: "Venue systems by Genikode",
         paragraphs: [
-          "We've built venue websites and back-office booking systems where each event carries the hall, date, package, guest count and menu together. See our case studies, then book a call to scope one for your venue.",
+          "I've built venue websites and back-office booking systems where each event carries the hall, date, package, guest count and menu together. See my case studies, then book a call to scope one for your venue.",
         ],
       },
     ],

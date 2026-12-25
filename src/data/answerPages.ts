@@ -28,6 +28,17 @@ const trustPoints = [
 export const answerPages: Record<string, AnswerPageData> = {
   "web-development": {
     slug: "web-development",
+    guides: {
+      heading: "Questions buyers ask before they start",
+      items: [
+        { title: "How much does web development cost?", desc: "Price ranges for small sites, business websites and web apps.", href: "/blog/web-development-cost" },
+        { title: "How much does it cost to build a web app?", desc: "What decides the price of a portal, dashboard or platform.", href: "/blog/web-app-development-cost" },
+        { title: "How much does a landing page cost?", desc: "Template or custom, and what makes a page convert.", href: "/blog/landing-page-cost" },
+        { title: "How long does it take to build a website?", desc: "Realistic timelines and what causes delays.", href: "/blog/how-long-to-build-a-website" },
+        { title: "How do you get your website into AI search answers?", desc: "Steps that make pages easy for AI search to find and quote.", href: "/blog/website-for-ai-search" },
+        { title: "What does fixed price development actually mean?", desc: "What a fixed quote covers, and how changes are handled.", href: "/blog/fixed-price-software-development" },
+      ],
+    },
     serviceType: "Web Development",
     pricingId: "website-development",
     related: {
@@ -112,6 +123,15 @@ export const answerPages: Record<string, AnswerPageData> = {
 
   "mobile-app-development": {
     slug: "mobile-app-development",
+    guides: {
+      heading: "Questions buyers ask before they start",
+      items: [
+        { title: "How much does it cost to build an app?", desc: "Price ranges for a first version, a business app and a complex platform.", href: "/blog/app-development-cost" },
+        { title: "How long does it take to build an app?", desc: "Stage by stage timelines from idea to the app stores.", href: "/blog/how-long-to-build-an-app" },
+        { title: "How much does it cost to maintain an app?", desc: "Yearly budgets, store fees and hosting after launch.", href: "/blog/app-maintenance-cost" },
+        { title: "How do you build an MVP app?", desc: "Cut the idea down to the one task that proves it.", href: "/blog/mvp-app-development" },
+      ],
+    },
     serviceType: "Mobile App Development",
     pricingId: "mobile-app-development",
     related: {
@@ -195,6 +215,15 @@ export const answerPages: Record<string, AnswerPageData> = {
 
   "react-native-development": {
     slug: "react-native-development",
+    guides: {
+      heading: "Questions buyers ask before they start",
+      items: [
+        { title: "How much does it cost to hire a React Native developer?", desc: "Freelance, agency and dedicated developer rates compared.", href: "/blog/hire-react-native-developer-cost" },
+        { title: "React Native or Flutter?", desc: "Which cross-platform option fits your app and team.", href: "/blog/react-native-vs-flutter" },
+        { title: "How much does it cost to build an app?", desc: "Price ranges for a first version, a business app and a complex platform.", href: "/blog/app-development-cost" },
+        { title: "How much does it cost to maintain an app?", desc: "Yearly budgets, store fees and hosting after launch.", href: "/blog/app-maintenance-cost" },
+      ],
+    },
     serviceType: "React Native Development",
     pricingId: "mobile-app-development",
     related: {

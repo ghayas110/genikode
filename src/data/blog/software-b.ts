@@ -57,7 +57,7 @@ export const softwarePostsB: PostInput[] = [
       {
         heading: "How Genikode helps",
         paragraphs: [
-          "We sit with your team, map how work really flows, and build the first module around it. You'll get an honest view of what you need now and what can wait, and a fixed quote for phase one.",
+          "I sit with your team, map how work really flows, and build the first module around it. You'll get an honest view of what you need now and what can wait, and a fixed quote for phase one.",
         ],
       },
     ],
@@ -182,7 +182,7 @@ export const softwarePostsB: PostInput[] = [
       {
         heading: "CRMs by Genikode",
         paragraphs: [
-          "We build CRMs around your real pipeline and connect them to your website forms and operations. If a standard CRM fits you better, we'll say so and help you set it up instead.",
+          "I build CRMs around your real pipeline and connect them to your website forms and operations. If a standard CRM fits you better, I'll say so and help you set it up instead.",
         ],
       },
     ],
@@ -247,7 +247,7 @@ export const softwarePostsB: PostInput[] = [
       {
         heading: "Restaurant systems by Genikode",
         paragraphs: [
-          "We build restaurant systems with offline-first tablets, kitchen displays and back-office dashboards on a Node.js and PostgreSQL backend. Rollout starts with one branch so staff can shape it before it scales.",
+          "I build restaurant systems with offline-first tablets, kitchen displays and back-office dashboards on a Node.js and PostgreSQL backend. Rollout starts with one branch so staff can shape it before it scales.",
         ],
       },
     ],
@@ -382,7 +382,7 @@ export const softwarePostsB: PostInput[] = [
       {
         heading: "AI and automation with Genikode",
         paragraphs: [
-          `We build the system first where it's needed — ERP, CRM or booking — then add AI features that save real hours, with human checks built in. Custom systems start from ${P.swFrom}.`,
+          `I build the system first where it's needed — ERP, CRM or booking — then add AI features that save real hours, with human checks built in. Custom systems start from ${P.swFrom}.`,
         ],
       },
     ],

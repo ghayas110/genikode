@@ -7,7 +7,6 @@ import HowItWorks from "@/components/HowItWorks";
 import JsonLd from "@/components/JsonLd";
 import SelectedWork from "@/components/SelectedWork";
 import ServicesOverview from "@/components/ServicesOverview";
-import StartingPrices from "@/components/StartingPrices";
 import { homeFaqs } from "@/data/faqs";
 import { Metadata } from "next";
 
@@ -22,7 +21,6 @@ export default function Home() {
     <main>
       <JsonLd />
       <Hero />
-      <StartingPrices />
       <SelectedWork />
       <GoogleReviews />
       <ServicesOverview />

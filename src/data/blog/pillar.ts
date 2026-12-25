@@ -43,7 +43,7 @@ export const pillarPosts: PostInput[] = [
           ],
         },
         after: [
-          "Where a project lands inside each range depends on the number of unique page designs, how much content we need to create, and how many integrations it needs. A five-page site with your text and photos ready sits at the bottom of the starter range; a five-page site that needs copywriting, custom illustrations and a booking integration sits at the top.",
+          "Where a project lands inside each range depends on the number of unique page designs, how much content I need to create, and how many integrations it needs. A five-page site with your text and photos ready sits at the bottom of the starter range; a five-page site that needs copywriting, custom illustrations and a booking integration sits at the top.",
         ],
       },
       {
@@ -72,7 +72,7 @@ export const pillarPosts: PostInput[] = [
         ],
         table: regionalRates,
         after: [
-          `That is why the same 80-hour website can cost $12,000 in New York and $2,000 from a studio in Pakistan. Genikode's hourly rate is ${P.hourly}, and we quote fixed prices for defined projects so you don't carry the risk of hours running over.`,
+          `That is why the same 80-hour website can cost $12,000 in New York and $2,000 from a studio in Pakistan. Genikode's hourly rate is ${P.hourly}, and I quote fixed prices for defined projects so you don't carry the risk of hours running over.`,
         ],
       },
       {
@@ -121,7 +121,7 @@ export const pillarPosts: PostInput[] = [
           ],
         },
         after: [
-          "Modern Next.js websites like the ones we build are cheap to host because most pages are pre-rendered. Many small business sites run on free or near-free hosting tiers for years.",
+          "Modern Next.js websites like the ones I build are cheap to host because most pages are pre-rendered. Many small business sites run on free or near-free hosting tiers for years.",
         ],
       },
       {
@@ -154,7 +154,7 @@ export const pillarPosts: PostInput[] = [
         paragraphs: [
           "Genikode is a founder-led software studio. When you book a call, you speak to the engineer who will build your website — not a salesperson who passes notes to someone you never meet.",
           `You get a fixed USD quote after a free consultation, payment by milestone for work you can see, and the domain, hosting and code in your name from day one. Websites start from ${P.webFrom}, are built with Next.js for speed and search visibility, and are delivered in ${P.webStarterTime} for a starter site.`,
-          "We work with businesses in the US, UK, Gulf, Europe and beyond, and our working day (UTC+5) overlaps with Gulf and European business hours and US mornings.",
+          "I work with businesses in the US, UK, Gulf, Europe and beyond, and my working day (UTC+5) overlaps with Gulf and European business hours and US mornings.",
         ],
       },
     ],

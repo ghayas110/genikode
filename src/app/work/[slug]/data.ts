@@ -122,18 +122,14 @@ export const projectsData: Record<string, any> = {
         ],
         technology: ["React Native", "Next.js", "Node.js", "PostgreSQL"],
         year: "2025",
+        demo: true,
         productAbout:
-            "ServeOS is an all-in-one restaurant management system that unifies point-of-sale, table and floor management, a kitchen display system, online ordering, inventory, and customer loyalty into a single platform — giving restaurants real-time control over every order, table, and ingredient.",
-        howWeStarted:
-            "Restaurants were running their floor on a patchwork of disconnected tools — one app for the POS, paper tickets for the kitchen, spreadsheets for stock, and a separate service for online orders. We set out to collapse all of it into one fast, reliable system built for the pace of a busy service.",
-        mission:
-            "To give restaurant owners a single source of truth — from the first tap on a waiter's tablet to the final end-of-day report — so they can run leaner, serve faster, and understand their business in real time.",
-        clientProblem:
-            "Staff wasted time re-keying orders between systems, kitchens missed tickets during rushes, stock counts were always out of date, and owners had no unified view of sales across branches. Every disconnected tool added friction and cost.",
-        challenges:
-            "The system had to stay fully responsive during peak service even on unreliable Wi-Fi, sync orders instantly between front-of-house tablets and the kitchen display, handle multi-branch operations, and remain simple enough for new staff to learn in a single shift.",
-        solution:
-            "We built an offline-first React Native app for waitstaff and a kitchen display system that sync in real time, a Next.js back-office dashboard for menus, inventory, staff, and analytics, and a Node.js backend with a PostgreSQL data layer. Orders flow instantly from table to kitchen, stock deducts automatically per sale, and owners get live, branch-level reporting from anywhere.",
+            "ServeOS is a demo project, not a client build. It shows how one restaurant system can bring together the till, tables, kitchen screen, online orders, stock and loyalty, so nothing is retyped between tools.",
+        sections: [
+            { heading: "What the demo covers", text: "Point of sale, table and floor management, a kitchen display, online ordering, stock tracking and customer loyalty, all reading from the same orders." },
+            { heading: "How a real one is built", text: "Waiter tablets that keep working on weak Wi-Fi, a kitchen screen that updates as orders come in, and a back office for menus, stock, staff and reports. The stack is React Native, Next.js, Node.js and PostgreSQL." },
+            { heading: "Building one for your restaurant", text: "I start with one branch and the part that hurts most, usually orders and the kitchen, then add stock, loyalty and more branches once staff are using it." },
+        ],
     },
     "pos-system": {
         title: "Smart Mini Mart",
@@ -141,18 +137,14 @@ export const projectsData: Record<string, any> = {
         image: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?q=80&w=1600&auto=format&fit=crop",
         technology: ["React", "Electron", "Node.js", "PostgreSQL"],
         year: "2025",
+        demo: true,
         productAbout:
-            "Smart Mini Mart is a retail store we built a fast, offline-first point-of-sale system for — handling billing, barcode scanning, inventory, and real-time sales reporting from a single, intuitive interface that keeps selling even when the internet drops.",
-        howWeStarted:
-            "Retailers were losing sales to slow, internet-dependent terminals that froze during peak hours. We set out to build a POS that stays instant at the counter and never blocks a sale because of a weak connection.",
-        mission:
-            "To give shop owners a reliable, affordable point-of-sale system that works flawlessly at the till and gives them a clear, real-time view of their business across every branch.",
-        clientProblem:
-            "The client's existing POS depended entirely on a live connection, causing checkout failures during outages, and offered no unified view of stock across multiple stores.",
-        challenges:
-            "Building a truly offline-first architecture that keeps billing instant and inventory accurate, then syncs seamlessly and without conflicts the moment connectivity returns.",
-        solution:
-            "We built a desktop POS in React and Electron backed by a local database that syncs to a Node.js and PostgreSQL cloud backend. Sales continue offline and reconcile automatically, with live dashboards for multi-branch inventory, staff, and reporting.",
+            "Smart Mini Mart is a demo project, not a client build. It shows a point-of-sale system for a small shop that keeps billing when the internet drops: barcode scanning, stock updates on every sale, and sales reports.",
+        sections: [
+            { heading: "What the demo covers", text: "Fast billing with barcode scanning, cash and card payments, receipts and refunds, stock that updates on every sale, and daily sales reports." },
+            { heading: "How a real one is built", text: "A till app with its own local database, so sales continue offline, syncing to a Node.js and PostgreSQL backend when the connection returns. Branches share stock and reports." },
+            { heading: "Building one for your shop", text: "I start with one location, connect your existing scanners and printers where possible, and add branches once the first one runs smoothly." },
+        ],
     },
     "textile-erp": {
         title: "AJ Textiles",
@@ -160,18 +152,14 @@ export const projectsData: Record<string, any> = {
         image: "https://images.unsplash.com/photo-1558769132-cb1aea458c5e?q=80&w=1600&auto=format&fit=crop",
         technology: ["Next.js", "Node.js", "PostgreSQL", "GraphQL"],
         year: "2024",
+        demo: true,
         productAbout:
-            "For AJ Textiles, a textile manufacturer, we built an enterprise resource planning platform — managing spinning, weaving, dyeing, inventory, production planning, procurement, and order tracking end to end in one system.",
-        howWeStarted:
-            "A textile mill was running production on disconnected registers and legacy software that couldn't keep pace with orders. They needed a modern ERP that understood the realities of a factory floor.",
-        mission:
-            "To digitize the entire textile production lifecycle — from raw yarn to shipped order — giving management complete, real-time visibility and control over cost, quality, and delivery.",
-        clientProblem:
-            "Production data was scattered across departments, making it impossible to track a batch, forecast material needs, or spot bottlenecks before they delayed shipments.",
-        challenges:
-            "Modeling the complex, multi-stage textile workflow — spinning, weaving, dyeing, finishing — into a single data model, and rolling it out to floor staff without disrupting live production.",
-        solution:
-            "We built a modular ERP in Next.js with a Node.js, GraphQL, and PostgreSQL backend, mapping each production stage, inventory point, and order into one system with role-based dashboards, batch traceability, and automated material planning.",
+            "AJ Textiles is a demo project, not a client build. It shows how an ERP for a textile mill can follow every stage, from yarn to dyed fabric to shipped order, in one system.",
+        sections: [
+            { heading: "What the demo covers", text: "Spinning, weaving, dyeing and finishing stages, stock at each stage, production planning, purchasing and order tracking, with dashboards for each role." },
+            { heading: "How a real one is built", text: "Each production stage, stock point and order is mapped into one data model, so a batch can be traced end to end. The stack is Next.js, Node.js and PostgreSQL." },
+            { heading: "Building one for your factory", text: "I start with the module causing the most trouble, often stock or production tracking, and add the rest in phases. For a real factory system I have built, see the CartonXpert case study." },
+        ],
     },
     "clinic-management-system": {
         title: "MediClinic",
@@ -179,18 +167,14 @@ export const projectsData: Record<string, any> = {
         image: "https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?q=80&w=1600&auto=format&fit=crop",
         technology: ["Next.js", "Node.js", "PostgreSQL"],
         year: "2024",
+        demo: true,
         productAbout:
-            "MediClinic is a clinic management system that digitizes appointments, electronic medical records, billing, prescriptions, and patient follow-ups in one secure, easy-to-use platform for doctors and their staff.",
-        howWeStarted:
-            "A private clinic was drowning in paper files and phone-based appointments, with patient histories that were slow to find and easy to lose. They wanted to modernize without adding complexity for their staff.",
-        mission:
-            "To help clinics deliver better care by making patient records, scheduling, and billing instant, secure, and effortless — so doctors spend less time on admin and more with patients.",
-        clientProblem:
-            "Paper records caused long wait times, appointment double-bookings were common, and there was no reliable way to track prescriptions, follow-ups, or revenue.",
-        challenges:
-            "Designing a system clinical staff could adopt in a day, while securely handling sensitive patient data and keeping records available instantly at the point of care.",
-        solution:
-            "We built a Next.js clinic platform on a secure Node.js and PostgreSQL backend with role-based access, structured electronic medical records, an appointment calendar with reminders, and integrated billing and prescription management.",
+            "MediClinic is a demo project, not a client build. It shows a clinic system that brings appointments, patient records, billing, prescriptions and follow-ups into one place.",
+        sections: [
+            { heading: "What the demo covers", text: "An appointment calendar with reminders, patient records, prescriptions, billing and follow-up lists, with different access for doctors and front-desk staff." },
+            { heading: "How a real one is built", text: "Role-based access and audit logs from the start, records that open quickly at the desk, and hosting with a reputable cloud provider. The stack is Next.js, Node.js and PostgreSQL." },
+            { heading: "Building one for your clinic", text: "I start with appointments and records, design the screens with your reception and doctors, and agree any data-protection requirements in writing before building." },
+        ],
     },
     digitalbank: {
         title: "Bliq",
@@ -209,6 +193,7 @@ export const projectsData: Record<string, any> = {
         title: "Welab Health",
         category: "Healthcare App",
         image: "/images/welab.png",
+        liveUrl: "https://welab.health",
         technology: ["Next.js", "Python", "TensorFlow", "PostgreSQL"],
         year: "2024",
         productAbout: "Welab Health is a comprehensive telemedicine and diagnostics platform connecting patients with specialist doctors, providing AI-driven preliminary health assessments.",

@@ -10,7 +10,7 @@ export default function ClientDetail({ slug }: { slug: string }) {
   const project = projectsData[slug] || projectsData["digitalbank"]; // Fallback
 
   const story: { heading: string; text: string }[] = project.sections ?? [
-    { heading: "How we started", text: project.howWeStarted },
+    { heading: "How it started", text: project.howWeStarted },
     { heading: "The mission", text: project.mission },
     { heading: "The client's problem", text: project.clientProblem },
     { heading: "The challenges", text: project.challenges },
@@ -31,6 +31,11 @@ export default function ClientDetail({ slug }: { slug: string }) {
           <div>
             <h1 className="text-balance text-4xl font-semibold tracking-tight md:text-6xl">{project.title}</h1>
             <p className="mt-3 text-lg text-body md:text-xl">{project.category}</p>
+            {project.demo ? (
+              <p className="mt-5 max-w-2xl rounded-xl border border-line bg-surface px-4 py-3 text-body">
+                <span className="font-semibold text-ink">Demo project.</span> Not a client build. It shows how I would design this kind of system.
+              </p>
+            ) : null}
           </div>
           <div className="flex flex-wrap gap-3">
             <Link href="/contact" className="btn btn-primary">Get a free quote</Link>
@@ -91,6 +96,12 @@ export default function ClientDetail({ slug }: { slug: string }) {
 
           <aside className="lg:col-span-4">
             <dl className="grid gap-6 rounded-2xl border border-line bg-surface p-6 lg:sticky lg:top-24">
+              {project.demo ? (
+                <div>
+                  <dt className="font-semibold">Type</dt>
+                  <dd className="mt-1 text-body">Demo project</dd>
+                </div>
+              ) : null}
               <div>
                 <dt className="font-semibold">Year</dt>
                 <dd className="mt-1 text-body">{project.year}</dd>

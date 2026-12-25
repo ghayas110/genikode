@@ -57,7 +57,7 @@ export const appPostsA: PostInput[] = [
       {
         heading: "How Genikode keeps apps on schedule",
         paragraphs: [
-          "We build with React Native, so one codebase ships to both stores. You get a milestone plan up front and a working build on your phone every couple of weeks, so problems surface early rather than at the deadline.",
+          "I build with React Native, so one codebase ships to both stores. You get a milestone plan up front and a working build on your phone every couple of weeks, so problems surface early rather than at the deadline.",
         ],
       },
     ],
@@ -120,7 +120,7 @@ export const appPostsA: PostInput[] = [
       {
         heading: "Why Genikode builds with React Native",
         paragraphs: [
-          `Most of our clients need an app plus a web admin panel or website. React Native and Next.js let one engineer work across both in TypeScript, sharing logic and keeping costs down. MVP apps start from ${P.appFrom}.`,
+          `Most of my clients need an app plus a web admin panel or website. React Native and Next.js let one engineer work across both in TypeScript, sharing logic and keeping costs down. MVP apps start from ${P.appFrom}.`,
         ],
       },
     ],
@@ -181,7 +181,7 @@ export const appPostsA: PostInput[] = [
       {
         heading: "Genikode's recommendation",
         paragraphs: [
-          `We build apps with React Native because it gives clients two store-ready apps for close to the price of one. MVP apps are ${P.appMvp}; if your idea genuinely needs fully native development, we'll tell you on the first call.`,
+          `I build apps with React Native because it gives clients two store-ready apps for close to the price of one. MVP apps are ${P.appMvp}; if your idea genuinely needs fully native development, I'll tell you on the first call.`,
         ],
       },
     ],
@@ -267,7 +267,7 @@ export const appPostsA: PostInput[] = [
       {
         heading: "Building your MVP with Genikode",
         paragraphs: [
-          "We run a short scoping session to cut your idea down to a true MVP, then build it in milestones with React Native and Node.js. You own the code, the store accounts and the data from day one, so you can keep building with us or anyone else.",
+          "I run a short scoping session to cut your idea down to a true MVP, then build it in milestones with React Native and Node.js. You own the code, the store accounts and the data from day one, so you can keep building with me or anyone else.",
         ],
       },
     ],
@@ -347,7 +347,7 @@ export const appPostsA: PostInput[] = [
       {
         heading: "Maintenance with Genikode",
         paragraphs: [
-          `Apps we build come with crash reporting and a clear release process. After launch you can pay per change at ${P.hourly}, or keep a developer on monthly retainer for regular releases.`,
+          `Apps I build come with crash reporting and a clear release process. After launch you can pay per change at ${P.hourly}, or keep a developer on monthly retainer for regular releases.`,
         ],
       },
     ],
@@ -413,7 +413,7 @@ export const appPostsA: PostInput[] = [
       {
         heading: "How Genikode can help",
         paragraphs: [
-          "We build restaurant ordering apps and kitchen dashboards with React Native and Node.js, and can connect them to your POS. You'll get a fixed quote, a phased plan that launches ordering first, and every account in your name.",
+          "I build restaurant ordering apps and kitchen dashboards with React Native and Node.js, and can connect them to your POS. You'll get a fixed quote, a phased plan that launches ordering first, and every account in your name.",
         ],
       },
     ],
@@ -479,7 +479,7 @@ export const appPostsA: PostInput[] = [
       {
         heading: "Booking systems by Genikode",
         paragraphs: [
-          "We've built booking and venue management systems where an event or appointment carries everything — date, package, staff and payment — in one record. Tell us how you take bookings today and we'll scope a version that fits, with a fixed price.",
+          "I've built booking and venue management systems where an event or appointment carries everything — date, package, staff and payment — in one record. Tell me how you take bookings today and I'll scope a version that fits, with a fixed price.",
         ],
       },
     ],

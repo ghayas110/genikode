@@ -35,13 +35,13 @@ export default function PricingTiers({
           <div key={t.name} className="flex flex-col rounded-2xl border border-line bg-mist p-7">
             <p className="text-sm font-semibold text-body">{t.name}</p>
             <p className="mt-3 text-3xl font-semibold tracking-tight">{formatTierPrice(t)}</p>
-            {t.timeline && <p className="mt-1 text-sm text-quiet">Typical timeline: {t.timeline}</p>}
+            {t.timeline && <p className="mt-1 text-sm text-quiet">Typical timeline: {t.timeline.replace(/\s*–\s*/g, " to ")}</p>}
             <p className="mt-4 text-body leading-relaxed">{t.bestFor}</p>
             <ul className="mt-5 space-y-2.5 text-body">
               {t.includes.map((item) => (
                 <li key={item} className="flex gap-2.5">
                   <Check className="w-4 h-4 mt-1 shrink-0 text-brand" />
-                  <span>{item}</span>
+                  <span>{item.replace(/\s*–\s*/g, " to ")}</span>
                 </li>
               ))}
             </ul>

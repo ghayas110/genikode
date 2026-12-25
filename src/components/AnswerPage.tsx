@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { ArrowRight, Check } from "lucide-react";
+import Image from "next/image";
+import { ArrowRight, ArrowUpRight, Check } from "lucide-react";
 import Faq from "@/components/Faq";
 import type { FaqItem } from "@/components/Faq";
 import PricingTiers from "@/components/PricingTiers";
@@ -24,6 +25,10 @@ export type AnswerPageData = {
   pricingId?: string;
   /** Optional: related case studies / pages, shown as proof. */
   related?: { heading: string; items: { title: string; desc: string; href: string }[] };
+  /** Optional: articles answering the questions buyers search before they hire. */
+  guides?: { heading: string; items: { title: string; desc: string; href: string }[] };
+  /** Optional: real projects shown with screenshots near the top, as proof. Facts only. */
+  showcase?: { heading: string; items: ShowcaseItem[] };
   /** Optional breadcrumb parent, e.g. { name: "Industries", href: "/industries" }. */
   parent?: { name: string; href: string };
   // schema
@@ -31,6 +36,74 @@ export type AnswerPageData = {
   metaTitle: string;
   metaDescription: string;
 };
+
+export type ShowcaseItem = {
+  name: string;
+  /** What the business is, in a few words. */
+  kind: string;
+  image: string;
+  /** Live site, opened in a new tab. */
+  href?: string;
+  /** Internal case study. */
+  caseStudy?: string;
+  /** What the site or system does. Only things a visitor can check. */
+  built: string[];
+};
+
+function Showcase({ heading, items }: { heading: string; items: ShowcaseItem[] }) {
+  return (
+    <section className="px-6 md:px-8 py-16 md:py-20 border-t border-line max-w-6xl mx-auto">
+      <h2 className="text-3xl md:text-4xl font-semibold tracking-tight mb-10 max-w-3xl text-balance">{heading}</h2>
+      <div className="grid gap-6 md:grid-cols-2">
+        {items.map((item, i) => {
+          const wide = i === 0;
+          return (
+            <article
+              key={item.name}
+              className={`group rounded-2xl border border-line bg-paper overflow-hidden ${
+                wide ? "md:col-span-2 md:grid md:grid-cols-[1.35fr_1fr]" : ""
+              }`}
+            >
+              <div className={`relative overflow-hidden bg-mist ${wide ? "aspect-[16/10] md:aspect-auto md:min-h-[22rem]" : "aspect-[16/10]"}`}>
+                <Image
+                  src={item.image}
+                  alt={`${item.name} website`}
+                  fill
+                  sizes={wide ? "(min-width: 768px) 640px, 100vw" : "(min-width: 768px) 560px, 100vw"}
+                  className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+                />
+              </div>
+              <div className="p-6 md:p-8 flex flex-col">
+                <h3 className="text-xl md:text-2xl font-semibold tracking-tight">{item.name}</h3>
+                <p className="mt-1 text-body">{item.kind}</p>
+                <ul className="mt-6 space-y-3">
+                  {item.built.map((b) => (
+                    <li key={b} className="flex items-start gap-3 text-ink leading-relaxed">
+                      <Check className="w-5 h-5 text-brand shrink-0 mt-0.5" aria-hidden="true" />
+                      <span>{b}</span>
+                    </li>
+                  ))}
+                </ul>
+                <div className="mt-auto pt-8 flex flex-wrap gap-x-6 gap-y-3 text-sm font-medium">
+                  {item.href && (
+                    <a href={item.href} target="_blank" rel="noopener noreferrer" className="link inline-flex items-center gap-1">
+                      Open the live site <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+                    </a>
+                  )}
+                  {item.caseStudy && (
+                    <Link href={item.caseStudy} className="link inline-flex items-center gap-1">
+                      Read the case study <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                    </Link>
+                  )}
+                </div>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+    </section>
+  );
+}
 
 export default function AnswerPage({ data }: { data: AnswerPageData }) {
   const url = `${baseUrl}/${data.slug}`;
@@ -93,10 +166,14 @@ export default function AnswerPage({ data }: { data: AnswerPageData }) {
             Get a free quote
           </Link>
           <Link href="/case-studies" className="btn btn-secondary">
-            See our work
+            See my work
           </Link>
         </div>
       </section>
+
+      {data.showcase && data.showcase.items.length > 0 && (
+        <Showcase heading={data.showcase.heading} items={data.showcase.items} />
+      )}
 
       {/* Definition */}
       <section className="px-6 md:px-8 py-16 md:py-20 border-t border-line max-w-5xl mx-auto">
@@ -159,19 +236,48 @@ export default function AnswerPage({ data }: { data: AnswerPageData }) {
         )}
       </section>
 
+      {data.guides && data.guides.items.length > 0 && (
+        <section className="px-6 md:px-8 py-16 md:py-20 border-t border-line max-w-5xl mx-auto">
+          <h2 className="text-2xl md:text-4xl font-semibold tracking-tight mb-10 text-balance">{data.guides.heading}</h2>
+          <ul className="grid gap-4 md:grid-cols-2">
+            {data.guides.items.map((g) => (
+              <li key={g.href}>
+                <Link href={g.href} className="group flex h-full flex-col rounded-2xl border border-line bg-surface p-6 hover:border-brand transition-colors">
+                  <h3 className="text-lg font-semibold leading-snug group-hover:text-brand">{g.title}</h3>
+                  <p className="mt-2 text-body leading-relaxed">{g.desc}</p>
+                  <span className="mt-auto pt-4 inline-flex items-center gap-1 text-sm text-body group-hover:text-brand">
+                    Read the article <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
       {data.related && data.related.items.length > 0 && (
         <section className="px-6 md:px-8 py-16 md:py-20 border-t border-line max-w-5xl mx-auto">
           <h2 className="text-2xl md:text-4xl font-semibold tracking-tight mb-10">{data.related.heading}</h2>
           <div className="grid gap-4 md:grid-cols-2">
-            {data.related.items.map((r) => (
-              <Link key={r.href} href={r.href} className="group rounded-2xl border border-line p-6 hover:border-brand transition-colors">
-                <h3 className="text-lg font-semibold mb-2">{r.title}</h3>
-                <p className="text-body leading-relaxed">{r.desc}</p>
-                <span className="mt-4 inline-flex items-center gap-1 text-sm text-body group-hover:text-brand">
-                  Read the case study <ArrowRight className="w-3.5 h-3.5" />
-                </span>
-              </Link>
-            ))}
+            {data.related.items.map((r) => {
+              const external = r.href.startsWith("http");
+              const body = (
+                <>
+                  <h3 className="text-lg font-semibold mb-2">{r.title}</h3>
+                  <p className="text-body leading-relaxed">{r.desc}</p>
+                  <span className="mt-4 inline-flex items-center gap-1 text-sm text-body group-hover:text-brand">
+                    {external ? "Open the live site" : r.href.startsWith("/work/") ? "Read the case study" : "Read more"}
+                    {external ? <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" /> : <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />}
+                  </span>
+                </>
+              );
+              const cls = "group rounded-2xl border border-line p-6 hover:border-brand transition-colors";
+              return external ? (
+                <a key={r.href} href={r.href} target="_blank" rel="noopener noreferrer" className={cls}>{body}</a>
+              ) : (
+                <Link key={r.href} href={r.href} className={cls}>{body}</Link>
+              );
+            })}
           </div>
         </section>
       )}

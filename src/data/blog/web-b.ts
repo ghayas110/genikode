@@ -58,7 +58,7 @@ export const webPostsB: PostInput[] = [
       {
         heading: "How Genikode builds fast websites",
         paragraphs: [
-          "Our sites are built with Next.js, which renders pages on the server, optimises images automatically and ships only the code each page needs. We check Core Web Vitals before launch — speed is part of the build, not an add-on.",
+          "My sites are built with Next.js, which renders pages on the server, optimises images automatically and ships only the code each page needs. I check Core Web Vitals before launch — speed is part of the build, not an add-on.",
         ],
       },
     ],
@@ -248,7 +248,7 @@ export const webPostsB: PostInput[] = [
       {
         heading: "Not sure what to write?",
         paragraphs: [
-          "Book a free call with Genikode and we'll ask the questions with you. You'll get a written scope and a fixed USD quote afterwards — you can use that document with any provider you choose.",
+          "Book a free call with Genikode and I'll ask the questions with you. You'll get a written scope and a fixed USD quote afterwards — you can use that document with any provider you choose.",
         ],
       },
     ],
@@ -308,7 +308,7 @@ export const webPostsB: PostInput[] = [
       {
         heading: "The Genikode approach",
         paragraphs: [
-          "We build websites to be cheap to own, not just cheap to buy: Next.js with minimal plugins, low-cost hosting, a CMS where you need one, and every account in your name. Many of our sites need little or no paid maintenance.",
+          "I build websites to be cheap to own, not just cheap to buy: Next.js with minimal plugins, low-cost hosting, a CMS where you need one, and every account in your name. Many of my sites need little or no paid maintenance.",
         ],
       },
     ],
@@ -370,7 +370,7 @@ export const webPostsB: PostInput[] = [
       {
         heading: "How Genikode sets up content editing",
         paragraphs: [
-          `On business websites (${P.webBusiness}) we include a CMS so your team can manage pages, blogs and media, set up around the content you actually change — not a confusing dashboard of options you'll never use.`,
+          `On business websites (${P.webBusiness}) I include a CMS so your team can manage pages, blogs and media, set up around the content you actually change — not a confusing dashboard of options you'll never use.`,
         ],
       },
     ],
@@ -389,7 +389,7 @@ export const webPostsB: PostInput[] = [
     metaTitle: "How to Get Your Website Into AI Search Answers (2027)",
     metaDescription: "How to make your website show up in AI search — Google AI Overviews, ChatGPT, Perplexity and Gemini — with clear answers, structured data and crawlable pages.",
     h1: "How do you get your website into AI search answers?",
-    keywords: ["ai search optimization", "generative engine optimization", "how to appear in chatgpt", "ai overviews seo"],
+    keywords: ["ai search optimization", "generative engine optimization", "how to appear in chatgpt", "ai overviews seo", "what is the best way to get content indexed by ai search engines", "how to get my website used as a source for ai answers"],
     intro:
       "More people now ask AI tools which company to hire or how much something costs, and get an answer instead of a list of links. You can't buy your way into those answers, but you can make your website the clearest, most quotable source on your topic.",
     shortAnswer: "To appear in AI search answers, make your pages crawlable and server-rendered, answer common questions directly near the top of the page, use specific facts such as prices and timelines, add structured data (Organization, Service, FAQ, Article), keep your business details consistent everywhere, and earn mentions on other reputable sites.",
@@ -435,6 +435,8 @@ export const webPostsB: PostInput[] = [
       },
     ],
     faqs: [
+      { question: "What is the best way to get content or code indexed by AI search engines?", answer: "Make sure it is crawlable first: server-rendered pages, a sitemap, no accidental robots.txt blocks, and content in plain HTML rather than behind logins or scripts. For code, a public repository with a clear README and documentation pages works the same way. Then answer the exact question in the first lines of the page, so it can be quoted." },
+      { question: "What steps increase the chance of my website being used as a source for AI answers?", answer: "Answer one question per page in plain words near the top, use headings that match how people ask, add structured data, show who wrote it and when it was updated, cite sources for figures, and get mentioned on other trusted sites." },
       { question: "Is AI search optimisation different from SEO?", answer: "It builds on SEO. The same foundations matter, with extra emphasis on clear, quotable answers and consistent facts about your business." },
       { question: "Can I pay to appear in ChatGPT answers?", answer: "Not in organic answers. You earn citations by being a clear, trustworthy source." },
       { question: "Should I block AI crawlers?", answer: "Only if you don't want your content used. Blocking them also reduces your chances of being cited." },
@@ -484,7 +486,7 @@ export const webPostsB: PostInput[] = [
       {
         heading: "Genikode's rates",
         paragraphs: [
-          `Hourly work is ${P.hourly}; a dedicated developer for ongoing work is ${P.dedicated}; defined projects get a fixed quote. You work directly with the engineer building your product, and our UTC+5 day overlaps with Gulf and European hours and US mornings.`,
+          `Hourly work is ${P.hourly}; a dedicated developer for ongoing work is ${P.dedicated}; defined projects get a fixed quote. You work directly with the engineer building your product, and my UTC+5 day overlaps with Gulf and European hours and US mornings.`,
         ],
       },
     ],

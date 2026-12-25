@@ -18,15 +18,16 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
   // Keep the title within ~60 chars once the " | Genikode" template is added:
   // drop "Case Study" when it would overflow.
-  const full = `${project.title} – ${project.category} Case Study`;
-  const title = full.length <= 49 ? full : `${project.title} – ${project.category}`;
+  const kind = project.demo ? "Demo Project" : "Case Study";
+  const full = `${project.title}: ${project.category} ${kind}`;
+  const title = full.length <= 49 ? full : `${project.title}: ${project.category}${project.demo ? " (Demo)" : ""}`;
   const description = project.metaDescription ?? trimDescription(project.productAbout);
 
   return {
     title,
     description,
     openGraph: withOg({
-      title: `${project.title} - Genikode Case Study`,
+      title: `${project.title}: Genikode ${kind}`,
       description,
       url: `https://genikode.com/work/${slug}`,
       images: [
@@ -47,13 +48,17 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 /** The industry page that features this project (if any), then the next case studies in order. */
 function relatedTo(slug: string) {
   const industries = industryPages
-    .filter((p) => p.related?.items.some((i) => i.href === `/work/${slug}`))
+    .filter(
+      (p) =>
+        p.related?.items.some((i) => i.href === `/work/${slug}`) ||
+        p.showcase?.items.some((i) => i.caseStudy === `/work/${slug}`),
+    )
     .map((p) => ({ title: p.serviceType, desc: "How this kind of system is built, and what it costs.", href: `/${p.slug}` }));
   const slugs = Object.keys(projectsData);
   const at = slugs.indexOf(slug);
   const next = Array.from({ length: 5 }, (_, i) => slugs[(at + i + 1) % slugs.length]).map((s) => ({
     title: projectsData[s].title as string,
-    desc: projectsData[s].category as string,
+    desc: `${projectsData[s].demo ? "Demo project: " : ""}${projectsData[s].category}`,
     href: `/work/${s}`,
   }));
   return [...industries, ...next];
@@ -68,7 +73,7 @@ export default async function WorkPage({ params }: { params: Promise<{ slug: str
     "@context": "https://schema.org",
     "@type": "CreativeWork",
     name: project.title,
-    headline: `${project.title} — ${project.category}`,
+    headline: `${project.title}: ${project.category}${project.demo ? " (demo project)" : ""}`,
     abstract: project.productAbout,
     genre: project.category,
     dateCreated: project.year,

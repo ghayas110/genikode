@@ -41,7 +41,7 @@ const fmt = (n: number) => `$${n.toLocaleString("en-US")}`;
 export function formatTierPrice(t: PriceTier): string {
   const suffix = t.unit === "month" ? " / month" : t.unit === "hour" ? " / hour" : "";
   if (t.max === undefined) return `${fmt(t.min)}+${suffix}`;
-  return `${fmt(t.min)} – ${fmt(t.max)}${suffix}`;
+  return `${fmt(t.min)} to ${fmt(t.max)}${suffix}`;
 }
 
 export const pricing: ServicePricing[] = [

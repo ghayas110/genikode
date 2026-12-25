@@ -9,7 +9,7 @@ const MOBILE_APP_STARTING_PRICE = APP_STARTING_PRICE;
 export const homeFaqs: FaqItem[] = [
   {
     question: "How much does a mobile app cost in Pakistan?",
-    answer: `At Genikode, mobile app development starts from ${MOBILE_APP_STARTING_PRICE}. The final cost depends on scope: number of platforms (iOS, Android, or both), features, backend complexity, and integrations. A simple MVP sits at the lower end, while a feature-rich, multi-platform product with custom infrastructure costs more. We share a fixed quote after a short discovery call.`,
+    answer: "It depends on scope: the platforms (iOS, Android or both), the features, the backend and any integrations. A simple first version costs far less than a multi-platform product with custom infrastructure. Tell me what you need and I will send a fixed quote in US dollars, free and with no obligation.",
   },
   {
     question: "Do you work with international clients?",

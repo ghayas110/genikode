@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import GuidePage from "@/components/GuidePage";
 import { getPost, morePosts, posts } from "@/data/blog";
 import { BASE_URL, pageTitle, withOg } from "@/data/site";
+import { proofFor } from "@/data/proof";
 
 export function generateStaticParams() {
   return posts.map((p) => ({ slug: p.slug }));
@@ -37,5 +38,5 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
   const { slug } = await params;
   const post = getPost(slug);
   if (!post) notFound();
-  return <GuidePage guide={post} more={morePosts(post)} />;
+  return <GuidePage guide={post} more={morePosts(post)} proof={proofFor(post.slug, post.categoryId)} />;
 }

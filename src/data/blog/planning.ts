@@ -140,6 +140,7 @@ export const planningPosts: PostInput[] = [
       },
     ],
     faqs: [
+      { question: "What is a major factor contributing to software design flaws?", answer: "Unclear or unchecked requirements. When the team designs before agreeing what problem it is solving, and nobody tests the design with real users, the flaws are built into the product and cost far more to fix later." },
       { question: "What is the most common reason software projects fail in the design phase?", answer: "Unclear requirements. When the people paying, building and using the software each picture something different, the design cannot satisfy all of them, and the disagreement appears during development when it costs more to fix." },
       { question: "Can a project fail in design even if the screens look good?", answer: "Yes. Good-looking screens can hide missing steps, missing data and integrations that do not work. Test the journey, not the look." },
       { question: "How long should the design phase take?", answer: "As a rough guide, a few days for a small website, one to three weeks for a first app, and two to six weeks for the first module of a business system. If it runs much longer, the scope is probably too large for one release." },
@@ -316,7 +317,12 @@ export const planningPosts: PostInput[] = [
       { question: "Is the discovery fee deducted from the build?", answer: "That depends on the provider, so ask before you start and have the answer written in the quote." },
       { question: "Can I take the discovery documents to another developer?", answer: "You should be able to. Confirm in writing that the documents belong to you." },
     ],
-    related: [STRATEGY, { title: "What happens in the software design phase?", href: "/blog/software-design-phase" }, PRICING],
+    related: [
+      { title: "Need a discovery session before development?", href: "/blog/discovery-session-before-development" },
+      STRATEGY,
+      { title: "What happens in the software design phase?", href: "/blog/software-design-phase" },
+      PRICING,
+    ],
   },
 
   // ─────────────────────────────────────────────── Scope creep

@@ -141,7 +141,7 @@ export const guides: Guide[] = [
         heading: "How to get an accurate quote",
         paragraphs: [
           "An accurate quote needs a clear picture of what you want to build. Before you contact any development team, prepare: a short description of the problem the app solves, the main user types, a list of must-have features, any apps you like as references, and your target launch date.",
-          "At Genikode we turn that into a scoped plan during a free consultation, then send a fixed quote with milestones — so you know the total before any work starts.",
+          "At Genikode I turn that into a scoped plan during a free consultation, then send a fixed quote with milestones — so you know the total before any work starts.",
         ],
       },
     ],

@@ -126,6 +126,12 @@ export const hiringPosts: PostInput[] = [
       { question: "What if requirements change on a fixed-price project?", answer: "Changes are quoted separately and added only after you approve them." },
       { question: "Can a project switch models midway?", answer: "Yes, by agreement — often at a milestone." },
     ],
+    related: [
+      { title: "What does fixed price software development actually mean?", href: "/blog/fixed-price-software-development" },
+      { title: "How to prevent scope creep", href: "/blog/how-to-prevent-scope-creep" },
+      { title: "Hire a dedicated developer", href: "/hire-developers" },
+      { title: "Services & pricing (USD)", href: "/services" },
+    ],
   },
 
   // ─────────────────────────────────────────────── Hire RN developer cost
@@ -309,7 +315,7 @@ export const hiringPosts: PostInput[] = [
       {
         heading: "About Genikode",
         paragraphs: [
-          `Genikode is a founder-led software studio based in Pakistan, serving clients worldwide. We build with Next.js, React Native and Node.js, quote fixed USD prices — websites from ${P.webFrom}, apps from ${P.appFrom}, custom systems from ${P.swFrom} — and put everything in your name from day one.`,
+          `Genikode is a founder-led software studio based in Pakistan, serving clients worldwide. I build with Next.js, React Native and Node.js, quote fixed USD prices — websites from ${P.webFrom}, apps from ${P.appFrom}, custom systems from ${P.swFrom} — and put everything in your name from day one.`,
         ],
       },
     ],
@@ -382,7 +388,7 @@ export const hiringPosts: PostInput[] = [
     ],
     faqs: [
       { question: "What's the number one cause of software project failure?", answer: "Unclear or changing requirements without a process to manage them." },
-      { question: "Can Genikode take over a failed project?", answer: "Often yes. We start with a code review and an honest assessment of what can be kept." },
+      { question: "Can Genikode take over a failed project?", answer: "Often yes. I start with a code review and an honest assessment of what can be kept." },
       { question: "How do I know if my project is in trouble?", answer: "Missed demos, vague updates, and features that are 'almost done' for weeks are early warnings." },
     ],
   },

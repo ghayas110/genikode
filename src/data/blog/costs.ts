@@ -114,6 +114,7 @@ export const costPosts: PostInput[] = [
       },
     ],
     faqs: [
+      { question: "Should you hire React developers nearshore or locally?", answer: "Locally if you need people in the office or the same working hours every day, at local salary rates. Nearshore or offshore if you want lower rates with some time-zone overlap. What matters most is a written scope, weekly working builds and the code in your own accounts, wherever the developer sits." },
       { question: "What is a fair hourly rate for a React developer?", answer: "About $51 to $75 per hour is common on large freelance marketplaces. Rates are higher for US-based senior developers and lower in South Asia, where $20 to $50 per hour is typical for agencies." },
       { question: "Is it cheaper to hire a React developer or an agency?", answer: "A freelancer is usually cheaper for a small task. For a whole product you also need design, backend work and testing, so compare the cost of the finished product." },
       { question: "Can one React developer build a full web app?", answer: "Yes, if they also work on the backend. Ask for a full-stack developer with React and Node.js experience, and ask to see an app they built alone." },

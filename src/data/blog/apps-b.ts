@@ -56,7 +56,7 @@ export const appPostsB: PostInput[] = [
       {
         heading: "Genikode handles submission for you",
         paragraphs: [
-          `Store submission is included in every Genikode app, from MVPs (${P.appMvp}) upward. We set up the listings in your accounts, handle reviewer questions and fix anything they flag.`,
+          `Store submission is included in every Genikode app, from MVPs (${P.appMvp}) upward. I set up the listings in your accounts, handle reviewer questions and fix anything they flag.`,
         ],
       },
     ],
@@ -172,7 +172,7 @@ export const appPostsB: PostInput[] = [
       {
         heading: "Building it in with Genikode",
         paragraphs: [
-          `We design payments and subscriptions into the app from the first milestone, using store billing or a payment provider as the rules require. Business apps with payments and subscriptions typically sit at ${P.appBusiness}.`,
+          `I design payments and subscriptions into the app from the first milestone, using store billing or a payment provider as the rules require. Business apps with payments and subscriptions typically sit at ${P.appBusiness}.`,
         ],
       },
     ],
@@ -235,7 +235,7 @@ export const appPostsB: PostInput[] = [
       {
         heading: "Genikode builds both",
         paragraphs: [
-          "Because we work in Next.js and React Native, we can start with whichever fits your budget and add the other later on the same backend. We'll recommend the cheaper option if it genuinely does the job.",
+          "Because I work in Next.js and React Native, I can start with whichever fits your budget and add the other later on the same backend. I'll recommend the cheaper option if it genuinely does the job.",
         ],
       },
     ],
@@ -299,7 +299,7 @@ export const appPostsB: PostInput[] = [
       {
         heading: "AI features by Genikode",
         paragraphs: [
-          "We add AI where it saves real time — support assistants trained on your own content, smart search, automatic reports — with a human check on anything that matters. We use AI ourselves to work faster, and every line we ship is reviewed by an engineer.",
+          "I add AI where it saves real time — support assistants trained on your own content, smart search, automatic reports — with a human check on anything that matters. I use AI ourselves to work faster, and every line I ship is reviewed by an engineer.",
         ],
       },
     ],
@@ -360,7 +360,7 @@ export const appPostsB: PostInput[] = [
       {
         heading: "How Genikode builds backends",
         paragraphs: [
-          `Our apps come with a Node.js backend and admin panel as standard, deployed to cloud accounts in your name. MVP apps (${P.appMvp}) include a basic backend and authentication; business apps (${P.appBusiness}) add payments, notifications and a full admin panel.`,
+          `My apps come with a Node.js backend and admin panel as standard, deployed to cloud accounts in your name. MVP apps (${P.appMvp}) include a basic backend and authentication; business apps (${P.appBusiness}) add payments, notifications and a full admin panel.`,
         ],
       },
     ],
@@ -423,7 +423,7 @@ export const appPostsB: PostInput[] = [
       {
         heading: "Building a marketplace with Genikode",
         paragraphs: [
-          "We help founders scope a launchable niche version first, then build buyer and seller apps with React Native and a Node.js backend that handles payments and payouts. You get a fixed quote per phase and own everything.",
+          "I help founders scope a launchable niche version first, then build buyer and seller apps with React Native and a Node.js backend that handles payments and payouts. You get a fixed quote per phase and own everything.",
         ],
       },
     ],
