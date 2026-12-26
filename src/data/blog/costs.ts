@@ -47,7 +47,7 @@ export const costPosts: PostInput[] = [
     category: "hiring",
     published: DATE,
     metaTitle: "How Much Does It Cost to Hire a React Developer? (2027)",
-    metaDescription: `Cost to hire a React developer in 2027: freelance rates, US salary plus benefits, agency rates by region, and dedicated developers from ${P.dedicated}.`,
+    metaDescription: `What it costs to hire a React developer in 2027: freelance rates, US salary plus benefits, agency rates, and dedicated developers from ${P.dedicated}.`,
     h1: "How much does it cost to hire a React developer?",
     keywords: ["how much does it cost to hire a react developer", "react developer hourly rate", "hire react developer", "react developer salary cost"],
     intro:
@@ -299,6 +299,11 @@ export const costPosts: PostInput[] = [
   // ─────────────────────────────────────────────── Web app cost
   {
     slug: "web-app-development-cost",
+    related: [
+      { title: "Custom learning platforms (LMS)", href: "/industries/lms-development" },
+      { title: "Web development services", href: "/web-development" },
+      { title: "Services & pricing (USD)", href: "/services" },
+    ],
     category: "web",
     published: DATE,
     metaTitle: "How Much Does It Cost to Build a Web App in 2027?",
@@ -380,7 +385,7 @@ export const costPosts: PostInput[] = [
     category: "web",
     published: DATE,
     metaTitle: "How Much Does UI/UX Design Cost in 2027?",
-    metaDescription: `UI/UX design cost in 2027: UX audits ${P.uxAudit}, product design ${P.uiDesign}, prototypes ${P.prototype}. What you get, and when to pay for design separately.`,
+    metaDescription: `UI/UX design cost in 2027: UX audits ${P.uxAudit}, product design ${P.uiDesign}, prototypes ${P.prototype}, and when to pay for design separately.`,
     h1: "How much does UI/UX design cost?",
     keywords: ["ui ux design cost", "how much does ui ux design cost", "app design cost", "website design cost", "prototype cost"],
     intro:

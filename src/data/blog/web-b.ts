@@ -75,7 +75,7 @@ export const webPostsB: PostInput[] = [
     updated: "2026-12-12",
     category: "web",
     metaTitle: "What Makes a Website SEO-Friendly? 2027 Checklist",
-    metaDescription: "A practical checklist of what makes a website SEO-friendly in 2027: structure, speed, titles, schema, internal links, mobile and content — and what to ask your developer.",
+    metaDescription: "A checklist of what makes a website SEO-friendly in 2027: structure, speed, titles, schema, internal links and mobile, plus what to ask your developer.",
     h1: "What makes a website SEO-friendly? A 2027 checklist",
     keywords: ["seo friendly website", "seo website checklist", "technical seo checklist", "seo website development"],
     intro:
@@ -449,7 +449,7 @@ export const webPostsB: PostInput[] = [
     updated: "2026-12-12",
     category: "web",
     metaTitle: "Web Developer Hourly Rates by Country in 2027",
-    metaDescription: `Web developer hourly rates by country in 2027 — US, UK, Europe, Latin America and South Asia — and how to compare hourly and fixed-price quotes. Genikode: ${P.hourly}.`,
+    metaDescription: `Web developer hourly rates in 2027 across the US, UK, Europe, Latin America and South Asia, and how to compare quotes. Genikode: ${P.hourly}.`,
     h1: "How much do web developers charge per hour in 2027?",
     keywords: ["web developer hourly rate", "web developer rates by country", "how much do web developers charge", "freelance web developer rates"],
     intro:

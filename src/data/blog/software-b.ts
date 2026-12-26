@@ -200,7 +200,7 @@ export const softwarePostsB: PostInput[] = [
     updated: "2026-12-12",
     category: "software",
     metaTitle: "Restaurant Management System: Features & Cost (2027)",
-    metaDescription: `What a restaurant management system includes — POS, kitchen display, tables, inventory, staff and reports — and what a custom system costs (from ${P.swSingle}).`,
+    metaDescription: `What a restaurant management system includes, from POS and kitchen display to inventory and reports, and what a custom one costs (from ${P.swSingle}).`,
     h1: "What does a restaurant management system include, and what does it cost?",
     keywords: ["restaurant management system", "restaurant software cost", "kitchen display system", "restaurant pos and inventory"],
     intro:
@@ -265,7 +265,7 @@ export const softwarePostsB: PostInput[] = [
     updated: "2026-12-12",
     category: "software",
     metaTitle: "How Much Does Custom Software Development Cost? (2027)",
-    metaDescription: `Custom software development cost in 2027: prices by project type, hourly rates, what drives cost, and how to budget — from ${P.swSingle} for a single business system.`,
+    metaDescription: `Custom software development cost in 2027: prices by project type, hourly rates, cost drivers and budgeting, from ${P.swSingle} for one business system.`,
     h1: "How much does custom software development cost?",
     keywords: ["custom software development cost", "cost of custom software", "business software development price", "bespoke software cost"],
     intro:
@@ -336,7 +336,7 @@ export const softwarePostsB: PostInput[] = [
     updated: "2026-12-12",
     category: "software",
     metaTitle: "How Small Businesses Can Use AI to Automate Work (2027)",
-    metaDescription: "Practical ways small businesses can use AI and automation in 2027 — reports, reminders, document reading, support and data entry — and what has to be in place first.",
+    metaDescription: "Practical ways small businesses can use AI and automation in 2027, from reports and reminders to document reading, and what to set up first.",
     h1: "How can a small business use AI to automate work?",
     keywords: ["ai automation for small business", "business process automation ai", "ai for business operations", "automate data entry with ai"],
     intro:

@@ -400,8 +400,7 @@ export const industryPages: AnswerPageData[] = [
     parent: INDUSTRIES,
     serviceType: "Custom LMS Development",
     metaTitle: "Custom LMS and Online Course Platform Development",
-    metaDescription:
-      "Custom learning platforms for tutors, academies and course creators: course pages, student portals, practice tools and payments. See Papersdock, a live platform.",
+    metaDescription: "Custom learning platforms for tutors, academies and course creators: courses, student portals, practice tools and payments. See Papersdock, live now.",
     h1: "Need a custom learning platform for your courses or academy?",
     intro:
       "I build learning platforms for tutors and academies who have outgrown Zoom links and WhatsApp groups: course pages, a student portal, practice tools and one place to answer questions.",

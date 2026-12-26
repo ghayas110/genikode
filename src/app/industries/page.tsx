@@ -2,11 +2,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { industryPages } from "@/data/industryPages";
-import { BASE_URL, withOg } from "@/data/site";
+import { BASE_URL, withOg, pageTitle } from "@/data/site";
 import CtaBand from "@/components/CtaBand";
 
 export const metadata: Metadata = {
-  title: "Industries: Custom Software and Online Stores by Sector",
+  title: pageTitle("Industries: Custom Software and Online Stores by Sector"),
   description: "Custom software for event venues, online stores, learning platforms, manufacturers, clinics and retail: booking systems, stores, LMS, ERP and POS.",
   alternates: { canonical: `${BASE_URL}/industries` },
   openGraph: withOg({

@@ -5,10 +5,15 @@ export const webPostsA: PostInput[] = [
   // ─────────────────────────────────────────────── E-commerce website cost
   {
     slug: "ecommerce-website-cost",
+    related: [
+      { title: "Custom online store development", href: "/industries/ecommerce-website-development" },
+      { title: "Web development services", href: "/web-development" },
+      { title: "Services & pricing (USD)", href: "/services" },
+    ],
     updated: "2026-12-12",
     category: "web",
     metaTitle: "How Much Does an E-commerce Website Cost in 2027?",
-    metaDescription: `E-commerce website cost in 2027: Shopify vs custom stores, what drives the price, and real USD ranges from ${P.webBusiness} for a small store to ${P.webApp} for custom builds.`,
+    metaDescription: `E-commerce website cost in 2027: Shopify vs custom, what drives the price, and USD ranges from ${P.webBusiness} for a small store to ${P.webApp} custom.`,
     h1: "How much does an e-commerce website cost in 2027?",
     keywords: ["ecommerce website cost", "online store development cost", "custom ecommerce website price", "shopify vs custom store"],
     intro:
@@ -208,7 +213,7 @@ export const webPostsA: PostInput[] = [
     updated: "2026-12-12",
     category: "web",
     metaTitle: "How Long Does It Take to Build a Website? (2027)",
-    metaDescription: `How long it takes to build a website in 2027: ${P.webStarterTime} for a starter site, ${P.webBusinessTime} for a business site, ${P.webAppTime} for a web app — and what causes delays.`,
+    metaDescription: `How long a website takes in 2027: ${P.webStarterTime} for a starter site, ${P.webBusinessTime} for a business site, ${P.webAppTime} for a web app.`,
     h1: "How long does it take to build a website?",
     keywords: ["how long to build a website", "website development timeline", "how long does web development take"],
     intro:

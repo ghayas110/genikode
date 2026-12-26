@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import AnswerPage from "@/components/AnswerPage";
 import { getIndustryPage, industryPages } from "@/data/industryPages";
-import { BASE_URL, withOg } from "@/data/site";
+import { BASE_URL, withOg, pageTitle } from "@/data/site";
 
 export function generateStaticParams() {
   return industryPages.map((p) => ({ slug: p.slug.replace("industries/", "") }));
@@ -16,7 +16,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   if (!data) return {};
   const url = `${BASE_URL}/${data.slug}`;
   return {
-    title: data.metaTitle,
+    title: pageTitle(data.metaTitle),
     description: data.metaDescription,
     alternates: { canonical: url },
     openGraph: withOg({ title: data.metaTitle, description: data.metaDescription, url }),

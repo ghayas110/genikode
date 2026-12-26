@@ -5,7 +5,7 @@ import { ArrowUpRight } from "lucide-react";
 import { projectsData } from "@/app/work/[slug]/data";
 import CtaBand from "@/components/CtaBand";
 import TextCover from "@/components/TextCover";
-import { withOg } from "@/data/site";
+import { withOg, pageTitle } from "@/data/site";
 
 const baseUrl = "https://genikode.com";
 
@@ -29,7 +29,7 @@ const studies = order
   .map((slug) => ({ slug, ...projectsData[slug] }));
 
 export const metadata: Metadata = {
-  title: "Case Studies: Websites, Apps and Systems I've Built",
+  title: pageTitle("Case Studies: Websites, Apps and Systems I've Built"),
   description:
     "Case studies of websites, mobile apps and custom software built by Genikode for clients worldwide, across fintech, healthcare, education and retail.",
   alternates: { canonical: `${baseUrl}/case-studies` },

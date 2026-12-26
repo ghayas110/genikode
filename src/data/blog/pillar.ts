@@ -10,7 +10,7 @@ export const pillarPosts: PostInput[] = [
     updated: "2026-12-12",
     category: "web",
     metaTitle: "Web Development Cost in 2027: Prices & Average Pricing",
-    metaDescription: `How much does web development cost in 2027? Real web development prices in USD: websites from ${P.webFrom}, business sites ${P.webBusiness}, web apps ${P.webApp}, plus averages and hidden costs.`,
+    metaDescription: `Web development cost in 2027, in USD: websites from ${P.webFrom}, business sites ${P.webBusiness}, web apps ${P.webApp}, plus averages and hidden costs.`,
     h1: "How much does web development cost in 2027?",
     keywords: [
       "web development cost",

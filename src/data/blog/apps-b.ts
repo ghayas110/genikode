@@ -8,7 +8,7 @@ export const appPostsB: PostInput[] = [
     updated: "2026-12-12",
     category: "apps",
     metaTitle: "How to Publish an App on the App Store & Google Play (2027)",
-    metaDescription: "Step-by-step guide to publishing an app on the Apple App Store and Google Play in 2027: accounts, fees, review times, testing rules and common rejection reasons.",
+    metaDescription: "How to publish an app on the App Store and Google Play in 2027: accounts, fees, review times, testing rules and common rejection reasons.",
     h1: "How do you publish an app on the App Store and Google Play?",
     keywords: ["publish app on app store", "how to publish app on google play", "app store submission", "app store rejection reasons"],
     intro:
@@ -73,7 +73,7 @@ export const appPostsB: PostInput[] = [
     updated: "2026-12-12",
     category: "apps",
     metaTitle: "How to Validate an App Idea Before You Build (2027)",
-    metaDescription: "Seven practical ways to validate an app idea before spending on development — interviews, landing pages, prototypes and pre-sales — and what counts as real validation.",
+    metaDescription: "Seven ways to validate an app idea before paying for development: interviews, landing pages, prototypes and pre-sales, and what real validation looks like.",
     h1: "How do you validate an app idea before building it?",
     keywords: ["validate app idea", "app idea validation", "test startup idea", "before building an app"],
     intro:
@@ -252,7 +252,7 @@ export const appPostsB: PostInput[] = [
     updated: "2026-12-12",
     category: "apps",
     metaTitle: "How Much Does It Cost to Add AI to an App? (2027)",
-    metaDescription: "What it costs to add AI features — chatbots, smart search, summaries, document reading — to an app or website in 2027: build cost, monthly AI usage costs and risks.",
+    metaDescription: "What it costs to add AI to an app or website in 2027, from chatbots to smart search and summaries: build cost, monthly usage costs and risks.",
     h1: "How much does it cost to add AI features to an app?",
     keywords: ["add ai to app cost", "ai chatbot development cost", "ai app development", "integrate ai into app"],
     intro:

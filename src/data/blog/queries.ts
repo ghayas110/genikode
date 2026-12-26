@@ -21,8 +21,7 @@ export const queryPosts: PostInput[] = [
     category: "hiring",
     published: DATE,
     metaTitle: "What Does Fixed Price Software Development Mean?",
-    metaDescription:
-      "Fixed price software development means one agreed price for a written scope. What is included, what is not, how changes work, and how to avoid a bad fixed quote.",
+    metaDescription: "Fixed price software development means one agreed price for a written scope. What it covers, how changes work, and how to avoid a bad fixed quote.",
     h1: "What does fixed price software development actually mean?",
     keywords: [
       "what does fixed price software development actually mean",
@@ -226,8 +225,7 @@ export const queryPosts: PostInput[] = [
     category: "software",
     published: DATE,
     metaTitle: "What Is the Total Cost of Owning a POS System?",
-    metaDescription:
-      "The total cost of owning a POS system over three years: software, hardware, card fees, setup and staff time, with a worked example, enterprise costs and SKU automation.",
+    metaDescription: "The three-year cost of owning a POS system: software, hardware, card fees, setup and staff time, with a worked example and enterprise costs.",
     h1: "What is the total cost of owning a POS system?",
     keywords: [
       "what is the total cost of owning a pos system",

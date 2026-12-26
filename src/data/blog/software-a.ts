@@ -14,7 +14,7 @@ export const softwarePostsA: PostInput[] = [
     category: "software",
     updated: "2026-12-12",
     metaTitle: "How Much Does ERP Software Cost in 2027?",
-    metaDescription: `ERP software cost in 2027: licensed ERP per user, a worked example for 15 users, and custom ERP prices (${P.swSingle} per module, ${P.swErp} multi-module).`,
+    metaDescription: `ERP cost in 2027: licensed ERP per user, a 15-user worked example, and custom ERP prices (${P.swSingle} per module, ${P.swErp} multi-module).`,
     h1: "How much does ERP software cost?",
     keywords: ["how much does erp software cost", "how much is erp software", "erp development cost", "custom erp cost", "erp software price", "cost of erp system for small business"],
     intro:
@@ -242,7 +242,7 @@ export const softwarePostsA: PostInput[] = [
     updated: "2026-12-12",
     category: "software",
     metaTitle: "How Much Does Clinic Management Software Cost? (2027)",
-    metaDescription: `Custom clinic management software cost in 2027: appointments, patient records, billing and prescriptions — features, data security and prices from ${P.swSingle}.`,
+    metaDescription: `Clinic management software cost in 2027: appointments, patient records, billing and prescriptions, data security, and prices from ${P.swSingle}.`,
     h1: "How much does clinic management software cost?",
     keywords: ["clinic management software cost", "clinic management system", "medical practice software development", "patient management system cost"],
     intro:

@@ -364,7 +364,7 @@ export const appPostsA: PostInput[] = [
     updated: "2026-12-12",
     category: "apps",
     metaTitle: "How Much Does a Food Delivery App Cost to Build? (2027)",
-    metaDescription: `Food delivery app development cost in 2027: customer, restaurant and rider apps, admin panel, features and timeline. Single-restaurant apps from ${P.appMvp}; marketplaces ${P.appComplex}.`,
+    metaDescription: `Food delivery app cost in 2027: customer, restaurant and rider apps plus admin panel. Single-restaurant apps from ${P.appMvp}; marketplaces ${P.appComplex}.`,
     h1: "How much does it cost to build a food delivery app?",
     keywords: ["food delivery app cost", "restaurant ordering app cost", "food delivery app development", "build an app like ubereats"],
     intro:
