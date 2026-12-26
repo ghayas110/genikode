@@ -118,6 +118,13 @@ export default function ServicesPage() {
             </div>
           ))}
         </div>
+        <p className="mt-6 text-body">
+          Need a simple business site?{" "}
+          <Link href="/offer" className="underline hover:text-brand">
+            See the {WEBSITE_STARTING_PRICE} business website package
+          </Link>
+          .
+        </p>
 
         {groups.map((g) => (
           <section key={g.heading} className="mt-20">

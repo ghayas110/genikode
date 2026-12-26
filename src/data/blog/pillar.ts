@@ -7,6 +7,11 @@ import { P, regionalRates } from "./prices";
 export const pillarPosts: PostInput[] = [
   {
     slug: "web-development-cost",
+    related: [
+      { title: "The $400 business website package", href: "/offer" },
+      { title: "Web development services", href: "/web-development" },
+      { title: "Services & pricing (USD)", href: "/services" },
+    ],
     updated: "2026-12-12",
     category: "web",
     metaTitle: "Web Development Cost in 2027: Prices & Average Pricing",
