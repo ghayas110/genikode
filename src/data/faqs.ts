@@ -24,7 +24,7 @@ export const homeFaqs: FaqItem[] = [
   {
     question: "How long does it take to build a mobile app or website?",
     answer:
-      "A typical marketing website takes 2–4 weeks, and a mobile app MVP takes 6–12 weeks depending on features. Timelines firm up after we scope the project together; we work in short milestones so you see progress every week.",
+      "A typical marketing website takes 2 to 4 weeks, and a mobile app MVP takes 6 to 12 weeks depending on features. Timelines firm up after we scope the project together; we work in short milestones so you see progress every week.",
   },
   {
     question: "What technologies does Genikode use?",
