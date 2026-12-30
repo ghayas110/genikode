@@ -61,14 +61,6 @@ const sites: Site[] = [
     image: "/images/hero/papersdock",
     focus: 15,
   },
-  {
-    word: "ordering sites",
-    name: "Elite Super Mart",
-    category: "grocery delivery",
-    href: "https://elite-super-mart.vercel.app",
-    image: "/images/hero/elite",
-    focus: 78,
-  },
 ];
 
 const STEP_MS = 5200;

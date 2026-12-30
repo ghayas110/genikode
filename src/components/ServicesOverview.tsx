@@ -36,12 +36,13 @@ const services = [
   },
 ];
 
-// Real client work only. Outer columns are hidden on phones.
+// Real client work on the client's own domain only (vercel.app sites stay on /work).
+// Outer columns are hidden on phones.
 const columns: { images: string[]; outer: boolean; side: -1 | 1 }[] = [
-  { side: -1, outer: true, images: ["cartonxpert.jpg", "royaldental.png", "faaslay.jpg", "moosaministry.jpg"] },
-  { side: -1, outer: false, images: ["tapedges.jpg", "skylight-ballroom.jpg", "abdul-razzak-catering.jpg", "shariahcompliance.png"] },
-  { side: 1, outer: false, images: ["sarah-palace.jpg", "elite-super-mart.jpg", "papersdock.jpg", "arouse-enterprises.jpg"] },
-  { side: 1, outer: true, images: ["alamantrust.png", "murtaza-kazmi.jpg", "skylight-ballroom.jpg", "tapedges.jpg"] },
+  { side: -1, outer: true, images: ["cartonxpert.jpg", "arouse-enterprises.jpg", "faaslay.jpg", "papersdock.jpg"] },
+  { side: -1, outer: false, images: ["tapedges.jpg", "skylight-ballroom.jpg", "abdul-razzak-catering.jpg", "sarah-palace.jpg"] },
+  { side: 1, outer: false, images: ["faaslay.jpg", "papersdock.jpg", "arouse-enterprises.jpg", "cartonxpert.jpg"] },
+  { side: 1, outer: true, images: ["skylight-ballroom.jpg", "tapedges.jpg", "sarah-palace.jpg", "abdul-razzak-catering.jpg"] },
 ];
 
 function Column({

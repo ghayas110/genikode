@@ -129,14 +129,12 @@ function SoftwareTile({ p, i, reduced }: { p: Software; i: number; reduced: bool
   );
 }
 
-// The sites shown in the hero are not repeated here.
+// The sites shown in the hero are not repeated here. Homepage shows only sites on the
+// client's own domain; sites still on vercel.app are listed on /work only.
 const items: Item[] = [
   { title: "Arouse Enterprises", category: "Construction and interiors", image: "/images/work/arouse-enterprises.jpg", href: "https://arouseenterprises.com" },
-  { title: "Shariah Compliance Solutions", category: "Finance and consulting", image: "/images/work/shariahcompliance.png", href: "https://shariahcompliancessolutions.vercel.app" },
-  { title: "Al-Aman Trust", category: "Corporate website", image: "/images/work/alamantrust.png", href: "https://alamantrustlltd.vercel.app" },
+  { title: "Skylight Ballroom", category: "Wedding venue and catering", image: "/images/work/skylight-ballroom.jpg", href: "https://www.skylightballroom.com" },
   { title: "Abdul Razzak Catering", category: "Catering company", image: "/images/work/abdul-razzak-catering.jpg", href: "https://abdulrazzakcatering.com" },
-  { title: "Moosa Ministry", category: "Ministry website", image: "/images/work/moosaministry.jpg", href: "https://moosaministry.vercel.app" },
-  { title: "Dr Murtaza Kazmi", category: "Doctor's practice website", image: "/images/work/murtaza-kazmi.jpg", href: "https://murtuzakazmi.vercel.app" },
 ];
 
 /**
