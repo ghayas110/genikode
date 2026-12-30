@@ -108,7 +108,7 @@ const showcase = {
     name: "Elite Super Mart",
     kind: "Grocery store taking orders on WhatsApp",
     image: "/images/work/elite-super-mart.jpg",
-    href: "https://elite-super-mart.vercel.app",
+    href: "https://elitesupermart.net",
     built: [
       "Over 2,600 products across 13 departments",
       "Customers fill a basket and send the order on WhatsApp",
@@ -599,7 +599,7 @@ export const servicePages: AnswerPageData[] = [
           name: "Welab Health",
           kind: "Telemedicine and diagnostics platform",
           image: "/images/welab.png",
-          href: "https://welab.health",
+          href: "https://www.welab.health",
           caseStudy: "/work/welab",
           built: ["Connects patients with specialist doctors", "Telemedicine and diagnostics in one platform"],
         },

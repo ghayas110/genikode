@@ -61,6 +61,14 @@ const sites: Site[] = [
     image: "/images/hero/papersdock",
     focus: 15,
   },
+  {
+    word: "ordering sites",
+    name: "Elite Super Mart",
+    category: "grocery delivery",
+    href: "https://elitesupermart.net",
+    image: "/images/hero/elite",
+    focus: 78,
+  },
 ];
 
 const STEP_MS = 5200;

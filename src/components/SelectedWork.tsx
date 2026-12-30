@@ -2,26 +2,20 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useRef, useState } from "react";
-import {
-  AnimatePresence,
-  m,
-  useMotionValue,
-  useReducedMotion,
-  useSpring,
-  useTransform,
-  useVelocity,
-} from "framer-motion";
-import { ArrowUpRight } from "lucide-react";
+import { m, useReducedMotion } from "framer-motion";
+import { ArrowUpRight, Check } from "lucide-react";
 import RevealHeading from "@/components/home/RevealHeading";
 import Magnetic from "@/components/home/Magnetic";
 import { ease, inView } from "@/components/home/motion";
 
 type Item = {
   title: string;
+  /** The client's own domain, shown as text so visitors see it is a real, live site. */
+  domain: string;
   category: string;
   image: string;
-  href: string;
+  /** Things a visitor can check on the live site. */
+  built: string[];
 };
 
 type Software = {
@@ -129,36 +123,111 @@ function SoftwareTile({ p, i, reduced }: { p: Software; i: number; reduced: bool
   );
 }
 
-// The sites shown in the hero are not repeated here. Homepage shows only sites on the
-// client's own domain; sites still on vercel.app are listed on /work only.
+// Live client sites on the client's own domain only. Sites still on vercel.app are on /work.
 const items: Item[] = [
-  { title: "Arouse Enterprises", category: "Construction and interiors", image: "/images/work/arouse-enterprises.jpg", href: "https://arouseenterprises.com" },
-  { title: "Skylight Ballroom", category: "Wedding venue and catering", image: "/images/work/skylight-ballroom.jpg", href: "https://www.skylightballroom.com" },
-  { title: "Abdul Razzak Catering", category: "Catering company", image: "/images/work/abdul-razzak-catering.jpg", href: "https://abdulrazzakcatering.com" },
+  {
+    title: "CartonXpert",
+    domain: "cartonxpert.com",
+    category: "Carton and packaging manufacturer",
+    image: "/images/work/cartonxpert.jpg",
+    built: [
+      "Product range and past packaging projects by industry",
+      "Every page leads to a quote form with the details needed to price a carton",
+      "A staff portal behind it turns quotes into work orders",
+    ],
+  },
+  {
+    title: "Welab Health",
+    domain: "welab.health",
+    category: "Healthcare logistics platform",
+    image: "/images/work/welab-health.jpg",
+    built: [
+      "Patients book lab tests and home services in an app",
+      "A health professional is scheduled and routed to each booking",
+      "Clinics and labs run the operation from one admin portal",
+    ],
+  },
+  {
+    title: "TapEdges",
+    domain: "tapedges.com",
+    category: "NFC smart business cards",
+    image: "/images/work/tapedges.jpg",
+    built: [
+      "Card range with prices and an order flow",
+      "A design studio where buyers plan their card",
+      "Every card links to a profile its owner can update",
+    ],
+  },
+  {
+    title: "Papersdock",
+    domain: "papersdock.com",
+    category: "A-Level Computer Science platform",
+    image: "/images/work/papersdock.jpg",
+    built: [
+      "Course pages with registration for each new course",
+      "A pseudocode compiler that runs in the browser",
+      "A student portal and a query portal for questions",
+    ],
+  },
+  {
+    title: "Elite Super Mart",
+    domain: "elitesupermart.net",
+    category: "Online supermarket and pharmacy",
+    image: "/images/work/elite-super-mart.jpg",
+    built: [
+      "Shopping across more than 25 departments, from groceries to pharmacy",
+      "Delivery across Karachi in about 60 minutes, or store pickup",
+      "Pay by cash or card on arrival, or order on WhatsApp",
+    ],
+  },
+  {
+    title: "Faaslay",
+    domain: "faaslay.com",
+    category: "Clothing brand selling in drops",
+    image: "/images/work/faaslay.jpg",
+    built: [
+      "Collections released as drops, with sizes and sale prices",
+      "Cash on delivery, Easypaisa, JazzCash and bank transfer",
+      "Size guide, exchange policy and WhatsApp help",
+    ],
+  },
+  {
+    title: "Arouse Enterprises",
+    domain: "arouseenterprises.com",
+    category: "Interiors, exteriors and construction",
+    image: "/images/work/arouse-enterprises.jpg",
+    built: [
+      "Five disciplines explained on clear service pages",
+      "A before and after comparison you can drag",
+      "Project gallery and a project enquiry form",
+    ],
+  },
+  {
+    title: "Skylight Ballroom",
+    domain: "skylightballroom.com",
+    category: "Wedding venue and in-house caterer",
+    image: "/images/work/skylight-ballroom.jpg",
+    built: [
+      "The ballroom, services and a booking request online",
+      "A staff portal behind the public site",
+      "Each event keeps its hall, date, package and menu together",
+    ],
+  },
+  {
+    title: "Abdul Razzak Catering",
+    domain: "abdulrazzakcatering.com",
+    category: "Wedding and event caterer",
+    image: "/images/work/abdul-razzak-catering.jpg",
+    built: [
+      "Menu shown by dish, priced per head",
+      "A quotation request for each function",
+      "Staff login for the team",
+    ],
+  },
 ];
 
-/**
- * An index of live client sites. With a mouse, a preview of the hovered site follows the
- * cursor (the old dark site's portfolio did the same). On phones each row carries a thumbnail.
- */
 export default function SelectedWork() {
   const reduced = useReducedMotion();
-  const list = useRef<HTMLUListElement>(null);
-  const [active, setActive] = useState<number | null>(null);
-
-  const px = useMotionValue(0);
-  const py = useMotionValue(0);
-  const x = useSpring(px, { stiffness: 170, damping: 22, mass: 0.5 });
-  const y = useSpring(py, { stiffness: 170, damping: 22, mass: 0.5 });
-  // The card leans into the direction it is moving.
-  const rotate = useTransform(useVelocity(x), [-1800, 0, 1800], [-9, 0, 9], { clamp: true });
-
-  const track = (e: React.PointerEvent) => {
-    const r = list.current?.getBoundingClientRect();
-    if (!r) return;
-    px.set(e.clientX - r.left);
-    py.set(e.clientY - r.top);
-  };
 
   return (
     <section aria-labelledby="work-heading" className="py-20 md:py-28">
@@ -175,91 +244,59 @@ export default function SelectedWork() {
           ))}
         </ul>
 
-        <h3 className="mt-16 text-xl font-semibold tracking-tight md:mt-20 md:text-2xl">Live websites</h3>
+        <h3 className="mt-16 text-xl font-semibold tracking-tight md:mt-20 md:text-2xl">Live client websites</h3>
+        <p className="mt-2 max-w-2xl text-body">Each one runs on the client&apos;s own domain. Open it and try it.</p>
 
-        <ul
-          ref={list}
-          onPointerMove={(e) => e.pointerType === "mouse" && track(e)}
-          onPointerLeave={() => setActive(null)}
-          className="relative mt-3 border-b border-line md:mt-5"
-        >
+        <ul className="mt-6 border-b border-line md:mt-8">
           {items.map((p, i) => (
             <m.li
               key={p.title}
               initial={reduced ? false : { opacity: 0, y: 28 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={inView}
-              transition={{ duration: 0.7, ease, delay: (i % 4) * 0.06 }}
+              transition={{ duration: 0.7, ease, delay: (i % 3) * 0.06 }}
               className="border-t border-line"
             >
               <a
-                href={p.href}
+                href={`https://${p.domain === "skylightballroom.com" || p.domain === "welab.health" ? "www." : ""}${p.domain}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                onPointerEnter={(e) => {
-                  if (e.pointerType !== "mouse") return;
-                  track(e);
-                  setActive(i);
-                }}
-                className="group flex items-center gap-4 py-4 focus-visible:-outline-offset-2 md:gap-8 md:py-7"
+                className="group grid gap-4 py-6 focus-visible:-outline-offset-2 sm:grid-cols-[11rem_minmax(0,1fr)] sm:gap-6 md:grid-cols-[15rem_minmax(0,1fr)_minmax(0,1.15fr)_auto] md:items-center md:gap-8 md:py-8"
               >
-                {/* Phones and touch screens: a small thumbnail stands in for the floating preview. */}
-                <span className="relative block aspect-[4/3] w-24 shrink-0 overflow-hidden rounded-xl border border-line bg-brand-soft sm:w-32 md:hidden">
-                  <Image src={p.image} alt="" fill sizes="128px" className="object-cover object-top" />
+                <span className="relative block aspect-[16/10] overflow-hidden rounded-xl border border-line bg-brand-soft">
+                  <Image
+                    src={p.image}
+                    alt={`${p.title} website`}
+                    fill
+                    sizes="(max-width: 640px) 90vw, 240px"
+                    className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.06]"
+                  />
                 </span>
-                <span className="min-w-0 flex-1 md:flex md:items-baseline md:justify-between md:gap-8">
-                  <span
-                    className={`block text-xl font-semibold leading-tight tracking-tight transition-[color,transform] duration-500 ease-out md:text-4xl lg:text-5xl md:group-hover:translate-x-4 group-hover:text-brand ${
-                      active !== null && active !== i ? "md:text-quiet" : ""
-                    }`}
-                  >
+                <span className="min-w-0">
+                  <span className="block text-2xl font-semibold leading-tight tracking-tight transition-colors group-hover:text-brand md:text-3xl">
                     {p.title}
                   </span>
-                  <span className="mt-1 block text-body md:mt-0 md:shrink-0 md:text-right md:text-lg">{p.category}</span>
+                  <span className="mt-1.5 inline-flex items-center gap-1 font-semibold text-brand">
+                    {p.domain}
+                    <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
+                  </span>
+                  <span className="mt-1 block text-body">{p.category}</span>
                 </span>
-                <ArrowUpRight
-                  className="h-5 w-5 shrink-0 text-brand transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1 md:h-7 md:w-7"
-                  aria-hidden="true"
-                />
+                <ul className="grid gap-2 sm:col-start-2 md:col-start-auto">
+                  {p.built.map((b) => (
+                    <li key={b} className="flex gap-2.5 leading-snug text-body">
+                      <Check className="mt-0.5 h-4 w-4 shrink-0 text-brand" aria-hidden="true" />
+                      <span>{b}</span>
+                    </li>
+                  ))}
+                </ul>
+                <span className="hidden h-12 w-12 items-center justify-center rounded-full border border-line text-brand transition-colors duration-300 group-hover:border-brand group-hover:bg-brand group-hover:text-onbrand md:flex">
+                  <ArrowUpRight className="h-5 w-5" aria-hidden="true" />
+                </span>
                 <span className="sr-only">(opens the live site)</span>
               </a>
             </m.li>
           ))}
-
-          {/* The floating preview. Mouse only; hidden from assistive tech, which reads the links. */}
-          {!reduced && (
-            <m.div
-              aria-hidden="true"
-              className="pointer-events-none absolute left-0 top-0 z-10 hidden md:block"
-              style={{ x, y }}
-            >
-              <AnimatePresence>
-                {active !== null && (
-                  <m.div
-                    key="preview"
-                    className="relative -ml-[13rem] -mt-[9.75rem] h-[19.5rem] w-[26rem] overflow-hidden rounded-2xl border border-line bg-ink shadow-[0_30px_60px_-20px_rgb(17_22_20/0.35)]"
-                    style={{ rotate }}
-                    initial={{ opacity: 0, scale: 0.6 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    exit={{ opacity: 0, scale: 0.6 }}
-                    transition={{ duration: 0.35, ease }}
-                  >
-                    {items.map((p, i) => (
-                      <m.span
-                        key={p.title}
-                        className="absolute inset-0 block"
-                        initial={false}
-                        animate={{ opacity: i === active ? 1 : 0, scale: i === active ? 1 : 1.12 }}
-                        transition={{ duration: 0.45, ease }}
-                      >
-                        <Image src={p.image} alt="" fill sizes="416px" className="object-cover object-top" />
-                      </m.span>
-                    ))}
-                  </m.div>
-                )}
-              </AnimatePresence>
-            </m.div>
-          )}
         </ul>
 
         <div className="mt-10">

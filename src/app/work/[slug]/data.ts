@@ -194,7 +194,7 @@ export const projectsData: Record<string, any> = {
         title: "Welab Health",
         category: "Healthcare Logistics Platform",
         image: "/images/welab.png",
-        liveUrl: "https://welab.health",
+        liveUrl: "https://www.welab.health",
         year: "2024",
         metaDescription:
             "Welab Health case study: a healthcare logistics platform with a patient booking app, a health professional app, automated scheduling and routing, and admin and partner portals.",

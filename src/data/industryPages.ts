@@ -283,7 +283,7 @@ export const industryPages: AnswerPageData[] = [
     related: {
       heading: "Retail work I've built",
       items: [
-        { title: "Elite Super Mart: grocery store", desc: "Over 2,600 products in 13 departments, with basket orders sent by WhatsApp.", href: "https://elite-super-mart.vercel.app" },
+        { title: "Elite Super Mart: grocery store", desc: "Over 2,600 products in 13 departments, with basket orders sent by WhatsApp.", href: "https://elitesupermart.net" },
         { title: "Faaslay: clothing store", desc: "Product drops, size guides and cash on delivery for a clothing brand.", href: "https://faaslay.com" },
       ],
     },
@@ -326,7 +326,7 @@ export const industryPages: AnswerPageData[] = [
           name: "Elite Super Mart",
           kind: "Grocery store taking orders on WhatsApp",
           image: "/images/work/elite-super-mart.jpg",
-          href: "https://elite-super-mart.vercel.app",
+          href: "https://elitesupermart.net",
           built: [
             "Over 2,600 products across 13 departments",
             "Customers fill a basket and send the order on WhatsApp",

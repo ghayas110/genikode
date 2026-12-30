@@ -15,7 +15,7 @@ export type ProofItem = {
 
 const work = {
   faaslay: { name: "Faaslay", kind: "Clothing store with drops and cash on delivery", image: "/images/work/faaslay.jpg", href: "https://faaslay.com" },
-  elite: { name: "Elite Super Mart", kind: "Grocery store with WhatsApp basket orders", image: "/images/work/elite-super-mart.jpg", href: "https://elite-super-mart.vercel.app" },
+  elite: { name: "Elite Super Mart", kind: "Grocery store with WhatsApp basket orders", image: "/images/work/elite-super-mart.jpg", href: "https://elitesupermart.net" },
   tapedges: { name: "TapEdges", kind: "Smart card store with a design studio", image: "/images/work/tapedges.jpg", href: "https://tapedges.com" },
   arouse: { name: "Arouse Enterprises", kind: "Construction and interiors website", image: "/images/work/arouse-enterprises.jpg", href: "https://arouseenterprises.com" },
   cartonxpert: { name: "CartonXpert", kind: "Packaging factory website and ERP", image: "/images/work/cartonxpert.jpg", caseStudy: "/work/cartonxpert" },

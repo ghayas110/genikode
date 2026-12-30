@@ -82,7 +82,7 @@ const userProjects: Project[] = [
     title: "Elite Super Mart",
     category: "Grocery Store, WhatsApp Orders",
     image: "/images/work/elite-super-mart.jpg",
-    href: "https://elite-super-mart.vercel.app",
+    href: "https://elitesupermart.net",
   },
   {
     id: "alamantrust",
