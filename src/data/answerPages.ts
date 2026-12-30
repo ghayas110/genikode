@@ -47,6 +47,9 @@ export const answerPages: Record<string, AnswerPageData> = {
         { title: "Xpertva — Corporate Website", desc: "A corporate site for a global consulting firm, built with Next.js and a headless CMS.", href: "/work/xpertva" },
         { title: "Papersdock — LMS Platform", desc: "A learning platform for portfolio-based learning and peer reviews.", href: "/work/papersdock" },
         { title: "Sarah Palace — Booking Platform", desc: "A venue website with an enquiry flow and booking back office.", href: "/work/sarah-palace" },
+        { title: "Web app development", desc: "Customer portals, dashboards and platforms built with Next.js.", href: "/web-app-development" },
+        { title: "Custom software development", desc: "Internal systems built around how your business works.", href: "/software-development" },
+        { title: "SaaS development", desc: "Subscription products from first version to paying customers.", href: "/saas-development" },
       ],
     },
     metaTitle: "Web Development Company Serving Clients Worldwide",
@@ -139,6 +142,9 @@ export const answerPages: Record<string, AnswerPageData> = {
       items: [
         { title: "Bliq — Fintech App", desc: "A mobile fintech app for iOS and Android.", href: "/work/digitalbank" },
         { title: "Welab Health — Telemedicine Platform", desc: "A telemedicine and diagnostics platform connecting patients with specialist doctors.", href: "/work/welab" },
+        { title: "Ecommerce apps", desc: "Shopping apps connected to your store and stock.", href: "/mobile-app-development/ecommerce" },
+        { title: "Healthcare apps", desc: "Appointments, records and telemedicine for clinics.", href: "/mobile-app-development/healthcare" },
+        { title: "Fintech apps", desc: "Wallets, payments and budgeting apps on licensed providers.", href: "/mobile-app-development/fintech" },
       ],
     },
     metaTitle: "Mobile App Development Company for Global Clients",
@@ -230,6 +236,7 @@ export const answerPages: Record<string, AnswerPageData> = {
       heading: "A React Native app we've built",
       items: [
         { title: "Bliq — Fintech App", desc: "A digital banking app for iOS and Android, built with React Native, Node.js and AWS.", href: "/work/digitalbank" },
+        { title: "Hire a React Native developer", desc: "Hourly or monthly help on your iPhone and Android app.", href: "/hire-react-native-developers" },
       ],
     },
     metaTitle: "React Native App Development Company, Worldwide",

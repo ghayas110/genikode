@@ -4,6 +4,7 @@ import { projectsData } from '@/app/work/[slug]/data';
 import { OFFER_PATH, isOfferActive } from '@/app/offer/first-project/offer-config';
 import { posts } from '@/data/blog';
 import { industryPages } from '@/data/industryPages';
+import { servicePages } from '@/data/servicePages';
 
 // Regenerate hourly so time-limited entries (promos) drop without a redeploy.
 export const revalidate = 3600;
@@ -18,6 +19,7 @@ const CHANGED = {
     blog: new Date('2026-12-12'),
     serviceDetail: new Date('2026-12-12'),
     work: new Date('2026-12-12'),
+    servicePages: new Date('2026-12-30'),
 };
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -112,6 +114,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
         { url: `${baseUrl}/hire-developers`, lastModified: CHANGED.core, changeFrequency: 'monthly', priority: 0.9 },
         { url: `${baseUrl}/industries`, lastModified: CHANGED.core, changeFrequency: 'monthly', priority: 0.7 },
         ...industryPages.map((p) => ({ url: `${baseUrl}/${p.slug}`, lastModified: CHANGED.core, changeFrequency: 'monthly' as const, priority: 0.8 })),
+        ...servicePages.map((p) => ({ url: `${baseUrl}/${p.slug}`, lastModified: CHANGED.servicePages, changeFrequency: 'monthly' as const, priority: 0.8 })),
         { url: `${baseUrl}/blog`, lastModified: CHANGED.blog, changeFrequency: 'weekly', priority: 0.8 },
         ...posts.map((p) => ({ url: `${baseUrl}/blog/${p.slug}`, lastModified: new Date(p.updated), changeFrequency: 'monthly' as const, priority: p.slug === 'web-development-cost' ? 0.9 : 0.7 })),
     ];

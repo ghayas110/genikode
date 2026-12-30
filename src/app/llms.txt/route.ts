@@ -3,6 +3,7 @@
 import { pricing, formatTierPrice } from "@/data/pricing";
 import { CATEGORIES, posts, PILLAR } from "@/data/blog";
 import { industryPages, hireDevelopersPage } from "@/data/industryPages";
+import { servicePages } from "@/data/servicePages";
 import { BASE_URL } from "@/data/site";
 
 export const dynamic = "force-static";
@@ -26,6 +27,10 @@ ${services}
 
 Full pricing: ${BASE_URL}/services
 Cost questions answered: ${BASE_URL}/software-cost
+
+## Services, apps by industry and hiring
+
+${servicePages.map((p) => `- [${p.serviceType}](${BASE_URL}/${p.slug}): ${p.metaDescription}`).join("\n")}
 
 ## Industries
 

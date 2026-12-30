@@ -7,6 +7,7 @@ import PricingTiers from "@/components/PricingTiers";
 import { pricing, pricingOffers, HOURLY_RATE_RANGE, WEBSITE_STARTING_PRICE, APP_STARTING_PRICE } from "@/data/pricing";
 import { BASE_URL, BOOKING_URL, withOg } from "@/data/site";
 import CtaBand from "@/components/CtaBand";
+import { topLevelPages } from "@/data/servicePages";
 
 const PAGE_URL = `${BASE_URL}/services`;
 
@@ -137,6 +138,20 @@ export default function ServicesPage() {
             </div>
           </section>
         ))}
+
+        <section className="mt-24">
+          <h2 className="text-2xl md:text-4xl font-semibold tracking-tight mb-8">Services and developers by type</h2>
+          <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {topLevelPages.map((p) => (
+              <li key={p.slug}>
+                <Link href={`/${p.slug}`} className="flex h-full flex-col rounded-2xl border border-line p-5 transition-colors hover:border-brand">
+                  <span className="font-semibold">{p.serviceType}</span>
+                  <span className="mt-1 text-sm leading-relaxed text-body">{p.metaTitle}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
 
         <section className="mt-24">
           <h2 className="text-2xl md:text-4xl font-semibold tracking-tight mb-8">What affects the price?</h2>

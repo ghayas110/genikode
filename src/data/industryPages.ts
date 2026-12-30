@@ -468,6 +468,231 @@ export const industryPages: AnswerPageData[] = [
       { question: "How long does it take?", answer: `A course site with a student portal takes ${weeks(custom.tiers[0].timeline)}. A full platform takes ${weeks(custom.tiers[1].timeline)}.` },
     ],
   },
+
+  // ───────────────────────────────────────── Real estate and construction (added 2026-12-30)
+  {
+    slug: "industries/real-estate-website-development",
+    parent: INDUSTRIES,
+    serviceType: "Real Estate and Construction Websites",
+    metaTitle: "Real Estate and Construction Website Development",
+    metaDescription:
+      "Websites and portals for builders, contractors, interior firms and property businesses: projects, services, listings and enquiries that turn visitors into calls.",
+    h1: "Need a website that wins projects for your construction, interiors or property business?",
+    intro:
+      "I build websites for construction companies, interior designers, developers and property businesses: project galleries, services, before and after comparisons, property listings and enquiry forms that send serious buyers straight to you.",
+    definition: {
+      heading: "What should a construction or real estate website do?",
+      lead: "A construction or real estate website should prove you can deliver, with finished projects, clear services and a fast way to ask for a quote or a viewing.",
+      body: [
+        "Buyers in this market judge you by your past work. The site's job is to show real projects with good photos, explain what you do in plain language, and make the next step (a site visit, a quote or a viewing) easy from every page.",
+        "Property businesses often need more: listings with filters, maps and photo galleries, enquiry tracking for each property, and an admin panel where staff add and update listings without a developer.",
+      ],
+    },
+    process: { heading: "How I build your site", steps: sharedProcess("site") },
+    cost: {
+      heading: "How much does a construction or real estate website cost?",
+      lead: "A company website with projects and services sits at the lower end. Listing portals with search, maps and an admin panel are priced as web applications.",
+      startingPrice: STORE_START,
+      factors: [
+        "Number of projects and photo galleries",
+        "Property listings with search and filters",
+        "Maps, floor plans and virtual tours",
+        "Enquiry tracking and a staff admin panel",
+        "Content in more than one language",
+      ],
+    },
+    pricingId: "website-development",
+    showcase: {
+      heading: "Construction work I've built",
+      items: [
+        {
+          name: "Arouse Enterprises",
+          kind: "Interiors, exteriors and civil construction firm",
+          image: "/images/work/arouse-enterprises.jpg",
+          href: "https://arouseenterprises.com",
+          built: [
+            "Five disciplines presented as clear service pages",
+            "Before and after comparison you can drag",
+            "Project gallery and a start a project enquiry",
+          ],
+        },
+      ],
+    },
+    related: {
+      heading: "Related services",
+      items: [
+        { title: "Web development", desc: "Fast, search-friendly websites built with Next.js.", href: "/web-development" },
+        { title: "Web app development", desc: "Listing portals and staff dashboards.", href: "/web-app-development" },
+      ],
+    },
+    guides: {
+      heading: "Questions buyers ask before they start",
+      items: [
+        { title: "How much does a website cost?", desc: "Price ranges for company websites.", href: "/blog/web-development-cost" },
+        { title: "Custom website or template?", desc: "Which one wins more enquiries.", href: "/blog/custom-website-vs-template" },
+        { title: "SEO friendly website checklist", desc: "What a site needs to be found.", href: "/blog/seo-friendly-website-checklist" },
+      ],
+    },
+    trust: { heading: "Why builders and property firms choose Genikode", points: sharedTrust },
+    faqs: [
+      { question: "Can I add new projects myself?", answer: "Yes. I set up an admin panel or a content editor so you can add projects, photos and listings without a developer." },
+      { question: "Can the site show property listings with search?", answer: "Yes. Listings can be filtered by area, type, price and size, with photo galleries, maps and an enquiry form on each property." },
+      { question: "Will the site rank on Google for my area?", answer: "I build every site with fast pages, clean structure, local business details and structured data, which is the foundation for local search. Ranking also depends on reviews and content over time." },
+      { question: "How long does it take?", answer: `A company website usually takes ${weeks(web.tiers[1].timeline)}. A listing portal takes ${weeks(web.tiers[2].timeline)}.` },
+    ],
+  },
+
+  // ───────────────────────────────────────── Restaurants and catering (added 2026-12-30)
+  {
+    slug: "industries/restaurant-software-development",
+    parent: INDUSTRIES,
+    serviceType: "Restaurant and Catering Software",
+    metaTitle: "Restaurant and Catering Software Development",
+    metaDescription:
+      "Custom software for restaurants and caterers: menus, online ordering, quotations, event bookings, kitchen tickets, invoices and accounts in one system.",
+    h1: "Running a restaurant or catering business on calls, chats and notebooks?",
+    intro:
+      "I build websites and systems for restaurants, caterers and food businesses: menus priced per dish or per head, online orders, function quotations, kitchen tickets, invoices and accounts, so nothing is retyped between tools.",
+    definition: {
+      heading: "What is restaurant and catering software?",
+      lead: "Restaurant and catering software manages the business behind the food: orders, menus, quotations, events, kitchen work, payments and accounts.",
+      body: [
+        "Restaurants mostly need fast ordering: a till, table and delivery orders, kitchen tickets and daily sales reports. Caterers need quotations per function, menus priced per head, event dates and staff, and payments that arrive in stages.",
+        "A custom system fits the way you already price and serve, and connects your website, WhatsApp orders and accounts, instead of running five apps that do not talk to each other.",
+      ],
+    },
+    process: { heading: "How I build your system", steps: sharedProcess("system") },
+    cost: {
+      heading: "How much does restaurant or catering software cost?",
+      lead: "A website with a menu and an order or quotation form sits at the lower end. Full systems with ordering, kitchen, events and accounts are built in modules.",
+      startingPrice: CUSTOM_START,
+      factors: [
+        "Online ordering, table service or catering quotations",
+        "Kitchen tickets and order status",
+        "Event dates, staff and equipment",
+        "Payments, invoices and accounts",
+        "Branches and user roles",
+      ],
+    },
+    pricingId: "custom-software",
+    showcase: {
+      heading: "Food and catering work I've built",
+      items: [
+        {
+          name: "Abdul Razzak Catering",
+          kind: "Wedding and event caterer",
+          image: "/images/work/abdul-razzak-catering.jpg",
+          href: "https://abdulrazzakcatering.com",
+          built: ["Menu shown by dish, priced per head", "A quotation request for each function", "Staff login for the team"],
+        },
+        {
+          name: "Skylight Ballroom & Catering",
+          kind: "Wedding venue and in-house caterer",
+          image: "/images/work/skylight-ballroom.jpg",
+          href: "https://www.skylightballroom.com",
+          caseStudy: "/work/skyline-ballroom",
+          built: ["Public site with a booking request", "A staff portal behind the site", "Each event keeps its hall, package and menu together"],
+        },
+      ],
+    },
+    related: {
+      heading: "More food business systems",
+      items: [
+        { title: "Makkah Food Factory: sales and accounts", desc: "Quotations with retail and wholesale rates, invoices and double-entry books.", href: "/work/makkah-food-factory" },
+        { title: "Demo project: ServeOS restaurant system", desc: "How till, tables, kitchen and online orders can share one system.", href: "/work/restaurant-management-system" },
+        { title: "Point of sale software", desc: "Billing, stock and reports for counters.", href: "/industries/pos-software-development" },
+      ],
+    },
+    guides: {
+      heading: "Questions owners ask before they start",
+      items: [
+        { title: "What should a restaurant management system do?", desc: "The modules that save time and money.", href: "/blog/restaurant-management-system" },
+        { title: "How much does a food delivery app cost?", desc: "Ordering apps and delivery tracking.", href: "/blog/food-delivery-app-cost" },
+        { title: "What does a POS system really cost?", desc: "Software, hardware and card fees over time.", href: "/blog/pos-total-cost-of-ownership" },
+      ],
+    },
+    trust: { heading: "Why food businesses choose Genikode", points: sharedTrust },
+    faqs: [
+      { question: "Can customers order from our website or WhatsApp?", answer: "Yes. Orders can come from a website menu or be sent to your WhatsApp, and either way they can land in one list for the kitchen and delivery team." },
+      { question: "Can it price catering per head?", answer: "Yes. Menus can be priced per dish or per head, with retail and wholesale rates, and an accepted quotation becomes an invoice without retyping." },
+      { question: "Does it work on a phone?", answer: "Yes. Systems run in the browser and can be installed on a phone like an app, so managers can check orders and payments anywhere." },
+      { question: "How long does it take?", answer: `A focused system usually takes ${weeks(custom.tiers[0].timeline)}; a full system with several modules takes ${weeks(custom.tiers[1].timeline)}.` },
+    ],
+  },
+
+  // ───────────────────────────────────────── Manufacturing (added 2026-12-30)
+  {
+    slug: "industries/manufacturing-software-development",
+    parent: INDUSTRIES,
+    serviceType: "Manufacturing Software Development",
+    metaTitle: "Manufacturing Software and Factory Websites",
+    metaDescription:
+      "Software for manufacturers: a website that brings in quote requests, and a staff portal for quotes, work orders, production, payroll and accounts.",
+    h1: "Need software that connects your factory's quotes, orders and production?",
+    intro:
+      "I build software for manufacturers: a website that brings in quote requests, and a staff portal behind it where quotes become work orders, production is tracked, and payroll and accounts read from the same records.",
+    definition: {
+      heading: "What is manufacturing software?",
+      lead: "Manufacturing software tracks the work of a factory, from the customer's enquiry and quote to the work order, production, delivery and payment.",
+      body: [
+        "Many factories run on a mix of phone calls, spreadsheets and paper job cards. Prices get recalculated by hand, orders get lost between the office and the floor, and nobody sees the full picture until month end.",
+        "A custom system follows your process: how you cost a job, which documents the floor and suppliers need, how attendance and overtime work, and which reports the owner checks every morning.",
+      ],
+    },
+    process: { heading: "How I build your factory system", steps: sharedProcess("system") },
+    cost: {
+      heading: "How much does manufacturing software cost?",
+      lead: "A single module, such as quoting and work orders, sits at the lower end. A full system with production, payroll, stock and accounts is built module by module.",
+      startingPrice: CUSTOM_START,
+      factors: [
+        "Quoting and costing rules for your products",
+        "Work orders and production stages",
+        "Stock, raw materials and purchasing",
+        "Attendance, overtime and payroll",
+        "Accounts, receivables and supplier bills",
+      ],
+    },
+    pricingId: "custom-software",
+    showcase: {
+      heading: "Manufacturing work I've built",
+      items: [
+        {
+          name: "CartonXpert",
+          kind: "Carton and packaging manufacturer",
+          image: "/images/work/cartonxpert.jpg",
+          href: "https://cartonxpert.com",
+          caseStudy: "/work/cartonxpert",
+          built: [
+            "Public website where every page leads to a quote form",
+            "Quote requests become work orders with print-ready PDFs",
+            "Attendance, payroll and accounts in the same portal",
+          ],
+        },
+      ],
+    },
+    related: {
+      heading: "More systems and next steps",
+      items: [
+        { title: "Makkah Food Factory: sales and accounts", desc: "Quotations, invoices, ledgers and petty cash for a food producer.", href: "/work/makkah-food-factory" },
+        { title: "Custom ERP software", desc: "When you need the full ERP: production, stock and purchasing.", href: "/industries/erp-software-development" },
+      ],
+    },
+    guides: {
+      heading: "Questions manufacturers ask before they start",
+      items: [
+        { title: "How much does ERP software cost?", desc: "Licensed ERP compared with a custom build.", href: "/blog/erp-development-cost" },
+        { title: "How much does inventory software cost?", desc: "Stock and warehouse systems by size.", href: "/blog/inventory-management-software-cost" },
+        { title: "ERP implementation steps", desc: "How to roll out a system without stopping production.", href: "/blog/erp-implementation-steps" },
+      ],
+    },
+    trust: { heading: "Why manufacturers choose Genikode", points: sharedTrust },
+    faqs: [
+      { question: "Can the system print our job cards and quotes?", answer: "Yes. Quotes, work orders, delivery notes and salary slips print as clean, branded PDFs for the office, the floor and suppliers." },
+      { question: "Can my website send quote requests into the system?", answer: "Yes. Quote forms on the website arrive in the staff portal as leads, ready to cost and send." },
+      { question: "Do we need a full ERP?", answer: "Not always. Many factories start with quoting and work orders, then add payroll, stock or accounts. Each module is priced on its own." },
+      { question: "How long does it take?", answer: `One module usually takes ${weeks(custom.tiers[0].timeline)}; a multi-module system takes ${weeks(custom.tiers[1].timeline)}.` },
+    ],
+  },
 ];
 
 export const getIndustryPage = (slug: string) =>
@@ -523,8 +748,14 @@ export const hireDevelopersPage: AnswerPageData = {
   },
   pricingId: "dedicated-developers",
   related: {
-    heading: "Products built at Genikode",
+    heading: "Hire by skill, and products I've built",
     items: [
+      { title: "Hire a React developer", desc: "Components, state and performance for your web app.", href: "/hire-react-developers" },
+      { title: "Hire a Next.js developer", desc: "Fast, search-friendly sites and web apps.", href: "/hire-nextjs-developers" },
+      { title: "Hire a Node.js developer", desc: "APIs, databases, payments and integrations.", href: "/hire-nodejs-developers" },
+      { title: "Hire a React Native developer", desc: "iPhone and Android apps from one codebase.", href: "/hire-react-native-developers" },
+      { title: "Hire a full-stack developer", desc: "One person from database to screen.", href: "/hire-full-stack-developers" },
+      { title: "Hire a UI/UX designer", desc: "Flows, screens and prototypes that can be built.", href: "/hire-ui-ux-designers" },
       { title: "Bliq: fintech app (React Native)", desc: "A digital banking app built with React Native, Node.js and AWS.", href: "/work/digitalbank" },
       { title: "CartonXpert: factory ERP (Next.js)", desc: "A factory website and staff portal for quotes, work orders, payroll and accounts, built with Next.js and MySQL.", href: "/work/cartonxpert" },
     ],
