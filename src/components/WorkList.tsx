@@ -101,7 +101,7 @@ const userProjects: Project[] = [
   {
     id: "welab",
     title: "Welab Health",
-    category: "Healthcare App",
+    category: "Healthcare Logistics Platform",
     image: "/images/welab.png",
     href: "/work/welab",
   },

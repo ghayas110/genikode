@@ -225,7 +225,7 @@ export const industryPages: AnswerPageData[] = [
     related: {
       heading: "Healthcare work I've built",
       items: [
-        { title: "Welab Health: telemedicine platform", desc: "A telemedicine and diagnostics platform connecting patients with specialist doctors.", href: "/work/welab" },
+        { title: "Welab Health: healthcare logistics platform", desc: "Patient booking app, health professional app, automated scheduling and routing, and admin portals.", href: "/work/welab" },
         { title: "Dr Murtaza Kazmi: doctor website", desc: "A website for a family medicine specialist in Karachi.", href: "https://murtuzakazmi.vercel.app" },
         { title: "Royal Dental and Aesthetic Clinic", desc: "A website for a dental and aesthetic clinic.", href: "https://royaldentalandaestheticclinic.vercel.app" },
       ],
@@ -234,7 +234,7 @@ export const industryPages: AnswerPageData[] = [
     faqs: [
       { question: "Is patient data secure?", answer: "I build with role-based access, audit logs and encryption, and host with reputable cloud providers. Specific compliance requirements are scoped with you before development starts." },
       { question: "Can patients book appointments online?", answer: "Yes. I can add online booking, reminders and a patient app or portal." },
-      { question: "Can you add telemedicine?", answer: "Yes. I built Welab Health, a telemedicine and diagnostics platform that connects patients with specialist doctors. For a clinic, video consultations usually come as their own phase once appointments and records are running." },
+      { question: "Can you add telemedicine?", answer: "Yes. Video consultations usually come as their own phase once appointments and records are running. For a related example of patient-facing healthcare software, see Welab Health: patients book lab tests and home visits in an app, and the platform schedules and routes the health professionals." },
       { question: "Can it work for multiple branches?", answer: "Yes. Multi-branch setups with shared patient records and branch-level reporting are supported." },
     ],
   },

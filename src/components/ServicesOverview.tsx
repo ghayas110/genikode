@@ -2,11 +2,11 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
-import { AnimatePresence, m, useInView, useReducedMotion } from "framer-motion";
-import { ArrowRight } from "lucide-react";
+import { useRef } from "react";
+import { m, useReducedMotion, useScroll, useSpring, useTransform, type MotionValue } from "framer-motion";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import RevealHeading from "@/components/home/RevealHeading";
-import { ease } from "@/components/home/motion";
+import { ease, inView } from "@/components/home/motion";
 
 const design = [
   { name: "UI/UX design", href: "/service/ui-ux" },
@@ -18,88 +18,166 @@ const design = [
   { name: "Social media", href: "/service/smm" },
 ];
 
-type Service = {
-  title: string;
-  desc: string;
-  link?: { label: string; href: string };
-  chips?: boolean;
-  /** The real work shown beside it, and the caption that names it. */
-  visual: { src: string; caption: string; kind: "desktop" | "phone" | "photo" };
-};
-
-const services: Service[] = [
+const services = [
   {
     title: "Websites and web apps",
     desc: "Company websites, online stores, customer portals and SaaS products, built with Next.js so they load fast.",
     link: { label: "Web development", href: "/web-development" },
-    visual: { src: "/images/hero/cartonxpert-desktop.jpg", caption: "CartonXpert, packaging manufacturer", kind: "desktop" },
   },
   {
     title: "Mobile apps",
     desc: "iPhone and Android apps in React Native, from a first version for real users to a full product.",
     link: { label: "App development", href: "/mobile-app-development" },
-    visual: { src: "/images/hero/papersdock-phone.jpg", caption: "Papersdock, computer science learning platform", kind: "phone" },
   },
   {
     title: "Business software",
     desc: "ERP, point of sale, booking and inventory systems that replace spreadsheets.",
     link: { label: "See industries", href: "/industries" },
-    visual: { src: "/images/work/cartonxpert.jpg", caption: "CartonXpert, factory website and ERP", kind: "photo" },
-  },
-  {
-    title: "Design, SEO and marketing",
-    desc: "Everything around the product, so your brand looks the same everywhere and people can find it.",
-    chips: true,
-    visual: { src: "/images/hero/faaslay-desktop.jpg", caption: "Faaslay, clothing brand", kind: "desktop" },
   },
 ];
 
-function Visual({ v, sizes }: { v: Service["visual"]; sizes: string }) {
-  if (v.kind === "phone") {
-    return (
-      <span className="absolute inset-0 flex items-center justify-center bg-brand">
-        <span className="relative block h-[86%] aspect-[9/19] overflow-hidden rounded-[2.2rem] border-[6px] border-ink bg-ink shadow-[0_30px_60px_-20px_rgb(0_0_0/0.45)]">
-          <Image src={v.src} alt="" fill sizes="260px" className="object-cover object-top" />
+// Real client work only. Outer columns are hidden on phones.
+const columns: { images: string[]; outer: boolean; side: -1 | 1 }[] = [
+  { side: -1, outer: true, images: ["cartonxpert.jpg", "royaldental.png", "faaslay.jpg", "moosaministry.jpg"] },
+  { side: -1, outer: false, images: ["tapedges.jpg", "skylight-ballroom.jpg", "abdul-razzak-catering.jpg", "shariahcompliance.png"] },
+  { side: 1, outer: false, images: ["sarah-palace.jpg", "elite-super-mart.jpg", "papersdock.jpg", "arouse-enterprises.jpg"] },
+  { side: 1, outer: true, images: ["alamantrust.png", "murtaza-kazmi.jpg", "skylight-ballroom.jpg", "tapedges.jpg"] },
+];
+
+function Column({
+  col,
+  index,
+  progress,
+  reduced,
+}: {
+  col: (typeof columns)[number];
+  index: number;
+  progress: MotionValue<number>;
+  reduced: boolean | null;
+}) {
+  // Slides in from its own side while the phone shrinks, then keeps drifting up or down.
+  const spread = col.outer ? 34 : 20;
+  const x = useTransform(progress, [0, 0.55], [`${col.side * spread}vw`, "0vw"]);
+  const drift = index % 2 === 0 ? [8, -18] : [-14, 10];
+  const y = useTransform(progress, [0, 1], [`${drift[0]}%`, `${drift[1]}%`]);
+  const opacity = useTransform(progress, [0, 0.35], [0, 1]);
+  return (
+    <m.div
+      aria-hidden="true"
+      className={`flex w-[30vw] shrink-0 flex-col gap-3 md:w-[17vw] md:gap-5 ${col.outer ? "hidden md:flex" : ""}`}
+      style={reduced ? undefined : { x, y, opacity }}
+    >
+      {col.images.map((src, i) => (
+        <span
+          key={src + i}
+          className="relative block aspect-[4/3] overflow-hidden rounded-xl border border-line bg-ink shadow-[0_20px_40px_-24px_rgb(17_22_20/0.5)] md:rounded-2xl"
+        >
+          <Image src={`/images/work/${src}`} alt="" fill sizes="(max-width: 768px) 30vw, 17vw" className="object-cover object-top" />
         </span>
-      </span>
-    );
-  }
-  return <Image src={v.src} alt="" fill sizes={sizes} className={`object-cover ${v.kind === "desktop" ? "object-top" : "object-center"}`} />;
+      ))}
+    </m.div>
+  );
 }
 
-function Block({ s, index, onActive }: { s: Service; index: number; onActive: (i: number) => void }) {
-  const ref = useRef<HTMLDivElement>(null);
-  // Counts as current while it crosses the middle band of the screen.
-  const centred = useInView(ref, { margin: "-45% 0px -45% 0px" });
+/**
+ * A scroll scene: the Welab Health app fills the screen and shrinks into place while columns of
+ * real client work slide in from both sides. The services and their links follow below it.
+ */
+export default function ServicesOverview() {
+  const scene = useRef<HTMLDivElement>(null);
   const reduced = useReducedMotion();
-  useEffect(() => {
-    if (centred) onActive(index);
-  }, [centred, index, onActive]);
+  const { scrollYProgress } = useScroll({ target: scene, offset: ["start start", "end end"] });
+  const progress = useSpring(scrollYProgress, { stiffness: 110, damping: 26, mass: 0.4 });
+  const phoneScale = useTransform(progress, [0, 0.55], [1.9, 1]);
+  const captionOpacity = useTransform(progress, [0.45, 0.65], [0, 1]);
 
   return (
-    <div ref={ref} className="flex flex-col justify-center py-10 lg:min-h-[78dvh] lg:py-0">
-      {/* Phones and tablets: each service carries its own picture. */}
-      <figure className="mb-6 lg:hidden">
-        <span className="relative block aspect-[16/11] overflow-hidden rounded-2xl border border-line bg-ink">
-          <Visual v={s.visual} sizes="100vw" />
-        </span>
-        <figcaption className="mt-2 text-sm text-quiet">{s.visual.caption}</figcaption>
-      </figure>
-      <m.div
-        initial={reduced ? false : { opacity: 0, y: 40 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.5 }}
-        transition={{ duration: 0.8, ease }}
-      >
-        <h3 className="text-3xl font-semibold tracking-tight md:text-4xl lg:text-5xl">{s.title}</h3>
-        <p className="mt-4 max-w-xl text-lg leading-relaxed text-body">{s.desc}</p>
-        {s.link && (
-          <Link href={s.link.href} className="group mt-6 inline-flex min-h-11 items-center gap-2 font-semibold text-brand">
-            {s.link.label}
-            <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
-          </Link>
-        )}
-        {s.chips && (
+    <section id="services" aria-labelledby="services-heading" className="pt-20 md:pt-28">
+      <div className="mx-auto max-w-7xl px-5 md:px-8">
+        <RevealHeading
+          id="services-heading"
+          text="One studio for the whole job"
+          className="max-w-3xl text-balance text-3xl font-semibold tracking-tight md:text-5xl"
+        />
+        <p className="mt-4 max-w-2xl text-lg leading-relaxed text-body">
+          Apps, websites and business systems for clients worldwide. Everything in this scene is real work.
+        </p>
+      </div>
+
+      <div ref={scene} className={reduced ? "" : "h-[190vh] md:h-[230vh]"}>
+        <div
+          className={`${reduced ? "py-12" : "sticky top-0 h-[100dvh]"} flex items-center justify-center overflow-hidden`}
+        >
+          <div className="flex items-center justify-center gap-3 md:gap-5">
+            <Column col={columns[0]} index={0} progress={progress} reduced={reduced} />
+            <Column col={columns[1]} index={1} progress={progress} reduced={reduced} />
+
+            <div className="relative z-10 flex w-[48vw] shrink-0 flex-col items-center md:w-[30vw]">
+              <m.div className="relative w-full origin-center" style={reduced ? undefined : { scale: phoneScale }}>
+                <Image
+                  src="/images/welab.png"
+                  alt="The Welab Health patient app: test packages, services and booking"
+                  width={573}
+                  height={435}
+                  sizes="(max-width: 768px) 90vw, 55vw"
+                  className="h-auto w-full drop-shadow-[0_30px_40px_rgb(17_22_20/0.22)]"
+                />
+              </m.div>
+              <m.p
+                className="mt-4 text-center text-sm md:text-base"
+                style={reduced ? undefined : { opacity: captionOpacity }}
+              >
+                <span className="font-semibold">Welab Health</span>
+                <span className="text-body">, patient app</span>
+                <Link href="/work/welab" className="group mt-1 flex min-h-11 items-center justify-center gap-1 font-semibold text-brand md:mt-0">
+                  Read the case study
+                  <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
+                </Link>
+              </m.p>
+            </div>
+
+            <Column col={columns[2]} index={2} progress={progress} reduced={reduced} />
+            <Column col={columns[3]} index={3} progress={progress} reduced={reduced} />
+          </div>
+        </div>
+      </div>
+
+      <div className="mx-auto max-w-7xl px-5 pb-20 md:px-8 md:pb-28">
+        <ul className="grid gap-4 md:grid-cols-3">
+          {services.map((s, i) => (
+            <m.li
+              key={s.title}
+              initial={reduced ? false : { opacity: 0, y: 32 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={inView}
+              transition={{ duration: 0.7, ease, delay: i * 0.08 }}
+            >
+              <Link
+                href={s.link.href}
+                className="group flex h-full flex-col rounded-2xl border border-line bg-surface p-6 transition-[border-color,transform] duration-300 hover:-translate-y-1 hover:border-brand md:p-8"
+              >
+                <span className="block text-2xl font-semibold tracking-tight">{s.title}</span>
+                <span className="mt-3 block flex-1 leading-relaxed text-body">{s.desc}</span>
+                <span className="mt-6 inline-flex items-center gap-2 font-semibold text-brand">
+                  {s.link.label}
+                  <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+                </span>
+              </Link>
+            </m.li>
+          ))}
+        </ul>
+
+        <m.div
+          className="mt-4 rounded-2xl bg-mist p-6 md:p-8"
+          initial={reduced ? false : { opacity: 0, y: 32 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={inView}
+          transition={{ duration: 0.7, ease, delay: 0.2 }}
+        >
+          <h3 className="text-2xl font-semibold tracking-tight">Design, SEO and marketing</h3>
+          <p className="mt-3 max-w-xl leading-relaxed text-body">
+            Everything around the product, so your brand looks the same everywhere and people can find it.
+          </p>
           <ul className="mt-6 flex flex-wrap gap-2">
             {design.map((d) => (
               <li key={d.href}>
@@ -112,70 +190,7 @@ function Block({ s, index, onActive }: { s: Service; index: number; onActive: (i
               </li>
             ))}
           </ul>
-        )}
-      </m.div>
-    </div>
-  );
-}
-
-/**
- * Services as a scroll story: on large screens the picture on the left stays put and changes
- * to real work for whichever service is in the middle of the screen.
- */
-export default function ServicesOverview() {
-  const [active, setActive] = useState(0);
-  const current = services[active].visual;
-
-  return (
-    <section id="services" aria-labelledby="services-heading" className="py-20 md:py-28">
-      <div className="mx-auto max-w-7xl px-5 md:px-8">
-        <RevealHeading
-          id="services-heading"
-          text="One studio for the whole job"
-          className="max-w-3xl text-balance text-3xl font-semibold tracking-tight md:text-5xl"
-        />
-
-        <div className="mt-6 lg:mt-0 lg:grid lg:grid-cols-12 lg:gap-16">
-          <div className="hidden lg:col-span-6 lg:block">
-            <div className="sticky top-[calc(50dvh-17rem)] pt-4">
-              <figure>
-                <span className="relative block h-[30rem] overflow-hidden rounded-2xl border border-line bg-ink">
-                  <AnimatePresence initial={false}>
-                    <m.span
-                      key={current.src}
-                      className="absolute inset-0 block"
-                      initial={{ opacity: 0, scale: 1.08 }}
-                      animate={{ opacity: 1, scale: 1 }}
-                      exit={{ opacity: 0, scale: 0.98 }}
-                      transition={{ duration: 0.7, ease }}
-                    >
-                      <Visual v={current} sizes="600px" />
-                    </m.span>
-                  </AnimatePresence>
-                </span>
-                <figcaption className="mt-3 flex items-center justify-between gap-4 text-sm text-quiet">
-                  <span>{current.caption}</span>
-                  <span className="flex gap-1.5" aria-hidden="true">
-                    {services.map((s, i) => (
-                      <m.span
-                        key={s.title}
-                        className="block h-1.5 w-6 origin-left rounded-full bg-brand"
-                        animate={{ opacity: i === active ? 1 : 0.2, scaleX: i === active ? 1 : 0.5 }}
-                        transition={{ duration: 0.4, ease }}
-                      />
-                    ))}
-                  </span>
-                </figcaption>
-              </figure>
-            </div>
-          </div>
-
-          <div className="lg:col-span-6">
-            {services.map((s, i) => (
-              <Block key={s.title} s={s} index={i} onActive={setActive} />
-            ))}
-          </div>
-        </div>
+        </m.div>
       </div>
     </section>
   );

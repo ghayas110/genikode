@@ -189,19 +189,36 @@ export const projectsData: Record<string, any> = {
         challenges: "Building a secure backend infrastructure that complied with strict international financial regulations while maintaining a blazing-fast front-end architecture, all within a tight go-to-market timeline.",
         solution: "We engineered a robust microservices architecture using Node.js and AWS, coupled with a highly optimized React Native frontend. We implemented end-to-end encryption protocols and a custom caching layer to ensure immediate data retrieval."
     },
+    // Facts below come from welab.health (checked 2026-12-30). Add the exact parts and stack once confirmed.
     welab: {
         title: "Welab Health",
-        category: "Healthcare App",
+        category: "Healthcare Logistics Platform",
         image: "/images/welab.png",
         liveUrl: "https://welab.health",
-        technology: ["Next.js", "Python", "TensorFlow", "PostgreSQL"],
         year: "2024",
-        productAbout: "Welab Health is a comprehensive telemedicine and diagnostics platform connecting patients with specialist doctors, providing AI-driven preliminary health assessments.",
-        howWeStarted: "Healthcare accessibility was a persistent issue in rural areas. Welab approached us to digitize the clinic experience without losing the human touch of medical care.",
-        mission: "To democratize healthcare access by leveraging technology to bridge the gap between medical professionals and patients, no matter their geographical location.",
-        clientProblem: "Patients experienced long wait times for specialist consultations, and doctors lacked an integrated system to view comprehensive patient histories remotely.",
-        challenges: "Integrating HIPAA-compliant video conferencing and securely transmitting large diagnostic files (like MRIs) over varying network conditions without packet loss.",
-        solution: "We developed a highly optimized progressive web app and native apps, utilizing WebRTC for secure video pipelines and custom compression algorithms for rapid diagnostic file sharing."
+        metaDescription:
+            "Welab Health case study: a healthcare logistics platform with a patient booking app, a health professional app, automated scheduling and routing, and admin and partner portals.",
+        productAbout:
+            "Welab Health is a logistics platform for healthcare. Patients book lab tests and home services in an app, the system schedules and routes a health professional to them, and samples reach the lab on time. Clinics and labs run the whole operation from one admin portal.",
+        gallery: ["/images/work/welab-health.jpg"],
+        sections: [
+            {
+                heading: "A patient app for booking",
+                text: "Patients browse test packages, book, reschedule and check in with a few taps, and get live updates as their visit gets closer. Home sample pickup and other services sit in the same app.",
+            },
+            {
+                heading: "An app for health professionals",
+                text: "Each health professional receives an automatically dispatched schedule with the route for the day, so the time goes on patients rather than on planning and driving.",
+            },
+            {
+                heading: "Scheduling and routing",
+                text: "The scheduling engine weighs locations, priorities and timings, then plans routes and stops. It adjusts as the day changes and plans sample drop offs at the lab.",
+            },
+            {
+                heading: "Admin and partner portals",
+                text: "Operators manage patients, health professionals, requisitions and every job from booking to completion in one place. Partners get their own portal, and an API lets clinics connect their existing systems.",
+            },
+        ],
     },
     papersdock: {
         title: "Papersdock",

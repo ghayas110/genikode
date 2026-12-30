@@ -106,10 +106,12 @@ export default function ClientDetail({ slug }: { slug: string }) {
                 <dt className="font-semibold">Year</dt>
                 <dd className="mt-1 text-body">{project.year}</dd>
               </div>
-              <div>
-                <dt className="font-semibold">Built with</dt>
-                <dd className="mt-1 leading-relaxed text-body">{project.technology.join(", ")}</dd>
-              </div>
+              {project.technology?.length ? (
+                <div>
+                  <dt className="font-semibold">Built with</dt>
+                  <dd className="mt-1 leading-relaxed text-body">{project.technology.join(", ")}</dd>
+                </div>
+              ) : null}
             </dl>
           </aside>
         </div>
